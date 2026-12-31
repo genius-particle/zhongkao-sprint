@@ -360,7 +360,7 @@ function YearView({ year, request }: { year: number, request: Request }) {
         <Link to="/solve/$year/$q" params={{ year: String(year), q: String(slot.number) }} state={{ paperList: true }}>
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.title ?? '题面整理中') + (slot.hasFig ? ' · 原题有图' : '')}</span>
-          <small>{scoreText(slot.score)}</small>
+          <small>{scoreText(slot.score)}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
           {slot.legacyLesson?.originalExam ? <em>进入本题 ›</em> : <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>}
         </Link>
       </li>)}

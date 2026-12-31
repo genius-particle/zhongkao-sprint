@@ -128,6 +128,7 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart, init
     <p className="science-meta">
       <b>{paperMode ? '做卷 · 自评' : '讲解 · 提交判分'}</b>
       {detail.legacyLesson ? ' · 本机自编题' : ' · 自编题'}
+      {!detail.legacyLesson?.originalExam && ' · 原卷题面未收录'}
       {detail.score ? ' · ' + detail.score + ' 分' : ' · 分值未单列'}
       <span>已答 {detail.done} / {detail.required} 问
         {detail.status !== 'none' && ' · ' + STATUS_TEXT[detail.status]}</span>
@@ -244,7 +245,7 @@ function SciencePaperView({ subject, year, request, from }: {
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.mode === 'paper' ? '做卷 · 自评' : '讲解 · 判分') + (slot.sample ? ' · 自编题' : '')}</span>
           <small>{!slot.legacyLesson?.originalExam && <>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问 · </>}
-            {slot.score ? slot.score + ' 分' : '分值未单列'}</small>
+            {slot.score ? slot.score + ' 分' : '分值未单列'}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
           <em>进入本题 ›</em>
         </Link>
       </li>)}

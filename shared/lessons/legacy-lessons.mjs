@@ -275,7 +275,7 @@ function attachSupplementalFigures(item, units, entries, assetRefsByKey, assetsB
   return { figures, progressKey: sha256Hex(progressKey + '|supplementalFigures|' + JSON.stringify(metadata)) };
 }
 
-export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, supplementalFiguresById = {}, originalExamById = {}, assets = {}, attributionById = {}, policy = {} } = {}) {
+export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, supplementalFiguresById = {}, originalExamById = {}, assets = {}, attributionById = {}, policy = {} } = {}, examBindings) {
   if (!isPlainObject(expectedSha256)) throw new LessonImportError('E_SHA_MISSING', '缺少期望 SHA 映射');
   if (!isPlainObject(supplementalFiguresById) || Object.keys(supplementalFiguresById).some(id => !Object.hasOwn(rawById, id))) {
     throw new LessonImportError('E_SUPPLEMENTAL_FIGURE', '补图映射或目标题目无效');
@@ -311,7 +311,7 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
 
   const fail = () => { throw new LessonImportError('E_ORIGINAL_EXAM', '原卷题面、图片或题位绑定无效'); };
   if (!isPlainObject(originalExamById)) fail();
-  const exams = originalExamIndex({ originals: originalExamById, assets: assets ?? {}, assetsByRef, fail });
+  const exams = originalExamIndex({ originals: originalExamById, assets: assets ?? {}, assetsByRef, fail }, examBindings);
   for (const [rawKey, rawBytes] of Object.entries(assets || {})) {
     const cleanKey = rawKey.replace(/^\.\//, '');
     if (cleanKey.startsWith('content/assets/exam-')) continue;
@@ -339,6 +339,9 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
       throw new LessonImportError('E_SCHEMA', 'parts 不是数组：' + id);
     }
     const units = unitsOf(item);
+    if (units.some(u => typeof u.key !== 'string' || !u.key.trim()) || new Set(units.map(u => u.key)).size !== units.length) {
+      throw new LessonImportError('E_PART_ID', '分问标识必须为非空且唯一的字符串');
+    }
     if (units.some(u => !isPlainObject(u.model) || !isPlainObject(u.model.answer))) {
       throw new LessonImportError('E_SCHEMA', '分问或整题缺少有效 model/answer：' + id);
     }
@@ -422,7 +425,7 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
     }
     const record = Object.freeze({
       wiring,
-      id, sha256, ...exams.attach(id, slot, lessonSubjectSlotOf(item.subject), supplemental.progressKey, history?.originalId),
+      id, sha256, ...exams.attach(id, slot, lessonSubjectSlotOf(item.subject), supplemental.progressKey, history?.originalId, sha256),
       condByPart: extra.byPart, supplementalFigures: supplemental.figures,
       status: 'active', slot, subject: item.subject, title: item.title,
       flags: Object.freeze(flag ? [flag.code] : []),

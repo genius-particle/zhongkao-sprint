@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { crc32, inflateSync } from 'node:zlib';
+import registered from '../../shared/lessons/exam-bindings.json' with { type: 'json' };
 import contents from '../../catalog/contents.json' with { type: 'json' };
 import { part, png, sha256 } from '../../scripts/browser/synthetic-lessons.mjs';
 import { validateExamPack } from '../../scripts/import-exams.mjs';
@@ -26,15 +28,85 @@ function pack(rows = contents.slice(0, 1), count = 1) {
   return { schema: LESSON_STAGE_SCHEMA, entries, assets };
 }
 
+function syntheticBindings(manifest) {
+  return Object.fromEntries(manifest.entries.filter(e => e.originalExam).map(({ slot, sha256: rawHash, originalExam }) =>
+    [slot, sha256([slot, rawHash, ...originalExam.images.map(image => image.sha256)].join('|'))]));
+}
+
+test('正式登记逐项覆盖九卷，默认装载和导入均拒绝清单自报的登记', () => {
+  assert.deepEqual(Object.keys(registered).sort(), contents.map(row => row.slot).sort());
+  assert.equal(new Set(Object.values(registered)).size, 183);
+  for (const digest of Object.values(registered)) assert.match(digest, /^[0-9a-f]{64}$/);
+  const m = pack(contents);
+  m.examBindings = syntheticBindings(m);
+  m.entries[0].binding = m.examBindings[m.entries[0].slot];
+  assert.throws(() => createStagedLessonStore(m), { code: 'E_ORIGINAL_EXAM' });
+  assert.throws(() => validateExamPack(m), { code: 'E_ORIGINAL_EXAM' });
+});
+
+test('同卷两项对调课片且保持题号和图不变，运行时和完整包均拒绝', () => {
+  const m = pack(contents);
+  const bindings = syntheticBindings(m);
+  const [a, b] = m.entries;
+  for (const field of ['id', 'raw', 'sha256']) [a[field], b[field]] = [b[field], a[field]];
+  assert.throws(() => createStagedLessonStore(m, bindings), { code: 'E_ORIGINAL_EXAM' });
+  assert.throws(() => validateExamPack(m, bindings), { code: 'E_ORIGINAL_EXAM' });
+});
+
+test('图片顺序互换或替换为 CRC 正确但无法解码的 PNG，即使重算图片摘要也拒绝', () => {
+  const m = pack(undefined, 2);
+  const bindings = syntheticBindings(m);
+  const [a, b] = m.entries[0].originalExam.images;
+  [m.assets[a.src], m.assets[b.src]] = [m.assets[b.src], m.assets[a.src]];
+  [a.sha256, b.sha256] = [b.sha256, a.sha256];
+  assert.throws(() => createStagedLessonStore(m, bindings), { code: 'E_ORIGINAL_EXAM' });
+
+  const single = pack();
+  const approved = syntheticBindings(single);
+  const image = single.entries[0].originalExam.images[0];
+  const bytes = Buffer.from(single.assets[image.src], 'base64');
+  const type = bytes.indexOf('IDAT');
+  const end = type + 4 + bytes.readUInt32BE(type - 4);
+  bytes[type + 4] = 0;
+  bytes.writeUInt32BE(crc32(bytes.subarray(type, end)), end);
+  assert.throws(() => inflateSync(bytes.subarray(type + 4, end)));
+  single.assets[image.src] = bytes.toString('base64');
+  image.sha256 = sha256(bytes);
+  assert.throws(() => createStagedLessonStore(single, approved), { code: 'E_ORIGINAL_EXAM' });
+});
+
+test('分问 ID 重复时原卷与普通课片均拒收，避免一次答对累计两问', () => {
+  const m = pack();
+  const entry = m.entries[0];
+  const item = JSON.parse(entry.raw);
+  item.parts.push(part('p1', '（2）'));
+  entry.raw = JSON.stringify(item);
+  entry.sha256 = sha256(entry.raw);
+  assert.throws(() => createStagedLessonStore(m, syntheticBindings(m)), { code: 'E_PART_ID' });
+  delete entry.originalExam;
+  m.assets = {};
+  assert.throws(() => createStagedLessonStore(m), { code: 'E_PART_ID' });
+  item.parts[1].id = 'p2';
+  entry.raw = JSON.stringify(item);
+  entry.sha256 = sha256(entry.raw);
+  const svc = createPractice([], new Map(), undefined, [], [], undefined, {}, createStagedLessonStore(m)).lessons;
+  svc.submit('syn', entry.id, { partKey: 'p1', given: 'B' });
+  const view = svc.viewFor('syn', entry.id);
+  assert.equal(view.requiredCount, 2);
+  assert.equal(view.doneCount, 1);
+  assert.equal(view.state.p2.attempts, 0);
+});
+
 test('九卷全部 183 个题位与卷摘要逐一核对，缺件、重复和错卷不安装', () => {
   const full = pack(contents);
-  assert.doesNotThrow(() => validateExamPack(full));
+  const bindings = syntheticBindings(full);
+  assert.doesNotThrow(() => validateExamPack(full, bindings));
   full.entries.push(full.entries[0]);
-  assert.throws(() => validateExamPack(full));
+  assert.throws(() => validateExamPack(full, bindings));
   full.entries.pop();
   full.entries.pop();
-  assert.throws(() => validateExamPack(full));
-  assert.throws(() => validateExamPack(pack()));
+  assert.throws(() => validateExamPack(full, bindings));
+  assert.throws(() => validateExamPack(pack(), bindings));
 });
 
 test('原卷与补图分别计数，锁定态仅发必要图片元数据，按学档鉴权取图', async () => {
@@ -44,7 +116,7 @@ test('原卷与补图分别计数，锁定态仅发必要图片元数据，按�
   const src = 'supplementary/' + sha256(bytes) + '.png';
   manifest.assets[src] = bytes.toString('base64');
   entry.supplementalFigures = [{ src, sha256: sha256(bytes), alt: '合成补图' }];
-  const store = createStagedLessonStore(manifest);
+  const store = createStagedLessonStore(manifest, syntheticBindings(manifest));
   const practice = createPractice([], new Map(), undefined, [], [], undefined, {}, store);
   const user = crypto.randomUUID();
   const get = (path, auth = true) => handleRequest(new Request('http://localhost/api/me/lessons/' + path,
@@ -72,7 +144,7 @@ test('课片原文、图片和图注参与版本隔离，移除题面后恢复�
   const m = pack();
   const entry = m.entries[0];
   const record = new Map();
-  const service = () => createPractice([], record, undefined, [], [], undefined, {}, createStagedLessonStore(m)).lessons;
+  const service = () => createPractice([], record, undefined, [], [], undefined, {}, createStagedLessonStore(m, syntheticBindings(m))).lessons;
   const read = () => service().viewFor('syn', entry.id);
   const before = read();
   service().submit('syn', entry.id, { partKey: 'p1', given: 'B' });
@@ -140,8 +212,10 @@ test('拒绝串题、摘要错配、非法字段、伪 PNG、重复图和路径�
   ]) {
     const m = pack(undefined, 2);
     const e = m.entries[0];
+    const bindings = syntheticBindings(m);
     change(e, e.originalExam.images[0], m);
-    assert.throws(() => createStagedLessonStore(m), { name: 'LessonImportError' });
+    assert.throws(() => createStagedLessonStore(m, bindings), { name: 'LessonImportError' });
   }
-  assert.throws(() => createStagedLessonStore(pack(undefined, 13)));
+  const tooMany = pack(undefined, 13);
+  assert.throws(() => createStagedLessonStore(tooMany, syntheticBindings(tooMany)));
 });

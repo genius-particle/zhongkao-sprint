@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createStagedLessonStore } from '../shared/lessons/staged-lessons.mjs';
 
-export function validateExamPack(manifest) {
-  const store = createStagedLessonStore(manifest);
+export function validateExamPack(manifest, examBindings) {
+  const store = createStagedLessonStore(manifest, examBindings);
   const rows = store?.listActiveSummaries() ?? [];
   if (rows.length !== 183 || rows.some(row => !row.originalExam) || store.stats().distinctSlots !== 183
       || new Set(rows.map(row => row.slot.slice(0, row.slot.lastIndexOf('/')))).size !== 9

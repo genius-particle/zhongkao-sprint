@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import approvedBindings from './exam-bindings.json' with { type: 'json' };
 import contents from '../../catalog/contents.json' with { type: 'json' };
 
 // 只登记九卷文件摘要。原卷、裁片和课片均由本机单独提供。
@@ -13,6 +14,7 @@ export const paperHashes = Object.freeze({
   'physics/2025': '35028698d72a6cb032c22485431974d7f0f108de7feb75f9ff9b14a7c099f464',
   'physics/2026': '47e333379f32e580629196d1ea0e136a59784bb2b23266d6f70d11842dd55cf1'
 });
+Object.freeze(approvedBindings);
 const slots = new Map(contents.map(row => [row.slot, row]));
 const referenceSlots = new Map(contents.flatMap(row => row.items.map(id => [id, row.slot])));
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -51,7 +53,8 @@ function pngSize(bytes) {
   return null;
 }
 
-export function originalExamIndex({ originals, assets, assetsByRef, fail }) {
+// 仅允许调用方显式传入独立的测试登记，绝不从待验清单读取。
+export function originalExamIndex({ originals, assets, assetsByRef, fail }, bindings = approvedBindings) {
   const pending = new Map();
   const seen = new Set();
   for (const [key, bytes] of Object.entries(assets)) {
@@ -59,7 +62,7 @@ export function originalExamIndex({ originals, assets, assetsByRef, fail }) {
     pending.set(key, Buffer.from(bytes));
   }
   return {
-    attach(id, slot, subject, progressKey, originalId) {
+    attach(id, slot, subject, progressKey, originalId, rawSha256) {
       if (!Object.hasOwn(originals, id)) return { progressKey };
       const exam = originals[id];
       const row = slots.get(slot);
@@ -89,6 +92,9 @@ export function originalExamIndex({ originals, assets, assetsByRef, fail }) {
         images.push({ assetRef, alt, ...size });
         binding.push([src, sha256, alt]);
       }
+      // 此处课片与每张裁片均已逐字节验过摘要。登记还固定了题位、配对关系和阅读顺序。
+      const digest = hash([slot, rawSha256, ...exam.images.map(image => image.sha256)].join('|'));
+      if (!bindings || !Object.hasOwn(bindings, slot) || bindings[slot] !== digest) fail();
       return { originalExam: { images }, score: row.score, progressKey: hash(progressKey + '|originalExam|' + JSON.stringify(binding)) };
     },
     finish(lessons, slotIndex) {

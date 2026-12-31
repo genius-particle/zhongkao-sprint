@@ -14,7 +14,7 @@ export function base64ToBytes(b64) {
   return bytes;
 }
 
-export function createStagedLessonStore(manifest) {
+export function createStagedLessonStore(manifest, examBindings) {
   if (manifest === undefined || manifest === null) return null;
   if (typeof manifest !== 'object' || Array.isArray(manifest) || manifest.schema !== LESSON_STAGE_SCHEMA ||
       !Array.isArray(manifest.entries)) {
@@ -53,5 +53,5 @@ export function createStagedLessonStore(manifest) {
   for (const [key, b64] of Object.entries(manifest.assets ?? {})) {
     assets[key] = base64ToBytes(b64);
   }
-  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, originalExamById, attributionById, assets });
+  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, originalExamById, attributionById, assets }, examBindings);
 }

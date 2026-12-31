@@ -134,22 +134,17 @@ async function enterViaRealPaper(page, spec) {
   await page.goto(yearUrl);
   await page.waitForURL(u => u.pathname === yearListPrefix + year);
 
-    if (label === 'math') {
-    const link = page.locator(`.mp-slots a[href="${itemHrefPrefix}${year}/${num}"]`);
-    await link.first().waitFor();
-    const listText = await link.innerText();
-    assert(listText.includes(sample.originalExam ? '真题 · 配套解析' : '旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 题位标记与来源不一致');
-    if (sample.originalExam) assert.doesNotMatch(listText, /样例|已答|未作答/);
-    await link.first().click();
-  } else {
-    await page.locator('.science-slots a').first().waitFor();
-    const link = page.locator(`.science-slots a[href="${itemHrefPrefix}${year}-${num}"]`);
-    assert.equal(await link.count(), 1, label + ' 卷面上该题位链接必须存在且唯一');
-    const listText = await link.innerText();
-    assert(listText.includes(sample.originalExam ? '真题 · 配套解析' : '旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 题位标记与来源不一致');
-    if (sample.originalExam) assert.doesNotMatch(listText, /样例|已答|未作答/);
-    await link.click();
-  }
+  const link = label === 'math'
+    ? page.locator(`.mp-slots a[href="${itemHrefPrefix}${year}/${num}"]`)
+    : page.locator(`.science-slots a[href="${itemHrefPrefix}${year}-${num}"]`);
+  await link.first().waitFor();
+  assert.equal(await link.count(), 1, label + ' 卷面上该题位链接必须存在且唯一');
+  assert.doesNotMatch(await page.locator('body').innerText(), /原题与旧解析/, label + ' 年卷整页不得混淆题面与解析来源');
+  const listText = await link.innerText();
+  assert(listText.includes(sample.originalExam ? '真题 · 配套解析' : '旧版题面与解析'), label + ' 题位标记与来源不一致');
+  if (sample.originalExam) assert.doesNotMatch(listText, /样例|已答|未作答|缺原题/);
+  else assert.match(listText, /缺原题/);
+  await link.click();
 
   await page.waitForURL(u => !u.pathname.endsWith('/' + year) && u.pathname.startsWith('/item/') ||
     (label === 'math' && u.pathname === `/solve/${year}/${num}`));
