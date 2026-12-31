@@ -271,8 +271,8 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   const meta = [scoreText(q.score), kindText].filter(Boolean).join(' · ')
   if (q.legacyLesson && !showSample) {
     return <div className="mp-paper">
-      <p className="paper-note" data-lesson-source-note="legacy">{q.legacyLesson.originalExam
-        ? '先看原卷题面，再做配套练习。自编样例另行记录。'
+      <p className={q.legacyLesson.originalExam ? 'paper-note mp-original-note' : 'paper-note'} data-lesson-source-note="legacy">{q.legacyLesson.originalExam
+        ? '原卷题面 · 配套分问与解析来自原课件。'
         : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。'}</p>
       <LegacyLessonView key={q.legacyLesson.id} lessonId={q.legacyLesson.id} request={request}
         score={q.score} onShowSample={() => setShowSample(true)}/>

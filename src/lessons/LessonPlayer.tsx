@@ -236,6 +236,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     ? `${slotInfo[2]} 年${SUBJECT_NAME[slotInfo[1]]} · 第 ${Number(slotInfo[3])} 题`
     : (view.source.exam || view.title)
   const exam = view.originalExam
+  const transcriptNote = exam ? '配套练习非精确照录' : '非精确照录'
   const points = score ?? view.score
   const sourceShort = '真题研习'
   const stepList = cur.steps ?? []
@@ -357,7 +358,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
   return <section className="ll-root" ref={rootRef} data-testid="legacy-lesson" data-lesson-id={view.id}>
     <div className="ll-topline">
       <span className="ll-badge">{sourceShort}</span>
-      {view.flagLabels.map(f => <span key={f} className="ll-badge ll-badge-flag">{f}</span>)}
+      {view.flagLabels.map(f => <span key={f} className="ll-badge ll-badge-flag">{exam && '配套练习 · '}{f}</span>)}
       <span className="ll-slot-name">{slotTitle}</span>
       {points && <span> · {points} 分</span>}
       <span className="ll-cur"> · 当前：{cur.unitLabel}{view.isSingle ? '' : `（${cur.stepLabel}）`}</span>
@@ -381,7 +382,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
       {view.requiredCount > 0 && <>已答对 {view.doneCount}/{view.requiredCount} · </>}
       {Boolean(view.manualReviewCount) && <>开放作答 {view.pendingCount}/{view.manualReviewCount} 待核</>}
       {(!view.manualReviewCount || view.requiredCount > 0) && <>{view.manualReviewCount ? ' · ' : ''}求助或看讲解后的答对不算独立做对</>}
-      {view.exactTranscript === false && <> · <span className="ll-flag-note">非精确照录</span></>}
+      {view.exactTranscript === false && <> · <span className="ll-flag-note">{transcriptNote}</span></>}
     </p>
     <details className="ll-source-details">
       <summary>来源与记录说明</summary>
@@ -390,7 +391,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
         {view.source.author
           ? (view.source.attributionAuthor ? ` · 原题署名 ${view.source.author}` : ` · ${view.source.author}`)
           : ''} · 修订 {view.sourceSha256.slice(0, 8)}
-        {view.exactTranscript === false && <span className="ll-flag-note"> · 非精确照录（{view.flagLabels.join('、')}）</span>}
+        {view.exactTranscript === false && <span className="ll-flag-note"> · {transcriptNote}（{view.flagLabels.join('、')}）</span>}
       </p>
       <p className="ll-meta" data-source-detail="1">本地配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
     </details>

@@ -450,7 +450,14 @@ async function checkLessons(context) {
       const legacyNote = page.locator('.mp-paper > [data-lesson-source-note="legacy"]');
       assert.equal(await legacyNote.count(), 1, '数学原解析页应显示来源说明');
       assert.equal(await legacyNote.isVisible(), true, '数学原解析页来源说明不可见');
-      assert.equal((await legacyNote.innerText()).trim(), spec.sample.originalExam ? '先看原卷题面，再做配套练习。自编样例另行记录。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '数学原解析页来源说明文案不精确');
+      assert.equal((await legacyNote.innerText()).trim(), spec.sample.originalExam ? '原卷题面 · 配套分问与解析来自原课件。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '数学原解析页来源说明文案不精确');
+      if (spec.sample.originalExam) {
+        await assertContrastHover(page, legacyNote, '数学原卷来源说明');
+        assert.equal(await legacyNote.evaluate(el => {
+          const [r, g, b] = getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number);
+          return g > r && g > b && g >= 220;
+        }), true, '数学原卷来源说明应使用浅绿色背景');
+      }
       assert.equal(await legacyNote.evaluate(el => el.nextElementSibling?.matches('[data-testid="legacy-lesson"]') === true), true, '来源说明应为 legacy-lesson 的兄弟节点');
       assert.equal(await root.locator('[data-lesson-source-note]').count(), 0, '来源说明不应嵌套在 legacy-lesson 内');
     }
@@ -839,7 +846,7 @@ async function checkLessons(context) {
     await page.waitForURL(u => u.pathname === '/solve/2024/8');
     const legacyNote8 = page.locator('.mp-paper > [data-lesson-source-note="legacy"]');
     await legacyNote8.waitFor();
-    assert.equal((await legacyNote8.innerText()).trim(), m8Badge.originalExam ? '先看原卷题面，再做配套练习。自编样例另行记录。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '恢复后第 8 题来源说明文案不精确');
+    assert.equal((await legacyNote8.innerText()).trim(), m8Badge.originalExam ? '原卷题面 · 配套分问与解析来自原课件。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '恢复后第 8 题来源说明文案不精确');
     const legacyRoot8 = page.locator('[data-testid="legacy-lesson"]');
     await legacyRoot8.waitFor();
     assert.equal(await legacyRoot8.getAttribute('data-lesson-id'), m8Id, '恢复后第 8 题旧解析标识与清单不一致');
@@ -1029,6 +1036,13 @@ async function checkLessons(context) {
     const txt = await page.locator('[data-testid="legacy-lesson"]').innerText();
     assert(txt.includes(mustHave));
     assert(txt.includes('非精确照录'));
+    if (views.get(id).originalExam) {
+      const root = page.locator('[data-testid="legacy-lesson"]');
+      assert.equal(await root.locator('.ll-topline .ll-badge-flag').innerText(), '配套练习 · ' + mustHave);
+      assert.equal(await root.locator('.ll-statusline .ll-flag-note').innerText(), '配套练习非精确照录');
+      await root.locator('.ll-source-details summary').click();
+      assert((await root.locator('.ll-source-details .ll-flag-note').innerText()).includes('配套练习非精确照录（' + mustHave + '）'));
+    }
     assert(!txt.includes('无答案提示'));
   }
 
