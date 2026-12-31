@@ -1,3 +1,4 @@
+import { examText } from './lib/exam-pack.mjs';
 import { repoRoot, repoUrl } from './paths.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync } from 'node:fs';
@@ -36,11 +37,10 @@ const memberReports = reportTable(execute, catalog.reportItems, true);
 const store = sqliteStore(db);
 upgradePersistence(store);
 const identity = createIdentity(store, process.env.STUDY_INVITES);
-// 显式离线暂存：仅当本机 .local/lessons/manifest.json 存在时读取；不存在则保持默认空，绝不自动找旧库。
+// 仅启动本机服务时接受显式课片覆盖。独立空包验收不读取任何课片。
 const stageFile = new URL('./.local/lessons/manifest.json', repoUrl);
-const stagedLessons = existsSync(stageFile)
-  ? createStagedLessonStore(JSON.parse(readFileSync(stageFile, 'utf8')))
-  : null;
+const stagedLessons = process.env.SPRINT_EMPTY_EXAMS === '1' ? null : createStagedLessonStore(
+  JSON.parse(local && existsSync(stageFile) ? readFileSync(stageFile, 'utf8') : examText(repoRoot)));
 const practice = assemblePractice({ items, store, drills, bank, graphFor, stagedLessons });
 
 function dispatch(request) {
