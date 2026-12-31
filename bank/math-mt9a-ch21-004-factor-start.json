@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-start",
+  "subject": "math",
+  "title": "由乘积求两根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把二次式写成两个一次因式的乘积，再分别令因式为零。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(x-8)(x+3)=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两个因式的乘积为 $0$，至少有一个因式等于零。"
+      },
+      {
+        "id": "s2",
+        "say": "分别解 $x-8=0$ 和 $x+3=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以 $x=8$ 或 $x=-3$，要把括号中的常数移到等号右边。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-3,8"
+      ],
+      "text": "答案为 -3,8。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

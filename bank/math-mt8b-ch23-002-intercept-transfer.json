@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-transfer",
+  "subject": "math",
+  "title": "两次平移后的位置（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "综合两次平移判断新直线与纵轴交点的位置，确定变化后的截距。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=-3x+1$ 先向左平移 $2$ 个单位，再向下平移 $5$ 个单位。新直线与纵轴交点的纵坐标是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "向左平移 $2$ 个单位，新直线上横坐标为 $x$ 的点来自原直线横坐标 $x+2$ 的点，代入得 $y=-3(x+2)+1=-3x-5$。"
+      },
+      {
+        "id": "s2",
+        "say": "再向下平移 $5$ 个单位，整条直线的纵坐标都减少 $5$，得 $y=-3x-5-5=-3x-10$。"
+      },
+      {
+        "id": "s3",
+        "say": "新直线与纵轴相交时 $x=0$，代入得 $y=-10$，所以交点的纵坐标是 $-10$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-10",
+      "value": -10,
+      "tol": 1e-9,
+      "text": "新直线与纵轴相交时 $x=0$，代入得 $y=-10$，所以交点的纵坐标是 $-10$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

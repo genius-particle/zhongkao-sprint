@@ -1,0 +1,106 @@
+{
+  "v": 2,
+  "id": "phys-density-transfer",
+  "subject": "phys",
+  "title": "空心模型的内腔",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch6_002",
+      "why": "用同种均匀材料的质量与体积之比求密度并换算。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch6_002",
+    "skill": "应用密度公式",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一件带注油孔的模型的外部总体积为100立方厘米，总质量为216克。它由密度为2.7克每立方厘米的均匀材料制成，内部只有一个空腔（含注油孔），忽略腔内空气质量。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "制作模型用掉了多少立方厘米的材料？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "材料密度只对应实物部分，用模型质量除以材料密度。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "材料密度只对应实物部分，用模型质量除以材料密度。"
+          },
+          {
+            "id": "s2",
+            "say": "材料体积为216÷2.7＝80立方厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "80",
+          "text": "材料体积为216÷2.7＝80立方厘米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "把空腔完全灌满密度为0.8克每立方厘米的油，需要多少克油？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "先从外部总体积中扣除材料体积，再用油的密度求质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先从外部总体积中扣除材料体积，再用油的密度求质量。"
+          },
+          {
+            "id": "s2",
+            "say": "空腔体积为100－80＝20立方厘米。"
+          },
+          {
+            "id": "s3",
+            "say": "需要的油为0.8×20＝16克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "16",
+          "text": "需要的油为0.8×20＝16克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

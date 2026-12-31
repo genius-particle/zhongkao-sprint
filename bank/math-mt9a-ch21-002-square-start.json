@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-square-start",
+  "subject": "math",
+  "title": "求平方方程的解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "识别已经配好的平方，把括号内的式子作为整体求根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "直接开平方",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $x^2=36$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $6^2=36$，所以 $6$ 是一个根。"
+      },
+      {
+        "id": "s2",
+        "say": "负数的平方也能为正，$(-6)^2=36$，只写正根会漏解。"
+      },
+      {
+        "id": "s3",
+        "say": "所以 $x=\\pm6$，两个根是 $-6$ 和 $6$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-6,6"
+      ],
+      "text": "答案为 -6,6。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

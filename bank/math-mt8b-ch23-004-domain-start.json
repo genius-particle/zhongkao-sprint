@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-start",
+  "subject": "math",
+  "title": "注水时间的范围（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "结合容量、时间或整数限制检验自变量的取值边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "容量为 $60$ 升的水箱已有 $12$ 升水，每分钟注入 $4$ 升，注满即停。从开始到停止，时间 $t$（分钟）的范围是哪一个？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "水量为 $12+4t$ 升，时间从零开始。"
+      },
+      {
+        "id": "s2",
+        "say": "容量要求 $12+4t\\le60$，所以 $t\\le12$。"
+      },
+      {
+        "id": "s3",
+        "say": "开始和注满的时刻都包含在内，故 $0\\le t\\le12$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0 \\le t \\le 15$"
+        },
+        {
+          "key": "B",
+          "text": "$0 < t < 12$"
+        },
+        {
+          "key": "C",
+          "text": "$0 \\le t \\le 12$"
+        },
+        {
+          "key": "D",
+          "text": "$12 \\le t \\le 60$"
+        }
+      ],
+      "text": "选 C。开始和注满的时刻都包含在内，故 $0\\le t\\le12$。"
+    }
+  }
+}

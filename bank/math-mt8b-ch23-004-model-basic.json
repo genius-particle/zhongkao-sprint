@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-basic",
+  "subject": "math",
+  "title": "水箱的余量（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分清固定量和单位变化量，建立关系式并解释计算结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "水箱中有 $90$ 升水，以每分钟 $6$ 升的速度排水。排水多少分钟后还剩 $24$ 升？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每分钟少 $6$ 升，排水 $t$ 分钟后余量为 $90-6t$ 升。"
+      },
+      {
+        "id": "s2",
+        "say": "令 $90-6t=24$，得 $6t=66$。"
+      },
+      {
+        "id": "s3",
+        "say": "解得 $t=11$，即排水 $11$ 分钟。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "11",
+      "value": 11,
+      "tol": 1e-9,
+      "text": "解得 $t=11$，即排水 $11$ 分钟。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

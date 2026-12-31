@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-retest-reserved",
+  "subject": "math",
+  "title": "一元二次方程的根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题自编。能力范围对照肖杨的 cn-math-taxonomy 14b50d4（cnm_221，CC BY-NC 4.0，生成题未经教师审核），未使用其题库文本或解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "复测仍考用配方法解一元二次方程的两个根，检验配方步骤是否稳定。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server",
+    "skill": "配方解方程"
+  },
+  "stem": {
+    "text": "解方程 $x^{2}+8x-9=0$。两个根不分先后，用逗号隔开，写作（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "看什么：方程是 $x^{2}+8x-9=0$，先把常数项移到右边，得到 $x^{2}+8x=9$，左边只留含 $x$ 的两项。"
+      },
+      {
+        "id": "s2",
+        "say": "怎么配方：一次项系数 $8$ 的一半是 $4$，两边同时加 $4^{2}=16$，得 $x^{2}+8x+16=25$，左边化为 $(x+4)^{2}=25$。"
+      },
+      {
+        "id": "s3",
+        "say": "开平方求解：$x+4=\\pm5$，解得 $x=1$ 或 $x=-9$。按从小到大写两个根是 -9,1；把两根分别代回原方程，可使等式成立。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-9,1"
+      ],
+      "text": "两个根为 -9,1，即 $x=-9$ 或 $x=1$。",
+      "input": {
+        "kind": "text",
+        "placeholder": "两个根用逗号隔开"
+      },
+      "rootPair": true
+    }
+  }
+}

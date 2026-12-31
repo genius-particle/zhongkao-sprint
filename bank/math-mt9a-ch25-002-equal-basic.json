@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-basic",
+  "subject": "math",
+  "title": "转盘的颜色（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "先分清等可能的基本结果，再数出满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "转盘分成 10 个等面积扇区，红色占 5 格，黄色占 3 格，绿色占 2 格。各格停到的机会相同，停到绿色的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "等可能的是 10 个格子，三种颜色所占格数不同。"
+      },
+      {
+        "id": "s2",
+        "say": "绿色占 2 格，所以概率为 $2/10=1/5$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/5",
+      "value": 0.2,
+      "tol": 1e-9,
+      "text": "绿色占 2 格，所以概率为 $2/10=1/5$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

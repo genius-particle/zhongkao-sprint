@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-basic",
+  "subject": "math",
+  "title": "一般式中的一次项系数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "先移项并合并同类项，再从一般式读出带符号的系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "在 $4x^2-9=0$ 中，按原式读出一次项系数。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一次项写成 $bx$，其中 $b$ 是要找的数。"
+      },
+      {
+        "id": "s2",
+        "say": "原式可以补写为 $4x^2+0x-9=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以 $b=0$，而 $-9$ 是常数项。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0",
+      "value": 0,
+      "tol": 1e-9,
+      "text": "所以 $b=0$，而 $-9$ 是常数项。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

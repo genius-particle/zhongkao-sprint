@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-transfer",
+  "subject": "math",
+  "title": "指数含字母的二次方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "由一元二次方程的定义同时限制次数为 2 且二次项系数不为 0，再读出系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "已知关于 $x$ 的方程 $(k-2)x^{|k|}+3x-1=0$ 是一元二次方程，求它的二次项系数。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一元二次方程要求未知数的最高次数为 $2$，所以指数满足 $|k|=2$，解得 $k=2$ 或 $k=-2$。"
+      },
+      {
+        "id": "s2",
+        "say": "同时二次项系数不能为 $0$，即 $k-2$ 不能等于 $0$，所以 $k=2$ 会使二次项消失，必须舍去，得 $k=-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "把 $k=-2$ 代入系数 $k-2$，得到 $-2-2=-4$，所以二次项系数是 $-4$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-4",
+      "value": -4,
+      "tol": 1e-9,
+      "text": "由 $|k|=2$ 且 $k-2$ 不等于 $0$ 得 $k=-2$，二次项系数为 $-4$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

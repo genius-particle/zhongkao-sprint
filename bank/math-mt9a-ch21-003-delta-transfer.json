@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-delta-transfer",
+  "subject": "math",
+  "title": "两个不相等实根的最大整数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "结合判别式大于零与二次项系数不为零两个条件，确定参数的最大整数值。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用判别式判断实根",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "若关于 $x$ 的一元二次方程 $kx^2-4x+1=0$ 有两个不相等的实根，求整数 $k$ 的最大值。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为是一元二次方程，二次项系数 $k$ 不能等于 $0$；此时 $a=k$，$b=-4$，$c=1$。"
+      },
+      {
+        "id": "s2",
+        "say": "有两个不相等的实根要求 $\\Delta=(-4)^2-4\\cdot k\\cdot1=16-4k>0$，解得 $k<4$。"
+      },
+      {
+        "id": "s3",
+        "say": "结合 $k$ 不能等于 $0$ 且 $k$ 为整数，满足 $k<4$ 的整数中最大的是 $3$，检验 $\\Delta=4>0$ 符合题意。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "由 $\\Delta=16-4k>0$ 得 $k<4$，又 $k$ 不能等于 $0$，最大整数 $k=3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个整数"
+      }
+    }
+  }
+}

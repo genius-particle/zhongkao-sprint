@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-basic",
+  "subject": "math",
+  "title": "平行线的位置（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "利用纵轴上横坐标为零的条件，确定截距及其变化。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 7,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=3x-2$ 向上平移 $5$ 个单位后，纵截距是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "原直线经过 $(0,-2)$。"
+      },
+      {
+        "id": "s2",
+        "say": "向上平移保持横坐标不变，纵坐标增加 $5$。"
+      },
+      {
+        "id": "s3",
+        "say": "新的纵截距为 $-2+5=3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "新的纵截距为 $-2+5=3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "v": 2,
+  "id": "integrated-probability-basic",
+  "subject": "math",
+  "title": "两枚转盘的积分",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "对同一组等可能有序结果按不同条件计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按不同条件筛选有序结果",
+    "order": 23,
+    "difficulty": "basic",
+    "purpose": "practice",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲盘有标着1、2、3的三个等大扇区，乙盘有标着1、2、3、4的四个等大扇区。两盘各转一次，结果相互独立，每个盘内各扇区被选中的机会相同。",
+    "figures": [],
+    "materials": [
+      { "id": "wheels", "art": "wheels", "alt": "甲盘三等分，乙盘四等分，扇区内标有积分" },
+      { "id": "scores", "rows": [["转盘", "扇区得分"], ["甲", "1、2、3"], ["乙", "1、2、3、4"]] }
+    ],
+    "notes": [
+      { "before": "p1", "id": "format", "label": "填写说明", "ask": "概率可以写成分数或小数。例如，$\\frac{\\sqrt{4}}{4}=0.5$，可输入 2/4 或 0.5。" }
+    ]
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "group": "两盘积分",
+      "label": "第1问",
+      "ask": "两个数之和为5的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "按指定和筛选两盘的有序数对。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "按甲盘的数分行，逐行找能凑成目标和的乙盘数。"
+          },
+          {
+            "id": "s2",
+            "say": "共有3×4=12种等可能结果，和为5的有(1,4)、(2,3)、(3,2)。"
+          },
+          {
+            "id": "s3",
+            "say": "所求概率为3/12=1/4。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "1/4",
+          "value": 0.25,
+          "tol": 1e-9,
+          "text": "所求概率为3/12=1/4。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "group": "两盘积分",
+      "label": "第2问",
+      "ask": "两个数之积至少为6的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "按乘积范围统计有利结果。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "固定甲盘的数，注意积恰好等于界限的情况也要计入。"
+          },
+          {
+            "id": "s2",
+            "say": "甲盘为1时没有符合的结果，为2时乙盘可取3或4，为3时乙盘可取2、3或4。"
+          },
+          {
+            "id": "s3",
+            "say": "在12种等可能结果中有5种符合，概率为5/12。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "5/12",
+          "value": 0.4166666666666667,
+          "tol": 1e-9,
+          "text": "在12种等可能结果中有5种符合，概率为5/12。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

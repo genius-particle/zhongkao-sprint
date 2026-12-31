@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-start",
+  "subject": "math",
+  "title": "搭配的列表（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按顺序逐支列举，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "上衣有红、蓝两件，裤子有黑、白两条。任选一件上衣和一条裤子，按上衣、裤子的顺序记录。哪一行列全了所有搭配且没有重复？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "固定红上衣可配黑裤或白裤，固定蓝上衣也有两种配法。"
+      },
+      {
+        "id": "s2",
+        "say": "按指定顺序得到红黑、红白、蓝黑、蓝白，选 C。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "红黑、蓝白"
+        },
+        {
+          "key": "B",
+          "text": "红黑、红白、蓝黑、蓝黑"
+        },
+        {
+          "key": "C",
+          "text": "红黑、红白、蓝黑、蓝白"
+        },
+        {
+          "key": "D",
+          "text": "黑红、白红、黑蓝、白蓝"
+        }
+      ],
+      "text": "按指定顺序得到红黑、红白、蓝黑、蓝白，选 C。"
+    }
+  }
+}

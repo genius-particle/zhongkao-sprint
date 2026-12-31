@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-replace-standard",
+  "subject": "math",
+  "title": "两次颜色不同（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "放回后第二次仍可抽到原来的对象，按完整分支计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 13,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "袋中有 2 红球、3 蓝球，除颜色外相同。随机摸一球，放回摇匀再摸一球。两次颜色不同的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把球编号，放回后共有 $5×5=25$ 种等可能结果。"
+      },
+      {
+        "id": "s2",
+        "say": "先红后蓝有 6 种，先蓝后红也有 6 种，所以概率为 $12/25$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "12/25",
+      "value": 0.48,
+      "tol": 1e-9,
+      "text": "先红后蓝有 6 种，先蓝后红也有 6 种，所以概率为 $12/25$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

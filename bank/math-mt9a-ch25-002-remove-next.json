@@ -1,0 +1,65 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-next",
+  "subject": "math",
+  "title": "依次取下两本书（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "不放回抽取时第二次可选的书减少一本，用分步乘法计算概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 20,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "书架上混放着 4 本小说和 3 本科普书，每本被取到的机会相同。依次随机取下 2 本，取下后不放回。取下的两本都是小说的概率是多少？可用分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "第一次从 7 本书中取，取到小说的概率为 $4/7$；取下后不放回，还剩 6 本书，其中小说 3 本。"
+      },
+      {
+        "id": "s2",
+        "say": "第二次取到小说的概率为 $3/6=1/2$。"
+      },
+      {
+        "id": "s3",
+        "say": "依次取两本都是小说，概率为 $4/7×3/6=12/42=2/7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2/7",
+      "value": 0.2857142857142857,
+      "tol": 0.000001,
+      "text": "依次取两本都是小说的概率为 $4/7×3/6=2/7$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-basic",
+  "subject": "math",
+  "title": "投篮记录（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "根据大量重复试验的记录，用目标事件的频率估计概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "小林在同一位置练习罚球 800 次，其中未投中 152 次。用这组数据估计他在相同条件下投中的概率，可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "记录给出的是未中次数，投中次数为 $800-152=648$。"
+      },
+      {
+        "id": "s2",
+        "say": "用投中频率估计，得到 $648/800=0.81$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0.81",
+      "value": 0.81,
+      "tol": 1e-9,
+      "text": "用投中频率估计，得到 $648/800=0.81$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

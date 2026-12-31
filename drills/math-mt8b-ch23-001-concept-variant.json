@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-variant",
+  "subject": "math",
+  "title": "指数里的参数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "由指数等于 1 且一次项系数不为零两个条件求参数 m，检验含变指数式子何时为一次函数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "已知函数 $y=(m-1)x^{m^2+m-1}+5$ 是一次函数，则 $m$ 的值是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一次函数要求自变量 $x$ 的次数为 $1$，所以指数 $m^2+m-1$ 应等于 $1$，同时一次项系数 $m-1$ 不能为 $0$。"
+      },
+      {
+        "id": "s2",
+        "say": "把指数条件整理为 $m^2+m-2=0$，因式分解得 $(m+2)(m-1)=0$，解得 $m=-2$ 或 $m=1$。"
+      },
+      {
+        "id": "s3",
+        "say": "检验两个值：当 $m=1$ 时一次项系数 $m-1=0$，式子退化为常量函数 $y=5$；当 $m=-2$ 时 $y=-3x+5$ 是一次函数，因此 $m=-2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-2",
+      "value": -2,
+      "tol": 1e-9,
+      "text": "由 $m^2+m-1=1$ 得 $m=-2$ 或 $m=1$，又 $m-1$ 不为 $0$，所以 $m=-2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "v": 2,
+  "id": "phys-density-next",
+  "subject": "phys",
+  "title": "陶粒排水",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch6_002",
+      "why": "用同种均匀材料的质量与体积之比求密度并换算。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch6_002",
+    "skill": "应用密度公式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "将质量为54克的一组材质相同的实心陶粒完全浸没在量筒的水中，水面读数由40毫升升到64毫升。陶粒不吸水，无气泡，水没有溢出。每毫升等于一立方厘米。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "这组陶粒的总体积是多少立方厘米？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "浸没后增加的读数对应陶粒排开的水量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "浸没后增加的读数对应陶粒排开的水量。"
+          },
+          {
+            "id": "s2",
+            "say": "陶粒总体积等于排开水的体积，为64－40＝24立方厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "24",
+          "text": "陶粒总体积等于排开水的体积，为64－40＝24立方厘米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "陶粒材料的密度是多少克每立方厘米？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "把整组的质量与整组陶粒的实际体积配对。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把整组的质量与整组陶粒的实际体积配对。"
+          },
+          {
+            "id": "s2",
+            "say": "材料密度为54÷24＝2.25克每立方厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "2.25",
+          "text": "材料密度为54÷24＝2.25克每立方厘米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

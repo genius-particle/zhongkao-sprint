@@ -1,0 +1,64 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-square-next",
+  "subject": "math",
+  "title": "括号平方等于零（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为隔日巩固自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "识别平方项等于 0 的特殊情形，把括号内整体当作一个数求重根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "直接开平方",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(3x-2)^2=0$。 写出全部实根，重根可只写一次。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $0$ 的平方是 $0$，也是唯一平方为 $0$ 的实数，所以 $(3x-2)^2=0$ 等价于 $3x-2=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "解这个一次方程：两边加 $2$ 得 $3x=2$，再除以 $3$ 得 $x=\\dfrac{2}{3}$。"
+      },
+      {
+        "id": "s3",
+        "say": "开平方时 $\\pm0$ 给出同一个值，方程有两个相等的实根，所以这个重根是 $\\dfrac{2}{3}$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "2/3,2/3"
+      ],
+      "text": "重根为 2/3,2/3，即 $x=\\dfrac{2}{3}$。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

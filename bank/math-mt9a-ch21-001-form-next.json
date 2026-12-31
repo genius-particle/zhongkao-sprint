@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-next",
+  "subject": "math",
+  "title": "化一般式后的一次项系数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为隔日巩固自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "先把括号展开并把右边各项移到左边，再合并同类项读出一次项系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "把方程 $(3x+2)(x-4)=2x-5$ 化为 $3x^2+bx+c=0$ 的形式，求一次项系数 $b$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先把左边展开：$(3x+2)(x-4)=3x^2-12x+2x-8=3x^2-10x-8$，可见一次项由两部分合并而来。"
+      },
+      {
+        "id": "s2",
+        "say": "再把右边的 $2x-5$ 移项，各项变号得 $-2x+5$，与左边的一次项合并：$-10x-2x=-12x$。"
+      },
+      {
+        "id": "s3",
+        "say": "整理得一般式 $3x^2-12x-3=0$，所以一次项系数是 $-12$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-12",
+      "value": -12,
+      "tol": 1e-9,
+      "text": "整理得 $3x^2-12x-3=0$，一次项系数是 $-12$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

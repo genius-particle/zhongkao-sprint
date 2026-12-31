@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-delta-standard",
+  "subject": "math",
+  "title": "用判别式研究方程的解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "在一般式中确定系数，计算判别式并判断实根情况。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用判别式判断实根",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $2x^2+3x+4=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "系数为 $a=2,b=3,c=4$。"
+      },
+      {
+        "id": "s2",
+        "say": "判别式为 $3^2-4\\times2\\times4=-23$。"
+      },
+      {
+        "id": "s3",
+        "say": "因为 $-23<0$，求根公式中的平方根在实数范围内没有意义，所以无实根。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "无实根",
+        "无实数根",
+        "没有实数根",
+        "无实数解",
+        "无解",
+        "没有实根",
+        "不存在实数解",
+        "没有实数解",
+        "不存在实根",
+        "不存在实数根",
+        "没有实解",
+        "无实解",
+        "不存在实解"
+      ],
+      "text": "答案为 无实根。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      }
+    }
+  }
+}

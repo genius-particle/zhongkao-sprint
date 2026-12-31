@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-next",
+  "subject": "math",
+  "title": "还原平移前的直线（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "由平移后的解析式逆向确定原直线在纵轴上的截距。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 10,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "将一条直线向下平移 $5$ 个单位后，得到直线 $y=-3x+2$。求原直线的纵截距。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "向下平移 $5$ 个单位，纵坐标减少 $5$。反过来，把 $y=-3x+2$ 向上平移 $5$ 个单位，就回到原直线。"
+      },
+      {
+        "id": "s2",
+        "say": "平移不改变斜率，原直线可设为 $y=-3x+b$；它向下平移 $5$ 个单位后是 $y=-3x+b-5$。"
+      },
+      {
+        "id": "s3",
+        "say": "令 $b-5=2$，得 $b=7$。所以原直线的纵截距是 $7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7",
+      "value": 7,
+      "tol": 1e-9,
+      "text": "令 $b-5=2$，得 $b=7$。所以原直线的纵截距是 $7$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-replace-retest",
+  "subject": "math",
+  "title": "组成偶数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "放回后第二次仍可抽到原来的对象，按完整分支计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从写有 1、2、3 的三张同样大小的卡片中随机抽一张，放回混匀后再抽一张。依次作为十位和个位，组成大于 20 的偶数的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "放回后每位都能取 1、2、3，得到 9 个等可能的两位数。"
+      },
+      {
+        "id": "s2",
+        "say": "个位只能是 2，符合条件的有 22、32，所以概率为 $2/9$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2/9",
+      "value": 0.2222222222222222,
+      "tol": 0.000001,
+      "text": "个位只能是 2，符合条件的有 22、32，所以概率为 $2/9$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}

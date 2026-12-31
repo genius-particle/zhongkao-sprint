@@ -1,0 +1,80 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality-next",
+  "subject": "math",
+  "title": "不超过给定高度（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "在图象上找到给定高度对应的分界点，再判断直线哪一侧低于该高度并检查等号能否取到。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图定范围",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。哪些 $x$ 使 $f(x)\\le 3$？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "在纵轴上找到高度 $3$，它与直线的公共点是 $(2,3)$，所以横坐标 $2$ 是满足条件的取值分界点。"
+      },
+      {
+        "id": "s2",
+        "say": "直线从左向右上升，在分界点左侧图象位于高度 $3$ 下方；不等式带等号，分界点本身也要取到。"
+      },
+      {
+        "id": "s3",
+        "say": "把左侧位置和取等条件合起来，解集为 $x\\le 2$，应选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x \\le 2$"
+        },
+        {
+          "key": "B",
+          "text": "$x < 2$"
+        },
+        {
+          "key": "C",
+          "text": "$x \\ge 2$"
+        },
+        {
+          "key": "D",
+          "text": "$x \\le 1$"
+        }
+      ],
+      "text": "分界点是 $(2,3)$，其左侧满足条件且可取等号，所以解集为 $x\\le 2$，选 A。"
+    }
+  }
+}

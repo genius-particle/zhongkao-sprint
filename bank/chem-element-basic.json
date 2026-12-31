@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-element-basic",
+  "subject": "chem",
+  "title": "石英中的硅（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch4_008",
+      "why": "按化学式计算各元素的质量份数，再按比例换算样品中的元素质量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch4_008",
+    "skill": "根据化学式求元素质量",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一块纯二氧化硅（SiO₂）样品重 30 克。相对原子质量为硅 28、氧 16。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "硅与氧的质量比化为最简整数比后，前项是多少？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "由原子个数比换算质量比。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先看氧元素符号右下角的数字，它表示几个氧原子？"
+          },
+          {
+            "id": "s2",
+            "say": "硅与氧的质量比为 28∶（16×2）＝28∶32。"
+          },
+          {
+            "id": "s3",
+            "say": "两项同除以 4 得 7∶8，前项是 7。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "7",
+          "text": "两项同除以 4 得 7∶8，前项是 7。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "样品中硅元素的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "由硅的质量份额求硅的质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "分母应包含样品中所有元素的质量份数。"
+          },
+          {
+            "id": "s2",
+            "say": "每 28＋32＝60 份二氧化硅中有 28 份硅。"
+          },
+          {
+            "id": "s3",
+            "say": "硅的质量为 30×28÷60＝14 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "30*28/60",
+          "text": "硅的质量为 30×28÷60＝14 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

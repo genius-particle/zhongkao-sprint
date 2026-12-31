@@ -1,0 +1,101 @@
+{
+  "v": 2,
+  "id": "phys-circuit-retest",
+  "subject": "phys",
+  "title": "找回电阻标签",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-9-full"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_9_ch17_002",
+      "why": "用定值电阻两端的电压和通过它的电流建立数量关系。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_9_ch17_002",
+    "skill": "运用欧姆定律",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一只定值电阻的标签脱落了。测得它两端的电压为3伏时，通过它的电流为0.15安。测量中电阻值不变。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "这只电阻的阻值是多少欧？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "电压与电流的比值就是电阻，注意比值的顺序。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "电压与电流的比值就是电阻，注意比值的顺序。"
+          },
+          {
+            "id": "s2",
+            "say": "电阻为3÷0.15＝20欧。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "20",
+          "text": "电阻为3÷0.15＝20欧。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "要让电流达到0.25安，电阻两端应加多少伏电压？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "用目标电流乘以刚求出的电阻。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "用目标电流乘以刚求出的电阻。"
+          },
+          {
+            "id": "s2",
+            "say": "所需电压为0.25×20＝5伏。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "5",
+          "text": "所需电压为0.25×20＝5伏。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

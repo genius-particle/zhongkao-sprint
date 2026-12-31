@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-solution-basic",
+  "subject": "chem",
+  "title": "配一杯糖水（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9b_ch9_006",
+      "why": "根据溶质和溶液质量的变化计算溶质的质量分数。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9b_ch9_006",
+    "skill": "计算溶质的质量分数",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "将 12 克蔗糖完全溶于 68 克水，配制过程中没有物质损失。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "所得溶液的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "区分溶剂质量和溶液质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "溶解后，蔗糖的质量应计入哪一部分？"
+          },
+          {
+            "id": "s2",
+            "say": "蔗糖是溶质，水是溶剂，两者都在溶液中。"
+          },
+          {
+            "id": "s3",
+            "say": "溶液质量为 12＋68＝80 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "12+68",
+          "text": "溶液质量为 12＋68＝80 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "蔗糖的质量分数是多少？只填百分号前的数。",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "用蔗糖质量除以溶液总质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先确定分母应取水的质量还是糖水的质量。"
+          },
+          {
+            "id": "s2",
+            "say": "蔗糖有 12 克，整杯糖水有 80 克。"
+          },
+          {
+            "id": "s3",
+            "say": "蔗糖的质量分数为 12÷80×100%＝15%。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "12/80*100",
+          "text": "蔗糖的质量分数为 12÷80×100%＝15%。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

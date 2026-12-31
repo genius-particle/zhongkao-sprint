@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-variant",
+  "subject": "math",
+  "title": "拆分中间项（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把二次式写成两个一次因式的乘积，再分别令因式为零。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 14,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用因式分解法解 $2x^2-7x+3=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把 $-7x$ 拆成 $-6x-x$，便于前后两组提出相同的括号。"
+      },
+      {
+        "id": "s2",
+        "say": "分组得 $2x(x-3)-(x-3)=0$，所以 $(2x-1)(x-3)=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "由 $2x-1=0$ 或 $x-3=0$ 得 $x=1/2$ 或 $x=3$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "1/2,3"
+      ],
+      "text": "答案为 1/2,3。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

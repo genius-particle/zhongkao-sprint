@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-basic",
+  "subject": "math",
+  "title": "补齐列表（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按顺序逐支列举，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 7,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲箱有编号为 1、2 的球各一个，乙箱有编号为 3、4、5 的球各一个。从每箱各取一球，按甲、乙顺序把编号写成两位数。表中已有 13、14、15、23、25，漏了哪个数？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "十位为 1 时已列全，十位为 2 时个位也可取 3、4、5。"
+      },
+      {
+        "id": "s2",
+        "say": "已有 23、25，所以缺少 $24$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "24",
+      "value": 24,
+      "tol": 1e-9,
+      "text": "已有 23、25，所以缺少 $24$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

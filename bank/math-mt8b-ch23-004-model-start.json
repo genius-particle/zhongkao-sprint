@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-start",
+  "subject": "math",
+  "title": "租车费用（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分清固定量和单位变化量，建立关系式并解释计算结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "租车一次收服务费 $6$ 元，另按每小时 $4$ 元计费。租 $5$ 小时共需多少元？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "服务费只收一次，计时费随时长增加。"
+      },
+      {
+        "id": "s2",
+        "say": "租 $x$ 小时需 $6+4x$ 元。"
+      },
+      {
+        "id": "s3",
+        "say": "代入 $5$ 得 $6+4\\times5=26$ 元。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "26",
+      "value": 26,
+      "tol": 1e-9,
+      "text": "代入 $5$ 得 $6+4\\times5=26$ 元。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

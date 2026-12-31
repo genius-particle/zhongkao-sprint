@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-element-retest",
+  "subject": "chem",
+  "title": "氨中的氢（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch4_008",
+      "why": "按化学式计算各元素的质量份数，再按比例换算样品中的元素质量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch4_008",
+    "skill": "根据化学式求元素质量",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "资料卡记录了 34 克纯氨（NH₃）。相对原子质量为氮 14、氢 1。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "氨的相对分子质量是多少？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "根据氨的化学式计算相对分子质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先数清一个氨分子中各类原子的个数。"
+          },
+          {
+            "id": "s2",
+            "say": "一个氨分子含一个氮原子和三个氢原子。"
+          },
+          {
+            "id": "s3",
+            "say": "相对分子质量为 14＋3×1＝17。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "14+3*1",
+          "text": "相对分子质量为 14＋3×1＝17。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "这份氨含氢元素多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "由氢原子的质量份数换算氢的质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把所有氢原子的相对原子质量相加后再求占比。"
+          },
+          {
+            "id": "s2",
+            "say": "氢占氨质量的 3／17。"
+          },
+          {
+            "id": "s3",
+            "say": "氢的质量为 34×3÷17＝6 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "34*3/17",
+          "text": "氢的质量为 34×3÷17＝6 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

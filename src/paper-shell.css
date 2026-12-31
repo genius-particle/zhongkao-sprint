@@ -1,0 +1,9 @@
+.mp-paper { display: grid; gap: 12px; line-height: 1.7; overflow-wrap: anywhere }
+.mp-paper button { font: inherit; touch-action: manipulation }
+
+.mp-year > a[href="/solve"], .mp-paper[role="alert"] > a[href^="/solve"] {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+  border-radius: 14px; background: white; border: 1px solid var(--color-primary); color: #17574b; font-weight: 600; text-decoration: none;
+}
+.mp-year > a[href="/solve"]:hover, .mp-paper[role="alert"] > a[href^="/solve"]:hover { background: #e2f3e5; color: #136452 }
+.mp-year > a[href="/solve"]:focus-visible, .mp-paper[role="alert"] > a[href^="/solve"]:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px }

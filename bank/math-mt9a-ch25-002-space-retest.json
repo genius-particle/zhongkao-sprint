@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-retest",
+  "subject": "math",
+  "title": "两枚转盘的记录（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按顺序逐支列举，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 10,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲转盘标有 1、2、3，乙转盘标有 1、2。各转一次，按甲、乙顺序把结果写成两位数。哪一组列全了十位大于个位的结果？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "十位是 1 时没有更小的个位，十位是 2 时只有 21。"
+      },
+      {
+        "id": "s2",
+        "say": "十位是 3 时有 31 和 32，合起来选 B。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "12、13、23"
+        },
+        {
+          "key": "B",
+          "text": "21、31、32"
+        },
+        {
+          "key": "C",
+          "text": "21、32"
+        },
+        {
+          "key": "D",
+          "text": "11、21、22、31、32"
+        }
+      ],
+      "text": "十位是 3 时有 31 和 32，合起来选 B。"
+    }
+  }
+}

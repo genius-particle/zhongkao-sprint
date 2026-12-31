@@ -1,0 +1,67 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality-retest",
+  "subject": "math",
+  "title": "限定区间内的整数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "根据直线与指定高度的相对位置判断范围，检查端点是否满足条件。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图定范围",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。在 $-3\\le x\\le 3$ 内，有几个整数使 $f(x)>1$？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "图象在 $(1,1)$ 处达到高度 $1$，向左更高。"
+      },
+      {
+        "id": "s2",
+        "say": "同时满足两个条件的范围是 $-3\\le x<1$。"
+      },
+      {
+        "id": "s3",
+        "say": "整数有 $-3,-2,-1,0$，共 $4$ 个。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "4",
+      "value": 4,
+      "tol": 1e-9,
+      "text": "整数有 $-3,-2,-1,0$，共 $4$ 个。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

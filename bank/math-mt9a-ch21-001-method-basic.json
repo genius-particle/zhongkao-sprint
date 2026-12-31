@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-method-basic",
+  "subject": "math",
+  "title": "乘积形式的方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "辨认一元二次方程的结构，按指定的第一步选择解法。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "根据结构选择解法",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(2x+1)(x-7)=0$，要直接令两个因式分别为零，应选哪种方法？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "等式左边是两个因式的乘积，右边是 $0$。"
+      },
+      {
+        "id": "s2",
+        "say": "乘积为零，所以 $2x+1=0$ 或 $x-7=0$，无需先展开。"
+      },
+      {
+        "id": "s3",
+        "say": "这是因式分解法。如果除以 $x-7$，就会漏掉 $x=7$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开平方法"
+        },
+        {
+          "key": "B",
+          "text": "配方法"
+        },
+        {
+          "key": "C",
+          "text": "公式法"
+        },
+        {
+          "key": "D",
+          "text": "因式分解法"
+        }
+      ],
+      "text": "选 D。这是因式分解法。如果除以 $x-7$，就会漏掉 $x=7$。"
+    }
+  }
+}

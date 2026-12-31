@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-start",
+  "subject": "math",
+  "title": "已知纵截距和一点（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "将点的坐标代入一次函数，确定斜率和常数项。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数 $y=kx+3$ 经过 $(2,9)$，求 $k$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "点在图象上，横纵坐标满足函数关系。"
+      },
+      {
+        "id": "s2",
+        "say": "代入得 $9=2k+3$，即 $2k=6$。"
+      },
+      {
+        "id": "s3",
+        "say": "解得 $k=3$，所以 $y=3x+3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "解得 $k=3$，所以 $y=3x+3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

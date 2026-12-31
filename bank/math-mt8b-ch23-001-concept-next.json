@@ -1,0 +1,75 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-next",
+  "subject": "math",
+  "title": "不同式子的归类（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "在四个形式不同的式子中辨认 y=kx（k≠0）的正比例函数，并排除含常数项、常量函数和含二次项的式子。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "已知下列四个函数，其中 $y$ 是 $x$ 的正比例函数的是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "正比例函数应能写成 $y=kx$ 的形式，其中 $k$ 不为 $0$，也就是一次函数中常数项 $b=0$ 的情形，判断时要逐一化简。"
+      },
+      {
+        "id": "s2",
+        "say": "$y=-\\frac{x}{2}$ 可以化为 $y=-\\frac{1}{2}x$，它的一次项系数为 $-\\frac{1}{2}$ 不为 $0$，并且没有常数项。"
+      },
+      {
+        "id": "s3",
+        "say": "$y=2x-1$ 含常数项 $-1$，$y=7$ 中 $x$ 的系数为 $0$，$y=x^2$ 含二次项，都不是正比例函数，因此选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y=-\\frac{x}{2}$"
+        },
+        {
+          "key": "B",
+          "text": "$y=2x-1$"
+        },
+        {
+          "key": "C",
+          "text": "$y=7$"
+        },
+        {
+          "key": "D",
+          "text": "$y=x^2$"
+        }
+      ],
+      "text": "选 A。$y=-\\frac{x}{2}=-\\frac{1}{2}x$ 中系数 $-\\frac{1}{2}$ 不为 $0$ 且 $b=0$，是正比例函数；另外三个分别是含常数项的一次函数、常量函数和含二次项的函数。"
+    }
+  }
+}

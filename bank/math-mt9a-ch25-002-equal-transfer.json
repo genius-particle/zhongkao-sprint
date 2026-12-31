@@ -1,0 +1,65 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-transfer",
+  "subject": "math",
+  "title": "骰子面上的数字（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按六个面的等可能结果计数，不把重复出现的数字当成等可能结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一枚正方体骰子的六个面上分别标着 1、1、2、2、3、3，每个面朝上的机会相同。投掷一次，朝上一面是奇数的概率是多少？可用分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "六个面除所标数字外相同，朝上的面共有 $6$ 个等可能结果，不能只按 1、2、3 三种数字计算。"
+      },
+      {
+        "id": "s2",
+        "say": "标着奇数的面有标 1 的两个面和标 3 的两个面，共 $4$ 个。"
+      },
+      {
+        "id": "s3",
+        "say": "所以朝上一面是奇数的概率为 $4/6=2/3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2/3",
+      "value": 0.6666666666666666,
+      "tol": 0.000001,
+      "text": "标着奇数的面共 $4$ 个，所以概率为 $4/6=2/3$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}

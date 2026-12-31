@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-001-event-retest",
+  "subject": "math",
+  "title": "连续两次的点数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_001",
+      "why": "根据事件能否发生判断概率范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_001",
+    "skill": "辨别事件与概率范围",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "把一枚点数为 1 至 6 的均匀骰子独立掷两次。哪个事件必然发生？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两次点数最小都是 1，所以和至少为 2。"
+      },
+      {
+        "id": "s2",
+        "say": "掷出 2、1 时其余三项都不成立，因此选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "点数之和至少是 2"
+        },
+        {
+          "key": "B",
+          "text": "两次点数相同"
+        },
+        {
+          "key": "C",
+          "text": "第二次点数较大"
+        },
+        {
+          "key": "D",
+          "text": "点数之和是偶数"
+        }
+      ],
+      "text": "掷出 2、1 时其余三项都不成立，因此选 A。"
+    }
+  }
+}

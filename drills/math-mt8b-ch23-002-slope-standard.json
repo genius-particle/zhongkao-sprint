@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-standard",
+  "subject": "math",
+  "title": "从表格看变化率（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "从变化量或斜率的符号判断函数值的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数的两组数据如下，$x$ 每增加 $1$，$y$ 的变化量是多少？$\\begin{array}{c|rr}x&-1&5\\\\\\hline y&7&-5\\end{array}$",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "从左列到右列，$x$ 增加 $5-(-1)=6$。"
+      },
+      {
+        "id": "s2",
+        "say": "相应的函数值变化量为 $-5-7=-12$。"
+      },
+      {
+        "id": "s3",
+        "say": "单位变化量为 $-12\\div6=-2$，即每次减少 $2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-2",
+      "value": -2,
+      "tol": 1e-9,
+      "text": "单位变化量为 $-12\\div6=-2$，即每次减少 $2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

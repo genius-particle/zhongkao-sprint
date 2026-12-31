@@ -1,0 +1,64 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-common-transfer",
+  "subject": "math",
+  "title": "平方等于自身六倍的数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把文字关系列成二次方程，移项后提取公因式，避免两边同除以未知数而漏掉零根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "提公因式保留零根",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一个数的平方等于它的 $6$ 倍，求这个数。写出全部可能的值，用逗号隔开。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设这个数为 $x$，由“平方等于它的 $6$ 倍”列方程得 $x^2=6x$。"
+      },
+      {
+        "id": "s2",
+        "say": "把右边的 $6x$ 移到左边得 $x^2-6x=0$，提取公因式 $x$ 得 $x(x-6)=0$；不能两边同除以 $x$，否则会漏掉 $x=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "令两个因式分别为 $0$：$x=0$ 或 $x-6=0$，得 $x=0$ 或 $x=6$，所以这个数是 $0$ 或 $6$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "0,6"
+      ],
+      "text": "这个数是 $0$ 或 $6$，写作 0,6。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填所有可能的值，用逗号隔开"
+      },
+      "rootPair": true
+    }
+  }
+}

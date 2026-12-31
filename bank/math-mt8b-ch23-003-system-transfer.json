@@ -1,0 +1,72 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system-transfer",
+  "subject": "math",
+  "title": "第四象限内的交点（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "在第四象限读出两条直线交点的正横坐标与负纵坐标，并按有序数对写出解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读交点解方程组",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中两条直线分别表示 $y=f(x)$ 与 $y=g(x)$。按 $(x,y)$ 的顺序写出由这两个函数组成的方程组的解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "方程组的解对应两条直线的交点，先找出两条直线相遇的位置，再分别读取它的横、纵坐标。"
+      },
+      {
+        "id": "s2",
+        "say": "交点在纵轴右侧三格，横坐标是 $3$；在横轴下方一格，纵坐标是 $-1$，纵坐标带负号。"
+      },
+      {
+        "id": "s3",
+        "say": "按 $(x,y)$ 的顺序写成 $(3,-1)$，不要把负号漏掉或写反横纵坐标。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "(3,-1)",
+        "3,-1",
+        "（3，-1）",
+        "3，-1"
+      ],
+      "text": "交点为 $(3,-1)$，所以方程组的解为 $(3,-1)$。",
+      "input": {
+        "kind": "text",
+        "format": "ordered-pair",
+        "placeholder": "填 (x,y)"
+      }
+    }
+  }
+}

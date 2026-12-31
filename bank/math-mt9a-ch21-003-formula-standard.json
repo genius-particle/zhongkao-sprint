@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-formula-standard",
+  "subject": "math",
+  "title": "公式法中的分子与分母（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "由一般式代入求根公式，处理负号和分母，再分别计算两根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用求根公式求解",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 13,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用公式法解 $6x^2+x-2=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $a=6,b=1,c=-2$，所以 $\\Delta=1+48=49$。"
+      },
+      {
+        "id": "s2",
+        "say": "代入得 $x=(-1\\pm7)/12$。整个分子都要除以 $12$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以两根是 $6/12=1/2$ 和 $-8/12=-2/3$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-2/3,1/2"
+      ],
+      "text": "答案为 -2/3,1/2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

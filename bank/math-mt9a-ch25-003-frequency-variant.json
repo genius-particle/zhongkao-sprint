@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-variant",
+  "subject": "math",
+  "title": "观察累计频率（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "根据大量重复试验的记录，用目标事件的频率估计概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "在相同条件下反复抛一枚瓶盖。累计抛 20、100、1000、3000、5000 次时，盖口向上的累计频率依次为 0.5、0.42、0.383、0.379、0.381。哪个判断最合理？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "累计次数较大时，后三个频率都在 0.38 附近小幅波动。"
+      },
+      {
+        "id": "s2",
+        "say": "所以选 B。频率能帮助估计概率，不能确定下一次的结果。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "概率一定是 0.5"
+        },
+        {
+          "key": "B",
+          "text": "可以估计概率约为 0.38"
+        },
+        {
+          "key": "C",
+          "text": "下次一定盖口向下"
+        },
+        {
+          "key": "D",
+          "text": "以后频率一定等于 0.381"
+        }
+      ],
+      "text": "所以选 B。频率能帮助估计概率，不能确定下一次的结果。"
+    }
+  }
+}

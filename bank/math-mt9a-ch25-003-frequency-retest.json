@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-retest",
+  "subject": "math",
+  "title": "检验零件（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "根据大量重复试验的记录，用目标事件的频率估计概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "在同一生产条件下，随机检验 1200 个零件，其中 1116 个合格。根据检验数据估计随机取一个零件不合格的概率，可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "不合格零件有 $1200-1116=84$ 个。"
+      },
+      {
+        "id": "s2",
+        "say": "用不合格频率估计，得到 $84/1200=0.07$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0.07",
+      "value": 0.07,
+      "tol": 1e-9,
+      "text": "用不合格频率估计，得到 $84/1200=0.07$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

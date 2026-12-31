@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-next",
+  "subject": "math",
+  "title": "一次函数的两点与函数值（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "把两个点的坐标成对代入一次函数，先求斜率再求常数项，最后计算指定函数值。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数 $f(x)=kx+b$ 的图象经过 $(3,-4)$ 和 $(-1,8)$，求 $f(4)$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设 $f(x)=kx+b$，把两个已知点的横、纵坐标成对代入，得 $3k+b=-4$ 和 $-k+b=8$，不要颠倒点的坐标顺序。"
+      },
+      {
+        "id": "s2",
+        "say": "两式相减消去 $b$：$(3k+b)-(-k+b)=-4-8$，即 $4k=-12$，解得 $k=-3$；把 $k=-3$ 代回 $-k+b=8$ 得 $b=5$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以 $f(x)=-3x+5$，把 $x=4$ 代入得 $f(4)=-3\\times4+5=-7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-7",
+      "value": -7,
+      "tol": 1e-9,
+      "text": "所以 $f(x)=-3x+5$，把 $x=4$ 代入得 $f(4)=-7$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

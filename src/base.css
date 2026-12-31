@@ -1,0 +1,122 @@
+* { box-sizing: border-box }
+/* 全站语义色（品牌单源见 product.config.json，由 scripts/app-check.mjs 核对 --color-brand/--color-background）。
+   值与抽取前渲染一致；题图、图例、公式和离线页保留各自配色。 */
+:root {
+  font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  --color-text: #182f2d;
+  --color-muted: #516963;
+  --color-background: #f5f6f0;
+  --color-border: #dee4d9;
+  --color-brand: #164d42;
+  --color-brand-accent: #defa9a;
+  --color-primary: #176052;
+  --color-primary-strong: #0c4338;
+  --color-success: #edf7eb;
+  --color-danger: #9d331f;
+  --color-focus: #167364;
+  --subject-math: #2968a1;
+  --subject-physics: #974e09;
+  --subject-chemistry: #176052;
+}
+body, h1, h2, h3, p, ol { margin: 0 }
+body { display: flex; flex-direction: column; min-height: 100dvh }
+body > main.wrap { flex: 1 }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px }
+.recovery { padding: 32px; background: white; border: 1px solid var(--color-border); border-radius: 20px }
+.recovery p { margin: 12px 0 }
+.recovery button { margin: 12px 16px 12px 0 }
+.recovery a { color: #166251; display: inline-block; padding: 12px 0; font-weight: 600 }
+.login-card { max-width: 500px; margin: 2rem auto; background: #fff; border: 1px solid #d7e1d9; border-radius: 20px; padding: clamp(20px,4vw,36px) }
+.login-card h1 { font-size: 26px; color: var(--color-brand) }
+.login-card h2 { font-size: 18px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #d7e1d9 }
+.login-card p { color: #526763; margin: 8px 0 18px }
+.login-card form, .login-card label { display: grid; gap: 12px }
+.login-card label { margin: 0; padding: 0; border: 0; gap: 5px; font-size: 16px; font-weight: 600 }
+.login-card input { width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid #90a9a0; border-radius: 10px; font: inherit }
+.login-card form button { margin-top: 4px }
+.login-card div { display: flex; gap: 12px }
+.login-card div button { flex: 1; color: #155e4c; background: #eaf3ed }
+.login-card [role=alert] { color: #982f28; margin: 0 }
+.wrap { width: min(880px, 91%); margin: auto }
+header { background: #fff; border-bottom: 1px solid #e3e7df }
+header div, header a, .hero, .progress, .tasks li, label { display: flex; align-items: center; gap: 14px }
+header div, .hero { justify-content: space-between }
+header div { height: 74px }
+header a { color: inherit; font-size: 21px; font-weight: 800; text-decoration: none; gap: 10px }
+body > header a { min-width: 44px; min-height: 44px }
+header span, footer, small { font-size: 14px; color: var(--color-muted) }
+header b { padding: 0 8px; color: inherit }
+main { outline: none; padding-top: 32px }
+.hero { background: var(--color-brand); color: #fff; border-radius: 22px; padding: 24px 44px }
+.hero strong { color: var(--color-brand-accent); letter-spacing: .12em }
+.hero h1 { font-size: 38px; line-height: 1.4; margin: 4px 0 }
+.hero svg { width: 32%; max-width: 240px }
+.progress { margin-top: 16px; font-size: 14px }
+progress { width: 154px; height: 7px; border: 0; appearance: none; border-radius: 10px; overflow: hidden; background: #537b6f }
+progress::-webkit-progress-bar { background: #537b6f }
+progress::-webkit-progress-value { background: var(--color-brand-accent) }
+progress::-moz-progress-bar { background: var(--color-brand-accent) }
+h2 { font-size: 21px; margin: 22px 0 12px }
+.tasks, article { border: 1px solid var(--color-border); background: white; border-radius: 20px; padding: 0 28px }
+.tasks li { padding: 19px 0; gap: 20px }
+.tasks li + li { border-top: 1px solid #e7ebe5 }
+.number { font: italic bold 21px Georgia, serif; color: #236555; background: #eef5e9; border-radius: 12px; padding: 11px 12px }
+h3 { font-size: 18px }
+button { color: white; background: var(--color-primary); padding: 11px 22px; border-radius: 12px; border: 0; font: inherit; font-weight: 600; min-height: 46px; cursor: pointer }
+.tasks button { margin-left: auto; flex-shrink: 0 }
+button:hover { background: var(--color-primary-strong) }
+/* 禁用按钮：浅灰绿底配深绿字（对比 5.3），不用整体透明度淡化；hover 不变回可用色 */
+button:disabled, button:disabled:hover { background: #caddd3; color: #2f5d51; cursor: default }
+button span { padding-left: 8px }
+footer { text-align: center; padding: 20px 0 }
+.back { background: transparent; color: #166251; padding: 0; margin-bottom: 12px }
+.back:hover { background: transparent; text-decoration: underline }
+article { padding: 32px 40px }
+article strong { color: #206656 }
+article h1 { font-size: 24px; line-height: 1.65; margin: 20px 0 }
+i { font: italic 1.08em Georgia, serif }
+label, input[type=text] { border: 1px solid #c8d5ce; border-radius: 12px; padding: 12px 16px; font-size: 18px; margin: 10px 0; width: 100% }
+label { cursor: pointer }
+fieldset { min-inline-size: 0; margin: 0; border: 0; padding: 0 }
+.choice-radio { position: relative; display: block; margin: 0; font: inherit; cursor: pointer }
+.choice-radio input[type=radio] { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0 }
+.choice-radio:has(:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px }
+.choice-radio:has(:disabled) { cursor: default }
+input[type=radio] { accent-color: var(--color-primary); width: 18px; height: 18px; flex-shrink: 0 }
+label:hover, label:has(:checked) { background: #f1f8ed; border-color: var(--color-primary) }
+.feedback { background: #fff6e3; padding: 16px 20px; border-radius: 12px; margin-bottom: 18px; overflow-wrap: anywhere }
+.feedback ol { padding-left: 22px }
+.feedback li { margin-top: 6px }
+.ok { background: var(--color-success) }
+.error { color: var(--color-danger); margin: 18px 0 }
+@media (max-width: 640px) {
+  .hero, article { padding: 22px }
+  .hero svg, .number, button span, header span { display: none }
+  .hero h1 { font-size: 32px }
+  .tasks { padding: 0 16px }
+  .tasks li { gap: 8px }
+  h3 { font-size: 16px }
+  button { padding: 10px 12px; font-size: 15px }
+  article h1 { font-size: 20px }
+  label { font-size: 16px; gap: 8px; padding: 12px }
+}
+
+.help { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap }
+.error:empty { margin: 0 }
+a.back { display: inline-block; text-decoration: none; font-weight: 600 }
+a.back:has(~ article) { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; margin-bottom: 4px }
+.exam-page > a.back { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; margin-bottom: 8px }
+.exam-page > a.back:has(+ a.back) { margin-inline-end: 8px; max-width: calc(100% - 8px) }
+.feedback button { margin-top: 10px }
+.schedule { display: block; color: var(--color-primary); font-weight: 600 }
+
+@media (orientation: landscape) and (min-width: 1000px) and (max-height: 900px) {
+  main:has(article) { padding-top: 8px }
+  article { padding: 16px 36px }
+  article h1 { margin: 12px 0 }
+  article label { padding-block: 9px; margin-block: 8px }
+  .feedback { padding-block: 12px; margin-bottom: 12px }
+  footer { padding-block: 10px }
+}

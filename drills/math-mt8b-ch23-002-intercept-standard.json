@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-standard",
+  "subject": "math",
+  "title": "经过原点的条件（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "利用纵轴上横坐标为零的条件，确定截距及其变化。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 8,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=-2x+3m-6$ 经过原点，求 $m$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "过原点意味着纵截距为 $0$。"
+      },
+      {
+        "id": "s2",
+        "say": "令 $3m-6=0$，得 $3m=6$。"
+      },
+      {
+        "id": "s3",
+        "say": "两边同除以 $3$，得 $m=2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2",
+      "value": 2,
+      "tol": 1e-9,
+      "text": "两边同除以 $3$，得 $m=2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

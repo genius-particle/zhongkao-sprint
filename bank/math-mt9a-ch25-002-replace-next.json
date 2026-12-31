@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-replace-next",
+  "subject": "math",
+  "title": "放回抽两次的和（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "放回后每次都有 4 张可选，按两次有序结果计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "盒中有四张同样大小的卡片，分别写有 1、2、3、4。每次随机抽一张，记下数字后放回混匀，再抽一张。两次抽到的数字之和为 5 的概率是多少？可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每次抽出后都放回，第二次仍有 $4$ 张可选，两次共有 $4×4=16$ 个等可能的有序结果。"
+      },
+      {
+        "id": "s2",
+        "say": "两次数字之和为 5 的有 $(1,4)$、$(2,3)$、$(3,2)$、$(4,1)$，共 $4$ 个。"
+      },
+      {
+        "id": "s3",
+        "say": "所以两次抽到的数字之和为 5 的概率为 $4/16=1/4$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/4",
+      "value": 0.25,
+      "tol": 1e-9,
+      "text": "和为 5 的有序结果共 $4$ 个，所以概率为 $4/16=1/4$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

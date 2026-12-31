@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-start",
+  "subject": "math",
+  "title": "解析式里的函数类型（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "要求从解析式是否为 y=kx+b（k≠0）的形式判断一次函数，并区分常量函数与含二次项、分式项的式子。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "下列函数中，$y$ 是 $x$ 的一次函数的是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一次函数的一般形式是 $y=kx+b$，其中 $k$ 不为 $0$，自变量 $x$ 的次数是 $1$，且 $x$ 不出现在分母里。"
+      },
+      {
+        "id": "s2",
+        "say": "$y=5$ 中看不到一次项，$x$ 的系数为 $0$，它是常量函数；$y=x^2+1$ 含 $x^2$，$y=\\frac{2}{x}$ 中 $x$ 在分母上，它们都不符合一次函数的形式。"
+      },
+      {
+        "id": "s3",
+        "say": "只有 $y=-2x+3$ 的一次项系数 $k=-2$ 不为 $0$、常数项 $b=3$，可以写成 $y=kx+b$（$k$ 不为 $0$）的形式，所以选 C。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "$y=5$"
+        },
+        {
+          "key": "B",
+          "text": "$y=x^2+1$"
+        },
+        {
+          "key": "C",
+          "text": "$y=-2x+3$"
+        },
+        {
+          "key": "D",
+          "text": "$y=\\frac{2}{x}$"
+        }
+      ],
+      "text": "选 C。$y=-2x+3$ 含 $x$ 的一次项且系数 $-2$ 不为 $0$，符合 $y=kx+b$（$k$ 不为 $0$）的形式；$y=5$ 是常量函数，$y=x^2+1$ 含二次项，$y=\\frac{2}{x}$ 中 $x$ 在分母上。"
+    }
+  }
+}

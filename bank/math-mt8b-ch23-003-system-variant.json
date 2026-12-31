@@ -1,0 +1,71 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system-variant",
+  "subject": "math",
+  "title": "两线共同平移（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "用两条直线公共点的横纵坐标确定方程组的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读交点解方程组",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 14,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中的两条直线都向左平移 $2$ 个单位，按 $(x,y)$ 填写新方程组的解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "原方程组的解为交点 $(-1,-2)$。"
+      },
+      {
+        "id": "s2",
+        "say": "两个图象同步移动，公共点也向左移动两格。"
+      },
+      {
+        "id": "s3",
+        "say": "横坐标减 $2$，纵坐标不变，新解为 $(-3,-2)$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "(-3,-2)",
+        "-3,-2",
+        "（-3，-2）",
+        "-3，-2"
+      ],
+      "text": "交点为 $(-3,-2)$。",
+      "input": {
+        "kind": "text",
+        "format": "ordered-pair",
+        "placeholder": "填 (x,y)"
+      }
+    }
+  }
+}

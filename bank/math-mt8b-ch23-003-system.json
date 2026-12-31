@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system",
+  "subject": "math",
+  "title": "从两条直线的交点读出方程组的解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据人教版八年级下册一次函数考点自编，坐标图由直线方程绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "读出两条直线公共点的横、纵坐标，组成有序数对。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "difficulty": "standard",
+    "purpose": "diagnostic",
+    "order": 3,
+    "grading": "server",
+    "skill": "读交点解方程组"
+  },
+  "stem": {
+    "text": "图中两条直线分别表示一个二元一次方程组中的两个方程。读出这个方程组的解，按 $(x,y)$ 的顺序填写。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "两条相交直线的图象，每格表示一个单位"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "方程组的解要同时满足两个方程，所以先找两条直线共有的点。"
+      },
+      {
+        "id": "s2",
+        "say": "从交点竖直向下读横轴，得到 $x=1$。再向左水平读纵轴，得到 $y=2$。"
+      },
+      {
+        "id": "s3",
+        "say": "先写横坐标，再写纵坐标，得到 $(1,2)$。这个点同时落在两条直线上，所以它的坐标就是方程组的解。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "(1,2)",
+        "（1，2）",
+        "(1，2)",
+        "（1,2）",
+        "1,2",
+        "1，2",
+        "(1, 2)"
+      ],
+      "text": "方程组的解为 $(1,2)$。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填 (x,y)",
+        "format": "ordered-pair"
+      }
+    }
+  }
+}

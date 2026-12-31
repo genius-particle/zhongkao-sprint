@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-transfer",
+  "subject": "math",
+  "title": "估计池塘里的鱼（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "用带标记鱼出现的频率估计概率，再据此估计池塘中鱼的总数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "某池塘中养有若干条鱼。先捞出 60 条做上标记后全部放回池塘，待鱼群充分混合后，再随机捞出 400 条，其中带标记的有 16 条。用这次捕捞的频率估计池塘里一共有多少条鱼。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "第二次捞出 $400$ 条中有 $16$ 条带标记，带标记鱼出现的频率为 $16/400=0.04$。"
+      },
+      {
+        "id": "s2",
+        "say": "用这个频率估计捞到带标记鱼的概率为 $0.04$，而池塘中带标记的鱼共有 $60$ 条。"
+      },
+      {
+        "id": "s3",
+        "say": "由 $60÷0.04=1500$，估计池塘里一共有 $1500$ 条鱼。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1500",
+      "value": 1500,
+      "tol": 1e-9,
+      "text": "带标记鱼的频率为 $16/400=0.04$，所以估计池塘里共有 $60÷0.04=1500$ 条鱼。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

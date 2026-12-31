@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-standard",
+  "subject": "math",
+  "title": "系数满足的条件（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "由含参数解析式是一次函数列一次项系数不为零的条件，并排除 m=3 时退化为常量函数的情形。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "若函数 $y=(m-3)x+5$ 是一次函数，则 $m$ 应满足（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一次函数 $y=kx+b$ 中必须要求一次项系数 $k$ 不为 $0$，否则 $x$ 的一次项会消失，式子就不再是一次函数。"
+      },
+      {
+        "id": "s2",
+        "say": "本题的一次项系数是 $m-3$，因此需要 $m-3$ 不为 $0$，解得 $m$ 不能取 $3$，其余实数都可以。"
+      },
+      {
+        "id": "s3",
+        "say": "当 $m=3$ 时式子变成 $y=5$，这是常量函数而不是一次函数；所以 $m$ 应满足 $m$ 不能取 $3$，选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "m ≠ 3"
+        },
+        {
+          "key": "B",
+          "text": "m = 3"
+        },
+        {
+          "key": "C",
+          "text": "m > 3"
+        },
+        {
+          "key": "D",
+          "text": "m ≠ 0"
+        }
+      ],
+      "text": "选 A。一次函数要求一次项系数不为 $0$，即 $m-3$ 不为 $0$，所以 $m$ 不能取 $3$；当 $m=3$ 时式子变成 $y=5$，是常量函数。"
+    }
+  }
+}

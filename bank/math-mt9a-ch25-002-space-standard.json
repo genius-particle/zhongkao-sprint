@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-standard",
+  "subject": "math",
+  "title": "三次抛币的树状图（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按顺序逐支列举，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 8,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "连续独立抛一枚均匀硬币三次，依次记录正反面。树状图中恰有两次正面的路径是哪一组？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "恰有两次正面，说明唯一的反面可以在第一、第二或第三次。"
+      },
+      {
+        "id": "s2",
+        "say": "对应反正正、正反正、正正反，选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "正正反、正反正、反正正"
+        },
+        {
+          "key": "B",
+          "text": "正正反、反反正、正反正"
+        },
+        {
+          "key": "C",
+          "text": "正正反、反正正"
+        },
+        {
+          "key": "D",
+          "text": "正正正、正反正、反正正"
+        }
+      ],
+      "text": "对应反正正、正反正、正正反，选 A。"
+    }
+  }
+}

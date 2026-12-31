@@ -1,0 +1,68 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-equation-transfer",
+  "subject": "math",
+  "title": "系数为负时读图解方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "含负系数的方程先解出函数值，再由函数值读取直线上对应点的横坐标。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图解方程",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 8,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。求方程 $-3f(x)+2=-1$ 的解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先解出函数值：移项得 $-3f(x)=-3$，两边同时除以 $-3$，得 $f(x)=1$。"
+      },
+      {
+        "id": "s2",
+        "say": "在纵轴上找到高度 $1$，沿水平方向找到直线上纵坐标为 $1$ 的点，再向下读出横坐标 $3$。"
+      },
+      {
+        "id": "s3",
+        "say": "该点为 $(3,1)$，满足 $f(x)=1$，所以原方程的解是 $x=3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "该点为 $(3,1)$，满足 $f(x)=1$，所以原方程的解是 $x=3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

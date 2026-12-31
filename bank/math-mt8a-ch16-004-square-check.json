@@ -1,0 +1,61 @@
+{
+  "v": 2,
+  "id": "math-mt8a-ch16-004-square-check",
+  "subject": "math",
+  "title": "完全平方公式中的常数项（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-up"
+    ],
+    "note": "本题自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8a_ch16_004",
+      "why": "由一次项确定完全平方式的常数项，需要逆用完全平方公式。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8a_ch16_004",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "若 $x^{2}-8x+c$ 是完全平方式，则 $c$ 的值是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把完全平方式写成 $(x-a)^{2}$，用完全平方公式展开，得 $x^{2}-2ax+a^{2}$。"
+      },
+      {
+        "id": "s2",
+        "say": "比较一次项，$-2ax=-8x$ 对所有 $x$ 都成立，所以 $a=4$。"
+      },
+      {
+        "id": "s3",
+        "say": "因为常数项是 $a^{2}$，所以 $c=4^{2}=16$。代回可得 $x^{2}-8x+16=(x-4)^{2}$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "16",
+      "value": 16,
+      "tol": 1e-9,
+      "text": "常数项是 $16$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

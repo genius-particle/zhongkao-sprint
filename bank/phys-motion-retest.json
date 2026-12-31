@@ -1,0 +1,109 @@
+{
+  "v": 2,
+  "id": "phys-motion-retest",
+  "subject": "phys",
+  "title": "送书车停靠",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch1_006",
+      "why": "根据所选时段的路程和用时求平均速度。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch1_006",
+    "skill": "计算平均速度",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "送书车用30秒行驶90米，在书架旁停留15秒，再用15秒行驶45米。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "仅计算行驶时段，平均速度是多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "找出两段行驶时间，停留时段不计入这一问。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "找出两段行驶时间，停留时段不计入这一问。"
+          },
+          {
+            "id": "s2",
+            "say": "行驶路程为90＋45＝135米，行驶时间为30＋15＝45秒。"
+          },
+          {
+            "id": "s3",
+            "say": "两段行驶的平均速度为135÷45＝3米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "3",
+          "text": "两段行驶的平均速度为135÷45＝3米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "从出发到终点的平均速度是多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "停留时路程不变，但从出发算起的时间仍在增加。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "停留时路程不变，但从出发算起的时间仍在增加。"
+          },
+          {
+            "id": "s2",
+            "say": "全程用时30＋15＋15＝60秒。"
+          },
+          {
+            "id": "s3",
+            "say": "全程平均速度为135÷60＝2.25米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "2.25",
+          "text": "全程平均速度为135÷60＝2.25米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

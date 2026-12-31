@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-basic",
+  "subject": "math",
+  "title": "辨认正比例函数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "从四个解析式中辨认 y=kx（k≠0）的正比例函数形式，并排除含常数项的一次函数、常量函数与分式。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "下列函数中，$y$ 是 $x$ 的正比例函数的是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "正比例函数是形如 $y=kx$（$k$ 不为 $0$）的函数，它是一次函数在常数项 $b=0$ 时的特殊情形。"
+      },
+      {
+        "id": "s2",
+        "say": "$y=-3x$ 中一次项系数是 $-3$ 且没有常数项；$y=2x+1$ 的常数项是 $1$；$y=5$ 中 $x$ 的系数为 $0$；$y=\\frac{2}{x}$ 不是整式。"
+      },
+      {
+        "id": "s3",
+        "say": "逐项对照后，只有 $y=-3x$ 能写成 $y=kx$ 且 $k=-3$ 不为 $0$ 的形式，因此选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "y=−3x"
+        },
+        {
+          "key": "B",
+          "text": "y=2x+1"
+        },
+        {
+          "key": "C",
+          "text": "y=5"
+        },
+        {
+          "key": "D",
+          "text": "y=2/x"
+        }
+      ],
+      "text": "选 A。$y=-3x$ 可写成 $y=kx$ 的形式，其中 $k=-3$ 不为 $0$，所以它是正比例函数；其余三式分别是含常数项的一次函数、常量函数和分式。"
+    }
+  }
+}

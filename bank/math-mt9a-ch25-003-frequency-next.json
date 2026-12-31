@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-next",
+  "subject": "math",
+  "title": "降雨天数的频率估计（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "用 1000 天中降雨的频率估计某天降雨的概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "某地气象站统计了 1000 天的天气记录，其中有 215 天下雨。用这批数据估计该地某天下雨的概率，可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "这批记录共有 $1000$ 天，其中下雨 $215$ 天，下雨的频率为 $215/1000$。"
+      },
+      {
+        "id": "s2",
+        "say": "在相同条件下观察大量重复的数据时，频率会稳定在概率附近，所以用这个频率估计概率。"
+      },
+      {
+        "id": "s3",
+        "say": "算出 $215/1000=0.215$，即估计该地某天下雨的概率为 $0.215$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "215/1000",
+      "value": 0.215,
+      "tol": 1e-9,
+      "text": "用下雨的频率估计概率，得到 $215/1000=0.215$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

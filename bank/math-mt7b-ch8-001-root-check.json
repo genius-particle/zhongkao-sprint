@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt7b-ch8-001-root-check",
+  "subject": "math",
+  "title": "直接开平方法求两根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "7-down"
+    ],
+    "note": "本题自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_7b_ch8_001",
+      "why": "直接开平方求方程的两个根，需要找全一个正数的两个平方根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_7b_ch8_001",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用直接开平方法解 $y^{2}=36$。把两个根用逗号隔开，填入（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $6^{2}=36$，所以 $6$ 是方程的一个根。"
+      },
+      {
+        "id": "s2",
+        "say": "负数的平方也可以是正数。因为 $(-6)^{2}=36$，所以 $-6$ 也是方程的根。"
+      },
+      {
+        "id": "s3",
+        "say": "正数有两个互为相反数的平方根，所以从小到大写出全部根是 $-6,6$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-6,6"
+      ],
+      "text": "两个根从小到大写作 -6,6。",
+      "input": {
+        "kind": "text",
+        "placeholder": "两个根用逗号隔开，顺序不限"
+      },
+      "integerRootPair": true
+    }
+  }
+}

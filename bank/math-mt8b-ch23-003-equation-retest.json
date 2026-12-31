@@ -1,0 +1,67 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-equation-retest",
+  "subject": "math",
+  "title": "相反数与函数值（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "把等式右边的值作为纵坐标，读出对应的横坐标。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图解方程",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 7,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。求 $-f(x)=1$ 的解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "等式两边同时乘 $-1$，得到 $f(x)=-1$。"
+      },
+      {
+        "id": "s2",
+        "say": "从横轴下方一格处作水平线，到图象处向上读数。"
+      },
+      {
+        "id": "s3",
+        "say": "点 $(-2,-1)$ 符合条件，解为 $x=-2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-2",
+      "value": -2,
+      "tol": 1e-9,
+      "text": "点 $(-2,-1)$ 符合条件，解为 $x=-2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

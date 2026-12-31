@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-formula-start",
+  "subject": "math",
+  "title": "求根公式的分母（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "由一般式代入求根公式，处理负号和分母，再分别计算两根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用求根公式求解",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "对 $3x^2-7x+2=0$ 按原式代入求根公式，约分前分母 $2a$ 是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "求根公式中整个分子都要除以 $2a$。"
+      },
+      {
+        "id": "s2",
+        "say": "原式二次项系数 $a=3$，一次项系数是 $-7$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以分母为 $2\\times3=6$，不能只用二次项系数。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "6",
+      "value": 6,
+      "tol": 1e-9,
+      "text": "所以分母为 $2\\times3=6$，不能只用二次项系数。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

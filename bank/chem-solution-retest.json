@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-solution-retest",
+  "subject": "chem",
+  "title": "稀释食盐水（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9b_ch9_006",
+      "why": "根据溶质和溶液质量的变化计算溶质的质量分数。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9b_ch9_006",
+    "skill": "计算溶质的质量分数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "向 50 克质量分数为 12% 的氯化钠溶液中加入 25 克水，搅匀，无损失。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "加水后溶液中氯化钠的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "判断稀释前后溶质质量的关系。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "加入的水是否带入了新的氯化钠？"
+          },
+          {
+            "id": "s2",
+            "say": "加水使溶剂和溶液的质量都增加，溶质氯化钠的质量不变。"
+          },
+          {
+            "id": "s3",
+            "say": "氯化钠质量为 50×12%＝6 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "50*0.12",
+          "text": "氯化钠质量为 50×12%＝6 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "稀释后氯化钠的质量分数是多少？只填百分号前的数。",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "用稀释后的总质量计算新浓度。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把新加入的水计入溶液总质量。"
+          },
+          {
+            "id": "s2",
+            "say": "稀释后溶液有 50＋25＝75 克，其中有 6 克氯化钠。"
+          },
+          {
+            "id": "s3",
+            "say": "质量分数为 6÷75×100%＝8%。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "6/75*100",
+          "text": "质量分数为 6÷75×100%＝8%。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

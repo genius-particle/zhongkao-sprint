@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-formula-transfer",
+  "subject": "math",
+  "title": "对角线与矩形的宽（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "由勾股关系列出一元二次方程，用求根公式求解并按长度为正取舍。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用求根公式求解",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一个矩形的对角线长为 $10$ 厘米，长比宽多 $2$ 厘米。求它的宽（单位：厘米）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设宽为 $x$ 厘米，则长为 $x+2$ 厘米。矩形的对角线把矩形分成直角三角形，由勾股定理得 $x^2+(x+2)^2=10^2$。"
+      },
+      {
+        "id": "s2",
+        "say": "展开整理得 $2x^2+4x-96=0$，两边除以 $2$ 得 $x^2+2x-48=0$，此时 $a=1$，$b=2$，$c=-48$。"
+      },
+      {
+        "id": "s3",
+        "say": "计算 $\\Delta=2^2-4\\times1\\times(-48)=196$，代入公式得 $x=\\dfrac{-2\\pm14}{2}$，即 $x=6$ 或 $x=-8$；宽为正，舍去 $-8$，所以宽是 $6$ 厘米。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "6",
+      "value": 6,
+      "tol": 1e-9,
+      "text": "用公式法解得 $x=6$ 或 $x=-8$，宽为正，所以宽是 $6$ 厘米。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填宽的数值（单位：厘米）"
+      }
+    }
+  }
+}

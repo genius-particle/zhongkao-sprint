@@ -1,0 +1,362 @@
+.ll-wiring { min-width: 0; width: 100%; overflow-wrap: anywhere; }
+.ll-wire-viewport {
+  width: 100%; min-width: 0; max-height: min(52dvh, 500px); overflow: auto;
+  contain: inline-size; background: white; border: 1px solid #a1b6b2; box-sizing: border-box;
+}
+.ll-wire-layer {
+  position: absolute; left: 24px; top: 24px; width: calc(100% - 48px); height: calc(100% - 48px);
+  max-width: none; overflow: visible; user-select: none; object-fit: fill;
+}
+.ll-wiring button.ll-terminal {
+  position: absolute; z-index: 1; box-sizing: border-box;
+  width: 44px; min-width: 44px; height: 44px; min-height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0; padding: 0; border: 2px solid #145347;
+  border-radius: 50%; background: #e6fff5; color: #103f35; font: bold 15px/1.05 sans-serif;
+  cursor: pointer; text-align: center; white-space: normal; overflow-wrap: anywhere;
+}
+.ll-wiring button.ll-terminal:disabled { opacity: 1; cursor: default; }
+.ll-wiring button.ll-terminal[aria-pressed=true], .ll-wiring .ll-btn[aria-pressed=true] { background: #92400e; color: white; }
+.ll-wiring button.ll-terminal:focus-visible { outline: 3px solid #075cd4; outline-offset: 2px; }
+.ll-wiring .ll-btn, .ll-wiring summary, .ll-wiring input { min-height: 44px; }
+.ll-wiring input[type=number] { width: 5em; }
+.ll-root {
+  background: #fff;
+  color: #162c28;
+  padding: 8px 12px 10px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.ll-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.ll-cur { font-weight: 500; }
+.ll-badge {
+  display: inline-block;
+  background: #e7f4ee;
+  color: #124f43;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.ll-badge-flag { background: #fff6e5; color: #7c3a0b; border-color: #b45309; }
+.ll-flag-note { color: #8a3c07; }
+.ll-meta {
+  margin: 2px 0 6px;
+  font-size: 13px;
+  color: #435853;
+}
+.ll-statusline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #435853;
+}
+.ll-source-details {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #435853;
+}
+.ll-source-details summary {
+  cursor: pointer;
+  color: #145347;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.ll-source-details summary:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+.ll-source-details[open] summary { margin-bottom: 2px; }
+.ll-source-details p { margin: 2px 0 4px; }
+.ll-source-actions, .ll-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.ll-source-actions { margin: 4px 0; }
+.ll-stem {
+  border-left: 3px solid var(--color-primary);
+  padding: 2px 0 4px 10px;
+  margin: 8px 0 10px;
+}
+.ll-stem-text { margin-bottom: 4px; white-space: pre-line; }
+.ll-figs { display: flex; flex-wrap: wrap; gap: 10px; }
+.ll-figure { max-width: min(100%, 360px); }
+.ll-figure small { display: block; color: #4d625d; font-size: 12px; }
+.ll-figure .ll-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  background: #fff;
+}
+.ll-figure .zoom > button > .ll-img { max-height: min(36dvh, 300px); }
+.ll-figure .zoom > dialog:has(> .ll-img) {
+  width: min(92vw, 1080px);
+  max-height: 94dvh;
+  padding: 16px;
+}
+.ll-figure .zoom > dialog > .ll-img {
+  /* 给关闭按钮、两行图注、间距及弹窗内边距留出空间。 */
+  max-height: calc(94dvh - 160px);
+  margin-block: 8px;
+}
+.ll-figure .zoom > dialog > .ll-img + p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ll-svg { width: 100%; max-width: 460px; height: auto; display: block; background: #ffffff; border: 1px solid #d7e6e0; border-radius: 6px; }
+.ll-groups, .ll-subs, .ll-step-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+.ll-tab, .ll-chip, .ll-step-btn, .ll-btn, .ll-opt, .ll-primary {
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  background: #fff;
+  color: #145347;
+  border: 1.5px solid var(--color-primary);
+  text-decoration: none;
+}
+.ll-tab.ll-on, .ll-chip.ll-on, .ll-step-btn.ll-on, .ll-opt.ll-on {
+  background: #e7f4ee;
+  border-color: #124f43;
+  box-shadow: inset 0 0 0 1px #124f43;
+}
+.ll-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: #124f43;
+  font-weight: 600;
+}
+/* 禁用态不用透明度淡化文字：白底上 opacity 0.6 实际对比度仅约 2.5，靠专用底色/字色保证可读 */
+.ll-primary:disabled, .ll-btn:disabled {
+  cursor: not-allowed;
+}
+.ll-btn:focus-visible, .ll-primary:focus-visible, .ll-tab:focus-visible, .ll-chip:focus-visible, .ll-opt:focus-visible, .ll-step-btn:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+/* 显式覆盖全局 button:hover，保证 hover/active 各态前景背景对比度均 >= 4.5 */
+button.ll-btn:hover, button.ll-tab:hover, button.ll-chip:hover, button.ll-step-btn:hover {
+  background-color: #e3f2eb;
+  color: #0f3f35;
+  border-color: #124f43;
+}
+.ll-options .ll-opt:hover {
+  background-color: #e3f2eb;
+  color: #0f3f35;
+}
+button.ll-btn:active, button.ll-tab:active, button.ll-chip:active {
+  background-color: #cfe8dd;
+  color: #0c332a;
+}
+button.ll-primary:hover {
+  background-color: #114c3f;
+  color: #ffffff;
+  border-color: #114c3f;
+}
+button.ll-primary:active {
+  background-color: #0d3c31;
+  color: #ffffff;
+}
+button.ll-on:hover, button.ll-chip.ll-on:hover, .ll-options .ll-opt.ll-on:hover, button.ll-step-btn.ll-on:hover {
+  background-color: #e7f4ee;
+  color: #123d33;
+}
+button.ll-primary:disabled, button.ll-btn:disabled {
+  background-color: #e8efec;
+  color: #4b5e58;
+}
+.ll-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ll-mode-tag { font-size: 13px; color: #3f5b54; }
+.ll-ok-note { color: #135e46; font-weight: 600; }
+.ll-wrong-note { color: #a4351d; margin: 6px 0; }
+.ll-missing { color: #8a3c07; font-size: 14px; }
+.ll-ask { margin: 4px 0 8px; }
+.ll-options { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+/* 图选项横屏并排：一图对应一按钮，窄屏自动换行堆叠 */
+.ll-options-grid {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.ll-options-grid .ll-opt-wrap {
+  flex: 1 1 180px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ll-options-grid .ll-opt-fig { padding-left: 0; }
+.ll-options-grid .ll-figure { max-width: 100%; }
+.ll-opt { text-align: left; width: 100%; color: #162c28; border-color: #5d7f77; }
+.ll-opt-fig { padding-left: 18px; }
+.ll-input-label { display: block; margin: 8px 0; }
+.ll-manual { max-width: 54rem; min-width: 0; }
+.ll-manual .ll-input {
+  max-width: 100%;
+  min-height: 6em;
+  max-height: 35vh;
+  line-height: 1.55;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.ll-manual .ll-input:focus-visible, .ll-manual-history summary:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+.ll-pending {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #fff3d6;
+  color: #70400c;
+}
+.ll-manual-history summary {
+  cursor: pointer;
+  color: #145347;
+  font-weight: 600;
+  line-height: 44px;
+}
+.ll-manual-history ol {
+  max-height: 30vh;
+  overflow: auto;
+  padding-inline-start: 2.5em;
+  margin: 0;
+}
+.ll-manual-history p, .ll-manual .ll-ref-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 8px;
+}
+.ll-root:has([data-part-mode="manual-review"]) .ll-say { overflow-wrap: anywhere; }
+.ll-input {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  font: inherit;
+  border: 1.5px solid #3f6f64;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.ll-done-box, .ll-explain-only, .ll-explain {
+  margin: 8px 0;
+  padding-top: 4px;
+}
+.ll-explain { border-top: 1px dashed #8cb3aa; margin-top: 10px; }
+.ll-explain-bar { justify-content: space-between; }
+.ll-ref-answer { background: #f2f8f5; padding: 6px 8px; margin: 6px 0; }
+/* 题干和讲解保留作者换行，公式内部沿用 KaTeX 的空白规则。 */
+.ll-say { margin: 6px 0; line-height: 1.7; white-space: pre-line; }
+.ll-stem-text .katex, .ll-say .katex { white-space: normal; }
+.ll-step-board { margin: 6px 0; }
+.ll-step-board [data-step-radius] { cursor: grab; touch-action: none; }
+.ll-step-board [data-step-radius]:active { cursor: grabbing; }
+.ll-step-board [data-step-radius]:focus-visible { outline: none; }
+.ll-step-board [data-step-radius]:focus-visible + .ll-radius-focus {
+  stroke: #165548;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.ll-step-board small { display: block; font-size: 12px; color: #4d625d; }
+.ll-notice { color: #7c3a0b; margin: 4px 0; }
+.ll-extra-conditions {
+  background: #f3f8f5;
+  border-left: 3px solid #2f7a64;
+  padding: 2px 8px;
+  margin: 4px 0 8px;
+}
+.ll-extra-condition { margin: 2px 0; color: #132f29; }
+.ll-sample-panel .ll-btn { margin-left: 8px; }
+/* 作图板触控作用域：只在互动作图板 SVG 内禁用浏览器手势接管（滚动/缩放引发的 pointercancel），
+   板外页面滚动缩放不受影响。仅 .ll-pen 设 touch-action 不够：手指移出圆点后 SVG 接管手势仍会取消拖动。 */
+.ll-interactive .ll-svg { touch-action: none; }
+.ll-pen { cursor: grab; touch-action: none; }
+.ll-pen:focus-visible { outline: none; }
+/* 唯一焦点圈是所有笔之后的顶层兄弟节点（结构见 LegacyLessonView.tsx）：显色只由这个
+   兄弟选择器驱动，鼠标焦点或 blur 后自动失色无残影；描边不得落在 .ll-pen g 上，否则
+   会继承进透明命中圆随 SVG 变换放大成巨圈遮住题图。半径 10 CSS 像素由 getScreenCTM
+   校准，2px 描边经 non-scaling-stroke 固定，任何时刻最多绘一圈。 */
+.ll-pen:focus-visible ~ .ll-pen-focus { stroke: #0b3b32; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.ll-vars { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.ll-vars label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+/* 讲解步滑杆：触控目标至少 44px 高，方向键原生可用；数值读数用等宽数字避免拖动时跳动 */
+.ll-vars input[type="range"] {
+  flex: 1 1 220px;
+  min-height: 44px;
+  min-width: 180px;
+  max-width: 460px;
+  accent-color: var(--color-primary);
+}
+.ll-vars output { font-variant-numeric: tabular-nums; min-width: 3em; }
+.ll-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  background: #f2f8f5;
+  color: #162c28;
+  padding: 6px 8px;
+  margin: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* base.css 的 button span 左内边距会沿 KaTeX 每层 span 累加出行内变量前后超大空格：
+   本页按钮内统一归零，公式前后的间隔交给文本本身；KaTeX 自身的几何垫层
+（extensible arrow / box / cancel / angle 等）按下表原值恢复，不改公式真实尺寸 */
+.ll-root button span { padding-left: 0; }
+.ll-root button .katex .x-arrow-pad { padding-left: .5em; }
+.ll-root button .katex .cd-arrow-pad { padding-left: .27778em; }
+.ll-root button .katex .boxpad { padding-left: .3em; }
+.ll-root button .katex .cancel-pad { padding-left: .2em; }
+.ll-root button .katex .anglpad { padding-left: .03889em; }
+.ll-input-hint { display: block; margin-top: 4px; color: #4d625d; font-size: 13px; }
+
+/* 仅四选项均为简短独立 KaTeX cases 方程组时的专用布局：按容器自身宽度取列，
+   宽容器两列便于比较，窄抽屉（含 396px）单列全宽；其他普通选项永远是上面的单列全宽 */
+.ll-options-cases {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 8px 0;
+  align-items: stretch;
+}
+.ll-options-cases .ll-opt-wrap { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ll-options-cases .ll-opt { height: 100%; }
+/* cases 块超宽时在按钮内滚动，不撑破容器 */
+.ll-options-cases .ll-opt .formula { display: block; max-width: 100%; overflow-x: auto; }
+@container (min-width: 700px) {
+  .ll-options-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ll-root { container-type: inline-size; }
+
+@media (max-width: 860px) {
+  .ll-root { padding: 8px 6px; }
+  .ll-svg { max-width: 100%; }
+}

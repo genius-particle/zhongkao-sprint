@@ -1,0 +1,51 @@
+{
+  "name": "zhongkao-sprint",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "release:build": "node scripts/release/cli.mjs build",
+    "release:verify": "node scripts/release/cli.mjs verify",
+    "release:switch": "node scripts/release/cli.mjs switch",
+    "release:rollback": "node scripts/release/cli.mjs rollback",
+    "start": "vite build && node scripts/server.mjs",
+    "replay": "node scripts/replay.mjs",
+    "test": "node --test",
+    "dev": "vite build && vite preview",
+    "build": "vite build",
+    "preview": "vite preview",
+    "first-draft:check": "node scripts/browser/first-draft.mjs",
+    "browser:landscape": "node scripts/browser/first-draft.mjs",
+    "routes:check": "node scripts/source-check.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src scripts planner shared catalog papers tests",
+    "quality:check": "node scripts/app-check.mjs && node --test tests/quality/quality-cases.mjs tests/quality/route-boundaries.mjs",
+    "browser:check": "node scripts/browser/dual-host.mjs",
+    "browser:full": "node scripts/browser/full.mjs",
+    "browser:fixtures": "node scripts/browser/fixtures.mjs",
+    "budget:check": "node scripts/bundle-budget.mjs"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "katex": "^0.19.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.0.0",
+    "miniflare": "5.20261217.1",
+    "playwright-core": "1.62.0",
+    "typescript": "~5.9.0",
+    "vite": "8.4.2"
+  }
+}

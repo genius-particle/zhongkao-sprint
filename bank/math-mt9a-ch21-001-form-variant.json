@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-variant",
+  "subject": "math",
+  "title": "含参数的方程次数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "先移项并合并同类项，再从一般式读出带符号的系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "当 $k$ 取哪个值时，$(k+2)x^2+x=5x^2-1$ 不再是一元二次方程？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把右边移到左边，得到 $(k-3)x^2+x+1=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "只有当二次项系数 $k-3=0$ 时，最高次数才会降为一次。"
+      },
+      {
+        "id": "s3",
+        "say": "解得 $k=3$。代入后方程变成 $x+1=0$，符合题意。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "解得 $k=3$。代入后方程变成 $x+1=0$，符合题意。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

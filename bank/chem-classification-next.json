@@ -1,0 +1,145 @@
+{
+  "v": 2,
+  "id": "chem-classification-next",
+  "subject": "chem",
+  "title": "分子记录卡（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch2_002",
+      "why": "根据样品中的物质种类判断它是纯净物还是混合物。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch2_002",
+    "skill": "区分纯净物和混合物",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "每个容器内只有记录卡所列的分子。甲中有 N₂，乙中有 N₂ 和 H₂，丙中有 CO₂，丁中有 CO 和 CO₂。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "甲、乙、丙、丁中，哪些容器装的是纯净物？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "依据分子的种类数辨别纯净物。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "分别数每个容器里有几种分子。"
+          },
+          {
+            "id": "s2",
+            "say": "甲和丙各只有一种分子，乙和丁各有两种。"
+          },
+          {
+            "id": "s3",
+            "say": "装有纯净物的是甲和丙，选 A。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "A",
+          "options": [
+            {
+              "key": "A",
+              "text": "甲和丙"
+            },
+            {
+              "key": "B",
+              "text": "甲和乙"
+            },
+            {
+              "key": "C",
+              "text": "乙和丁"
+            },
+            {
+              "key": "D",
+              "text": "丙和丁"
+            }
+          ],
+          "text": "装有纯净物的是甲和丙，选 A。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "另一张记录卡显示，戊容器中只有 O₂ 和 O₃ 分子。戊中的样品应怎样分类？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "区分元素种类与物质种类。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "同一种元素能否构成不同的分子？"
+          },
+          {
+            "id": "s2",
+            "say": "氧气和臭氧都只含氧元素，但分子构成不同。"
+          },
+          {
+            "id": "s3",
+            "say": "戊含两种物质，属于混合物，选 C。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "C",
+          "options": [
+            {
+              "key": "A",
+              "text": "纯净物，因为只含氧元素"
+            },
+            {
+              "key": "B",
+              "text": "纯净物，因为都是气体"
+            },
+            {
+              "key": "C",
+              "text": "混合物，因为有氧气和臭氧"
+            },
+            {
+              "key": "D",
+              "text": "无法判断，因为分子个数未知"
+            }
+          ],
+          "text": "戊含两种物质，属于混合物，选 C。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

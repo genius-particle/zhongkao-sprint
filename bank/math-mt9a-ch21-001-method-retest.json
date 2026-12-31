@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-method-retest",
+  "subject": "math",
+  "title": "两边含括号的方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "辨认一元二次方程的结构，选择最简便的解法。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "根据结构选择解法",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $x(x+5)=3(x+5)$，根据方程的结构，选用哪种方法最简便？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两边都有 $x+5$ 这个因式，直接相减就能保留它，省去展开括号的计算。"
+      },
+      {
+        "id": "s2",
+        "say": "提取 $x+5$ 得 $(x+5)(x-3)=0$，直接约去括号会丢根。"
+      },
+      {
+        "id": "s3",
+        "say": "所以选因式分解法，两个因式分别给出 $x=-5$ 和 $x=3$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开平方法"
+        },
+        {
+          "key": "B",
+          "text": "配方法"
+        },
+        {
+          "key": "C",
+          "text": "公式法"
+        },
+        {
+          "key": "D",
+          "text": "因式分解法"
+        }
+      ],
+      "text": "选 D。选因式分解法，两个因式分别给出 $x=-5$ 和 $x=3$。"
+    }
+  }
+}

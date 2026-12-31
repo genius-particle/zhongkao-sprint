@@ -1,0 +1,60 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-replace-basic",
+  "subject": "math",
+  "title": "两次都中星（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "放回后第二次仍可抽到原来的对象，按完整分支计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "放回抽取的概率",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "盒中有一张星卡和两张月卡，卡片除图案外相同。随机抽一张，放回混匀后再抽一张。两次都抽到星卡的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "放回后仍有 3 张卡，两次抽取共有 $3×3=9$ 条等可能路径。"
+      },
+      {
+        "id": "s2",
+        "say": "只有星卡接星卡这一条符合，所以概率为 $1/9$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/9",
+      "value": 0.1111111111111111,
+      "tol": 0.000001,
+      "text": "只有星卡接星卡这一条符合，所以概率为 $1/9$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}

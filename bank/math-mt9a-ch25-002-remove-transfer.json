@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-transfer",
+  "subject": "math",
+  "title": "两支笔的颜色（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "不放回抽取按有序结果计数，用对立事件求两支笔颜色不同的概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 21,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "笔筒中有 2 支红笔、2 支蓝笔和 2 支黑笔，笔除颜色外相同。依次随机取出 2 支笔，取出后不放回。取出的两支笔颜色不同的概率是多少？可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "依次取出两支笔共有 $6×5=30$ 种等可能的有序结果。"
+      },
+      {
+        "id": "s2",
+        "say": "两支颜色相同：每种颜色内部两支的取法有 $2×1=2$ 种，三种颜色共 $3×2=6$ 种。"
+      },
+      {
+        "id": "s3",
+        "say": "颜色不同的结果有 $30-6=24$ 种，所以概率为 $24/30=4/5$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "4/5",
+      "value": 0.8,
+      "tol": 1e-9,
+      "text": "颜色不同的有序结果有 $30-6=24$ 种，所以概率为 $24/30=4/5$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

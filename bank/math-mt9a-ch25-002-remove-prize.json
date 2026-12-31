@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-prize",
+  "subject": "math",
+  "title": "依次抽两张奖券（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "抽出后不放回，下一次可选对象减少一个。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 21,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "不透明抽奖箱里有 5 张除标记外相同的奖券，其中 2 张有奖、3 张无奖。从中依次随机抽出 2 张奖券，不放回。第一张有奖、第二张无奖的概率是多少？可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "依次抽出两张共有 $5×4=20$ 种等可能的有序结果；第一张从 2 张有奖券中选，第二张从 3 张无奖券中选，有 $2×3=6$ 种。"
+      },
+      {
+        "id": "s2",
+        "say": "所以第一张有奖、第二张无奖的概率为 $6/20=3/10$。不放回时第二张的可选张数由 5 变为 4。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3/10",
+      "value": 0.3,
+      "tol": 1e-9,
+      "text": "第一张有奖、第二张无奖的有序结果有 $2×3=6$ 种，总共有 $5×4=20$ 种，所以概率为 $6/20=3/10$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

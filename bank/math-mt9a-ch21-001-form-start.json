@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-start",
+  "subject": "math",
+  "title": "移项后的常数项（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "先移项并合并同类项，再从一般式读出带符号的系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "将 $x^2+3x=8$ 化为二次项系数为 $1$ 的一般式，常数项是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一般式要求等号右边是 $0$。"
+      },
+      {
+        "id": "s2",
+        "say": "两边都减去 $8$，得 $x^2+3x-8=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "不含 $x$ 的项为 $-8$，移项后要保留负号。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-8",
+      "value": -8,
+      "tol": 1e-9,
+      "text": "不含 $x$ 的项为 $-8$，移项后要保留负号。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

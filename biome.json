@@ -1,0 +1,101 @@
+{
+  "formatter": {
+    "enabled": false
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "os": "Keep host inspection in scripts.",
+                  "node:os": "Keep host inspection in scripts.",
+                  "net": "Use fetch for runtime requests.",
+                  "node:net": "Use fetch for runtime requests.",
+                  "tls": "Use fetch for runtime requests.",
+                  "node:tls": "Use fetch for runtime requests.",
+                  "fs": "Use the host storage adapter.",
+                  "node:fs": "Use the host storage adapter.",
+                  "fs/promises": "Use the host storage adapter.",
+                  "node:fs/promises": "Use the host storage adapter.",
+                  "child_process": "Keep process control in scripts.",
+                  "node:child_process": "Keep process control in scripts."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "noSvgWithoutTitle": "error",
+        "useAriaPropsSupportedByRole": "error",
+        "useButtonType": "error",
+        "useKeyWithClickEvents": "error",
+        "useMediaCaption": "error",
+        "useSemanticElements": "error",
+        "useValidAnchor": "error",
+        "useAltText": "error"
+      },
+      "complexity": {
+        "noExtraBooleanCast": "off",
+        "useIndexOf": "off",
+        "useLiteralKeys": "off"
+      },
+      "correctness": {
+        "noEmptyPattern": "off",
+        "noUnsafeFinally": "error",
+        "useExhaustiveDependencies": "error",
+        "noUnusedImports": "error",
+        "noUnreachable": "error"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "useNodejsImportProtocol": "error",
+        "useTemplate": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "error",
+        "noAssignInExpressions": "error",
+        "noControlCharactersInRegex": "off",
+        "noExplicitAny": "error",
+        "noImplicitAnyLet": "error",
+        "noShadowRestrictedNames": "error",
+        "useIterableCallbackReturn": "error",
+        "noDuplicateJsxProps": "error",
+        "noDuplicateObjectKeys": "error"
+      }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/src/routeTree.gen.ts"
+    ]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  }
+}

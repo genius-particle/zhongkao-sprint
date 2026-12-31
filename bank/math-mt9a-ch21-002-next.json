@@ -1,0 +1,66 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-next",
+  "subject": "math",
+  "title": "一元二次方程的根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为配方法独立复测自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "把一次项系数减半后平方，两边同加这个数，得到完全平方式。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "配方解方程",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $x^2-6x-40=0$。两个根从小到大排列，用英文逗号隔开。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把常数项移到右边，得到 $x^2-6x=40$。"
+      },
+      {
+        "id": "s2",
+        "say": "因为 $-6$ 的一半是 $-3$，所以两边同加 $9$，得到 $(x-3)^2=49$。"
+      },
+      {
+        "id": "s3",
+        "say": "由 $x-3=\\pm7$ 得 $x=-4$ 或 $x=10$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-4,10",
+        "-4, 10",
+        "−4,10",
+        "−4, 10"
+      ],
+      "text": "两个根从小到大为 -4,10。",
+      "input": {
+        "kind": "text",
+        "placeholder": "两个根用逗号隔开，小的在前"
+      }
+    }
+  }
+}

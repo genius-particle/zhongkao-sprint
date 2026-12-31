@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-transfer",
+  "subject": "math",
+  "title": "由横轴交点求函数值（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "利用横轴交点的纵坐标为零辨认图象上的点，再用两点求解析式并计算函数值。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数 $f(x)$ 满足 $f(1)=8$，且它的图象与横轴交于 $(5,0)$。求 $f(-1)$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "横轴上的点纵坐标为 $0$，所以 $(5,0)$ 也是图象上的一点；它与 $(1,8)$ 一起确定这条直线的斜率。"
+      },
+      {
+        "id": "s2",
+        "say": "斜率 $k=\\frac{0-8}{5-1}=\\frac{-8}{4}=-2$，再用 $f(1)=8$ 得 $8=-2\\times1+b$，所以 $b=10$。"
+      },
+      {
+        "id": "s3",
+        "say": "解析式为 $f(x)=-2x+10$，代入 $x=-1$ 得 $f(-1)=2+10=12$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "12",
+      "value": 12,
+      "tol": 1e-9,
+      "text": "解析式为 $f(x)=-2x+10$，代入 $x=-1$ 得 $f(-1)=12$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

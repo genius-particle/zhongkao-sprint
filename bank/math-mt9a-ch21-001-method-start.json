@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-method-start",
+  "subject": "math",
+  "title": "含平方项的解法选择（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "辨认一元二次方程的结构，按指定的第一步选择解法。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "根据结构选择解法",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(x-4)^2=13$，要保留左边的整体且第一步就去掉平方，应选哪种方法？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "左边已经是一个平方，右边 $13>0$。"
+      },
+      {
+        "id": "s2",
+        "say": "直接开平方得 $x-4=\\pm\\sqrt{13}$，展开再配方会重复已有步骤。"
+      },
+      {
+        "id": "s3",
+        "say": "所以选直接开平方法。若只写 $x-4=\\sqrt{13}$，选法正确但漏掉了负值。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开平方法"
+        },
+        {
+          "key": "B",
+          "text": "配方法"
+        },
+        {
+          "key": "C",
+          "text": "公式法"
+        },
+        {
+          "key": "D",
+          "text": "因式分解法"
+        }
+      ],
+      "text": "选 A。选直接开平方法。若只写 $x-4=\\sqrt{13}$，选法正确但漏掉了负值。"
+    }
+  }
+}

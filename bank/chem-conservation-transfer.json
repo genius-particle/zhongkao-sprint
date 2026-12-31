@@ -1,0 +1,147 @@
+{
+  "v": 2,
+  "id": "chem-conservation-transfer",
+  "subject": "chem",
+  "title": "两段称量记录（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch5_001",
+      "why": "确定称量范围，利用反应前后总质量相等推算未知量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch5_001",
+    "skill": "用质量守恒定律推算质量",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "某石灰石样品重 25 克，其中只有碳酸钙受热分解，生成氧化钙和二氧化碳。第一次加热后固体重 18.4 克，第二次加热后碳酸钙完全分解，固体重 16.2 克。气体全部逸出，无其他损失。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "第二次加热单独放出多少克二氧化碳？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "用相邻两次称量值求本段气体质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "第二次加热开始时，固体已经经历了一次失重。"
+          },
+          {
+            "id": "s2",
+            "say": "这段的起始质量为 18.4 克，终了质量为 16.2 克。"
+          },
+          {
+            "id": "s3",
+            "say": "第二次放出的二氧化碳质量为 18.4－16.2＝2.2 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "18.4-16.2",
+          "text": "第二次放出的二氧化碳质量为 18.4－16.2＝2.2 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "若最终固体中有 5 克未变化的杂质，两次共生成多少克氧化钙？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "从最终固体中扣除未参加反应的物质。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "分解结束后，哪些物质仍留在固体中？"
+          },
+          {
+            "id": "s2",
+            "say": "最终固体中只有生成的氧化钙和原有杂质。"
+          },
+          {
+            "id": "s3",
+            "say": "氧化钙质量为 16.2－5＝11.2 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "16.2-5",
+          "text": "氧化钙质量为 16.2－5＝11.2 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "label": "第3问",
+      "ask": "第一次放出的二氧化碳占两次放出总量的百分之几？只填百分号前的数。",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "对比分段失重和累计失重。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "分别找出第一次和全过程的起止质量。"
+          },
+          {
+            "id": "s2",
+            "say": "第一次失重 25－18.4＝6.6 克，共失重 25－16.2＝8.8 克。"
+          },
+          {
+            "id": "s3",
+            "say": "第一次放出的气体占 6.6÷8.8×100%＝75%。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "6.6/8.8*100",
+          "text": "第一次放出的气体占 6.6÷8.8×100%＝75%。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

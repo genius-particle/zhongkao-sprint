@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-method-standard",
+  "subject": "math",
+  "title": "移项后的解法选择（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "辨认一元二次方程的结构，按指定的第一步选择解法。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "根据结构选择解法",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 13,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $x^2-10x+8=0$，要求移项后两边同加一个常数，把左边写成完全平方，应选哪种方法？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "移项后 $x^2-10x= -8$，左边还不能直接开平方。"
+      },
+      {
+        "id": "s2",
+        "say": "因为 $-10$ 的一半是 $-5$，所以两边同加 $25$，得到 $(x-5)^2=17$。"
+      },
+      {
+        "id": "s3",
+        "say": "补成完全平方是配方法。若补成 $5$，问题在补数的计算。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开平方法"
+        },
+        {
+          "key": "B",
+          "text": "配方法"
+        },
+        {
+          "key": "C",
+          "text": "公式法"
+        },
+        {
+          "key": "D",
+          "text": "因式分解法"
+        }
+      ],
+      "text": "选 B。补成完全平方是配方法。若补成 $5$，问题在补数的计算。"
+    }
+  }
+}

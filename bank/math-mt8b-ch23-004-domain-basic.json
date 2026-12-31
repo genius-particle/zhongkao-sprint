@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-basic",
+  "subject": "math",
+  "title": "整盒采购（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "结合容量、时间或整数限制检验自变量的取值边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 7,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "共有 $100$ 元，先付运费 $9$ 元，其余购买每盒 $8$ 元的彩笔。最多能买多少整盒？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设买 $x$ 盒，则 $9+8x\\le100$。"
+      },
+      {
+        "id": "s2",
+        "say": "解得 $x\\le11.375$，盒数只能取整数。"
+      },
+      {
+        "id": "s3",
+        "say": "买 $11$ 盒用 $97$ 元，再买一盒就超支，最多买 $11$ 盒。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "11",
+      "value": 11,
+      "tol": 1e-9,
+      "text": "买 $11$ 盒用 $97$ 元，再买一盒就超支，最多买 $11$ 盒。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

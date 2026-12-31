@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-basic",
+  "subject": "math",
+  "title": "剩下的红球（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "抽出后不放回，下一次可选对象减少一个。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 17,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "袋中有 3 红球和 2 白球，除颜色外相同。已摸出一个红球且不放回，摇匀后随机再摸一个，摸到红球的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "第一次已知摸出红球，所以剩下 2 红球和 2 白球。"
+      },
+      {
+        "id": "s2",
+        "say": "第二次从 4 个球中摸，摸到红球的概率为 $2/4=1/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/2",
+      "value": 0.5,
+      "tol": 1e-9,
+      "text": "第二次从 4 个球中摸，摸到红球的概率为 $2/4=1/2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

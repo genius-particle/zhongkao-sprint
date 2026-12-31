@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-basic",
+  "subject": "math",
+  "title": "由两个点确定直线（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "将点的坐标代入一次函数，确定斜率和常数项。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "经过 $(-1,4)$ 和 $(2,-2)$ 的直线对应哪个式子？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设 $y=kx+b$，代入两点得到 $-k+b=4$ 和 $2k+b=-2$。"
+      },
+      {
+        "id": "s2",
+        "say": "两式相减得 $3k=-6$，所以 $k=-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "代回得 $b=2$，解析式为 $y=-2x+2$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = −2x + 2"
+        },
+        {
+          "key": "B",
+          "text": "y = −2x − 2"
+        },
+        {
+          "key": "C",
+          "text": "y = 2x + 6"
+        },
+        {
+          "key": "D",
+          "text": "y = −x + 3"
+        }
+      ],
+      "text": "选 A。代回得 $b=2$，解析式为 $y=-2x+2$。"
+    }
+  }
+}

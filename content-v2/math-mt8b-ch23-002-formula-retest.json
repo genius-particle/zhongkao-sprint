@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-retest",
+  "subject": "math",
+  "title": "由对称位置的点求式（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "将点的坐标代入一次函数，确定斜率和常数项。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数满足 $f(-2)=9$，$f(2)=1$，求 $f(5)$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设 $f(x)=kx+b$，则 $-2k+b=9$，$2k+b=1$。"
+      },
+      {
+        "id": "s2",
+        "say": "相加得 $2b=10$，所以 $b=5$，代回得 $k=-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "由 $f(x)=-2x+5$ 得 $f(5)=-5$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-5",
+      "value": -5,
+      "tol": 1e-09,
+      "text": "由 $f(x)=-2x+5$ 得 $f(5)=-5$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

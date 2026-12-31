@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-transfer",
+  "subject": "math",
+  "title": "长方形面积与宽（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为配方法独立复测自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "先根据面积列出一元二次方程，再配方求根并结合长度取舍。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "配方解方程",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一个长方形的长比宽多 $10$ 厘米，面积为 $119$ 平方厘米。求它的宽，填入厘米数。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设宽为 $x$ 厘米，则长为 $x+10$ 厘米。由面积得 $x(x+10)=119$。"
+      },
+      {
+        "id": "s2",
+        "say": "展开得 $x^2+10x=119$。因为 $10$ 的一半是 $5$，所以两边同加 $25$，得到 $(x+5)^2=144$。"
+      },
+      {
+        "id": "s3",
+        "say": "由 $x+5=\\pm12$ 得 $x=7$ 或 $x=-17$。宽必须为正数，所以宽为 $7$ 厘米。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "7"
+      ],
+      "text": "宽为 $7$ 厘米。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填写宽的厘米数"
+      }
+    }
+  }
+}

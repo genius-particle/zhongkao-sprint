@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-concept-transfer",
+  "subject": "math",
+  "title": "含参式子的特殊情形（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "同时用常数项为零和一次项系数不为零求使含参式子成为正比例函数的 m，并排除系数为零的增根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "skill": "辨别一次函数与正比例函数",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "若 $y=(2m-6)x+m^2-9$ 是关于 $x$ 的正比例函数，则 $m$ 的值为多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "正比例函数形如 $y=kx$（$k$ 不为 $0$），所以常数项必须为 $0$，同时一次项系数也不能为 $0$，两个条件要一起检验。"
+      },
+      {
+        "id": "s2",
+        "say": "先令常数项 $m^2-9=0$，因式分解得 $(m+3)(m-3)=0$，解得 $m=3$ 或 $m=-3$。"
+      },
+      {
+        "id": "s3",
+        "say": "检验两个值：当 $m=3$ 时一次项系数 $2m-6=0$，式子变成 $y=0$，不是正比例函数；当 $m=-3$ 时一次项系数为 $-12$ 不为 $0$，所以 $m=-3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-3",
+      "value": -3,
+      "tol": 1e-9,
+      "text": "由常数项 $m^2-9=0$ 得 $m=\\pm3$，又 $2m-6$ 不为 $0$，所以 $m=-3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-square-basic",
+  "subject": "math",
+  "title": "平移后的平方（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "识别已经配好的平方，把括号内的式子作为整体求根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "直接开平方",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(x-3)^2=16$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把 $x-3$ 看成整体，它的平方等于 $16$。"
+      },
+      {
+        "id": "s2",
+        "say": "所以 $x-3=4$ 或 $x-3=-4$，两种情况都要加上 $3$。"
+      },
+      {
+        "id": "s3",
+        "say": "分别得到 $x=7$ 或 $x=-1$，两个根的和为 $6$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-1,7"
+      ],
+      "text": "答案为 -1,7。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

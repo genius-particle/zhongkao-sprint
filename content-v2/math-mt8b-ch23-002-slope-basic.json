@@ -1,0 +1,74 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-basic",
+  "subject": "math",
+  "title": "上升的直线（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "从变化量或斜率的符号判断函数值的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "哪个函数的值随 $x$ 增大而增大？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先看每个式子中 $x$ 的系数。"
+      },
+      {
+        "id": "s2",
+        "say": "四个系数依次为 $-1,-3,1,-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "只有第三个系数为正，所以 $y=x-6$ 递增。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = −x + 4"
+        },
+        {
+          "key": "B",
+          "text": "y = 2 − 3x"
+        },
+        {
+          "key": "C",
+          "text": "y = x − 6"
+        },
+        {
+          "key": "D",
+          "text": "y = −2x"
+        }
+      ],
+      "text": "选 C。只有第三个系数为正，所以 $y=x-6$ 递增。"
+    }
+  }
+}

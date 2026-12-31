@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-001-event-basic",
+  "subject": "math",
+  "title": "袋中小球的颜色（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_001",
+      "why": "根据事件能否发生判断概率范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_001",
+    "skill": "辨别事件与概率范围",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "袋中只有 3 个蓝球和 2 个黄球，随机摸出一个。摸到蓝球或黄球的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每个球都是蓝色或黄色，这两种颜色覆盖全部结果。"
+      },
+      {
+        "id": "s2",
+        "say": "这是必然事件，所以概率为 $1$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1",
+      "value": 1,
+      "tol": 1e-9,
+      "text": "这是必然事件，所以概率为 $1$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

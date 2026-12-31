@@ -1,0 +1,79 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality",
+  "subject": "math",
+  "title": "从图象判断不等式的解集（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据人教版八年级下册一次函数考点自编，坐标图由直线方程绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "从直线在横轴上方的部分读出范围，判断是否包含交点。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "difficulty": "standard",
+    "purpose": "diagnostic",
+    "order": 2,
+    "grading": "server",
+    "skill": "读图定范围"
+  },
+  "stem": {
+    "text": "图中直线表示一次函数 $y=kx+b$。按顺序选出 $kx+b>0$ 和 $kx+b\\geq 0$ 的解集。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "一次函数的图象，每格表示一个单位"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把 $kx+b$ 看作纵坐标。先找直线在横轴上方的部分，再看它对应哪一段横坐标。"
+      },
+      {
+        "id": "s2",
+        "say": "直线从左向右下降，在 $x=2$ 处与横轴相交。交点左侧的直线在横轴上方，所以 $kx+b>0$ 的解集为 $x<2$。"
+      },
+      {
+        "id": "s3",
+        "say": "交点处 $kx+b=0$，也满足第二个不等式。因此 $kx+b\\geq 0$ 的解集为 $x\\leq 2$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x > 2$，$x \\ge 2$"
+        },
+        {
+          "key": "B",
+          "text": "$x < -2$，$x \\le -2$"
+        },
+        {
+          "key": "C",
+          "text": "$x < 2$，$x \\le 2$"
+        },
+        {
+          "key": "D",
+          "text": "$x \\le 2$，$x < 2$"
+        }
+      ],
+      "text": "选 C。两个解集依次为 $x<2$ 和 $x\\leq 2$。"
+    }
+  }
+}

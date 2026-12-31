@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-retest",
+  "subject": "math",
+  "title": "补入白球（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "先分清等可能的基本结果，再数出满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "不透明袋中有 3 个黑球、2 个白球。再放入多少个白球，才能使随机摸一个球摸到黑球的概率为 1/3？所有球除颜色外相同。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "黑球仍有 3 个，各球等可能，所以总数应为 $3÷(1/3)=9$ 个。"
+      },
+      {
+        "id": "s2",
+        "say": "原有 5 个球，所以还要放入 $9-5=4$ 个白球。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "4",
+      "value": 4,
+      "tol": 1e-9,
+      "text": "原有 5 个球，所以还要放入 $9-5=4$ 个白球。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

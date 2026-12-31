@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-standard",
+  "subject": "math",
+  "title": "步道上的位置（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "结合容量、时间或整数限制检验自变量的取值边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 8,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一条步道长 $900$ 米。小林从距起点 $240$ 米处向终点走，每分钟 $60$ 米。到达前及到达时，模型 $s=240+60t$ 中 $t$ 最大是多少分钟？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "位置 $s$ 是距起点的路程，最大为 $900$ 米。"
+      },
+      {
+        "id": "s2",
+        "say": "解 $240+60t\\le900$ 得 $t\\le11$。"
+      },
+      {
+        "id": "s3",
+        "say": "到达时取等号，最大时间为 $11$ 分钟。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "11",
+      "value": 11,
+      "tol": 1e-9,
+      "text": "到达时取等号，最大时间为 $11$ 分钟。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

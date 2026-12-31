@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-replace-variant",
+  "subject": "math",
+  "title": "至少抽中一次（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "放回后第二次仍可抽到原来的对象，按完整分支计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "放回抽取的概率",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 14,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "四张同样大小的签中有一张奖签。每次随机抽一张，记录后放回混匀，共抽三次。至少一次中奖的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每次都有 4 个选择，共 $4×4×4=64$ 条等可能路径。"
+      },
+      {
+        "id": "s2",
+        "say": "三次都没中有 $3×3×3=27$ 条，所以至少中一次的概率为 $(64-27)/64=37/64$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "37/64",
+      "value": 0.578125,
+      "tol": 1e-9,
+      "text": "三次都没中有 $3×3×3=27$ 条，所以至少中一次的概率为 $(64-27)/64=37/64$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

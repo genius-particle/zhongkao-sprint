@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-retest",
+  "subject": "math",
+  "title": "一元二次方程的实根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把二次式写成两个一次因式的乘积，再分别令因式为零。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $x^2-14x+49=0$。写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $49=7^2$，且 $-14x=-2\\times7x$，所以左边是完全平方式。"
+      },
+      {
+        "id": "s2",
+        "say": "分解得 $(x-7)(x-7)=0$，两个因式相同。"
+      },
+      {
+        "id": "s3",
+        "say": "两次解 $x-7=0$ 都得到 $7$，所以这是一个重根。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "7,7"
+      ],
+      "text": "答案为 7,7。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

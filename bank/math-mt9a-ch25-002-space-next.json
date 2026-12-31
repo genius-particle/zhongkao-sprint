@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-next",
+  "subject": "math",
+  "title": "两袋卡片的搭配（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按指定顺序列举两步试验的全部等可能结果，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 10,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲袋有卡片 A、B，乙袋有卡片 1、2、3。从每袋各取一张，按甲、乙顺序记录。全部结果共有多少个？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "甲取 A 时，乙可以取 1、2、3，得到 A1、A2、A3。"
+      },
+      {
+        "id": "s2",
+        "say": "甲取 B 时，得到 B1、B2、B3。"
+      },
+      {
+        "id": "s3",
+        "say": "六个结果没有重复也没有遗漏，共有 $6$ 个。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "6",
+      "value": 6,
+      "tol": 1e-9,
+      "text": "甲有 2 种取法，乙有 3 种取法，全部结果共有 $2\\times3=6$ 个。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch22-002-axis-value-check",
+  "subject": "math",
+  "title": "纵轴交点的坐标（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册函数的三种表示方法考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch22_002",
+      "why": "从解析式求函数值并写成点的坐标；纵轴上的点横坐标为零，纵坐标才是对应的函数值。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch22_002",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=5-3x$ 与纵轴的交点坐标是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "纵轴上的点横坐标都是 $0$，所以直线与纵轴的交点一定形如 $(0,y)$，先把这个点的横坐标定下来。"
+      },
+      {
+        "id": "s2",
+        "say": "把 $x=0$ 代入解析式，得 $y=5-3\\times0=5$，这就是交点对应的函数值，也是交点的纵坐标。"
+      },
+      {
+        "id": "s3",
+        "say": "因此交点坐标是 $(0,5)$，纵坐标是 $5$，不是横坐标 $5$，也不是一次项系数 $-3$。选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "(0,5)"
+        },
+        {
+          "key": "B",
+          "text": "(5,0)"
+        },
+        {
+          "key": "C",
+          "text": "(0,−3)"
+        },
+        {
+          "key": "D",
+          "text": "(0,3)"
+        }
+      ],
+      "text": "选 A。直线与纵轴的交点是 $(0,5)$，纵坐标是 $5$。"
+    }
+  }
+}

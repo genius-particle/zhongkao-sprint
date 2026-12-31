@@ -1,0 +1,101 @@
+{
+  "v": 2,
+  "id": "phys-density-basic",
+  "subject": "phys",
+  "title": "切分蜡块",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch6_002",
+      "why": "用同种均匀材料的质量与体积之比求密度并换算。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch6_002",
+    "skill": "应用密度公式",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一块均匀实心蜡块的质量为108克，体积为120立方厘米。从中切下体积为30立方厘米的一小块。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "原蜡块的密度是多少克每立方厘米？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "密度表示单位体积的质量，想想该把质量平均分成多少份。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "密度表示单位体积的质量，想想该把质量平均分成多少份。"
+          },
+          {
+            "id": "s2",
+            "say": "用质量除以体积，蜡块密度为108÷120＝0.9克每立方厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "0.9",
+          "text": "用质量除以体积，蜡块密度为108÷120＝0.9克每立方厘米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "切下的小块质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "切分没有改变蜡的密度，用密度乘小块的体积。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "切分没有改变蜡的密度，用密度乘小块的体积。"
+          },
+          {
+            "id": "s2",
+            "say": "小块质量为0.9×30＝27克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "27",
+          "text": "小块质量为0.9×30＝27克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

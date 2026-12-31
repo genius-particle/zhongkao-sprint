@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-start",
+  "subject": "math",
+  "title": "抽号码牌（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "先分清等可能的基本结果，再数出满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从编号 1 至 8 的八块号码牌中等可能地抽一块。编号是 3 的倍数的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "8 个编号机会相同，其中 3 和 6 是 3 的倍数。"
+      },
+      {
+        "id": "s2",
+        "say": "所以概率为 $2/8=1/4$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/4",
+      "value": 0.25,
+      "tol": 1e-9,
+      "text": "所以概率为 $2/8=1/4$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

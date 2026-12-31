@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-variant",
+  "subject": "math",
+  "title": "两卡之积（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "抽出后不放回，下一次可选对象减少一个。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 19,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "五张同样大小的卡片分别写有 1 至 5，依次随机抽两张，不放回。两数之积为偶数的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "共 $5×4=20$ 种等可能结果。积为奇数时，两张都要从 1、3、5 中抽。"
+      },
+      {
+        "id": "s2",
+        "say": "两张都是奇数有 $3×2=6$ 种，所以积为偶数的概率为 $(20-6)/20=7/10$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7/10",
+      "value": 0.7,
+      "tol": 1e-9,
+      "text": "两张都是奇数有 $3×2=6$ 种，所以积为偶数的概率为 $(20-6)/20=7/10$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

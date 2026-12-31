@@ -1,0 +1,60 @@
+name: Local practice
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: node:24-trixie
+    timeout-minutes: 5
+    steps:
+      - name: Check out the Gitea event commit
+        env:
+          SERVER: ${{ gitea.server_url }}
+          REPOSITORY: ${{ gitea.repository }}
+          REVISION: ${{ gitea.sha }}
+          JOB_TOKEN: ${{ gitea.token }}
+        run: |
+          set -eu
+          git init -q
+          git -c credential.helper= -c credential.helper='!read_job_token() {
+            if test "$1" = get; then
+              printf "username=x-access-token\npassword=%s\n" "$JOB_TOKEN"
+            fi
+          }; read_job_token' fetch --no-tags --depth=1 "$SERVER/$REPOSITORY.git" "$REVISION"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+      - run: node scripts/check-node.mjs
+      - run: npx --yes pnpm@10.34.5 install --prod --frozen-lockfile --ignore-scripts
+      - run: node scripts/check.mjs
+      - run: npm test
+
+  quality:
+    runs-on: ubuntu-latest
+    container: node:24-trixie
+    timeout-minutes: 15
+    steps:
+      - name: Check out the Gitea event commit
+        env:
+          SERVER: ${{ gitea.server_url }}
+          REPOSITORY: ${{ gitea.repository }}
+          REVISION: ${{ gitea.sha }}
+          JOB_TOKEN: ${{ gitea.token }}
+        run: |
+          set -eu
+          git init -q
+          git -c credential.helper= -c credential.helper='!read_job_token() {
+            if test "$1" = get; then
+              printf "username=x-access-token\npassword=%s\n" "$JOB_TOKEN"
+            fi
+          }; read_job_token' fetch --no-tags --depth=1 "$SERVER/$REPOSITORY.git" "$REVISION"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$REVISION"
+      - run: node scripts/check-node.mjs
+      - run: npx --yes pnpm@10.34.5 install --frozen-lockfile --ignore-scripts
+      - run: npx --yes pnpm@10.34.5 lint
+      - run: npx --yes pnpm@10.34.5 typecheck
+      - run: npx --yes pnpm@10.34.5 quality:check
+      - run: npx --yes pnpm@10.34.5 build
+      - run: git diff --exit-code -- src/routeTree.gen.ts
+      - run: npx --yes pnpm@10.34.5 budget:check

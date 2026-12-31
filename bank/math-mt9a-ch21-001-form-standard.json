@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-form-standard",
+  "subject": "math",
+  "title": "合并两边的一次项（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "先移项并合并同类项，再从一般式读出带符号的系数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "化一般式与识别系数",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "将 $2x^2-3x=4x+1$ 的右边各项移到左边，合并后一次项系数是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两边都减去 $4x+1$，右边就变成 $0$。"
+      },
+      {
+        "id": "s2",
+        "say": "左边的一次项合并为 $-3x-4x=-7x$。"
+      },
+      {
+        "id": "s3",
+        "say": "一般式是 $2x^2-7x-1=0$，所以一次项系数是 $-7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-7",
+      "value": -7,
+      "tol": 1e-9,
+      "text": "一般式是 $2x^2-7x-1=0$，所以一次项系数是 $-7$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

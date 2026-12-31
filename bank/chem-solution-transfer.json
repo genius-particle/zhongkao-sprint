@@ -1,0 +1,147 @@
+{
+  "v": 2,
+  "id": "chem-solution-transfer",
+  "subject": "chem",
+  "title": "合并两份糖水（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9b_ch9_006",
+      "why": "根据溶质和溶液质量的变化计算溶质的质量分数。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9b_ch9_006",
+    "skill": "计算溶质的质量分数",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲杯有 60 克质量分数为 5% 的蔗糖溶液，乙杯有 40 克质量分数为 20% 的蔗糖溶液。将两杯溶液全部混匀，无损失。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "混合液中蔗糖的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "分杯计算溶质质量后求和。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "两杯糖水浓度不同，先分别计算含糖量。"
+          },
+          {
+            "id": "s2",
+            "say": "甲含糖 60×5%＝3 克，乙含糖 40×20%＝8 克。"
+          },
+          {
+            "id": "s3",
+            "say": "蔗糖共 3＋8＝11 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "60*0.05+40*0.2",
+          "text": "蔗糖共 3＋8＝11 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "混合后蔗糖的质量分数是多少？只填百分号前的数。",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "根据混合液的组成计算浓度。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "两杯溶液质量不同，能直接取浓度的平均数吗？"
+          },
+          {
+            "id": "s2",
+            "say": "混合液总质量为 60＋40＝100 克，其中蔗糖为 11 克。"
+          },
+          {
+            "id": "s3",
+            "say": "质量分数为 11÷100×100%＝11%。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "11/(60+40)*100",
+          "text": "质量分数为 11÷100×100%＝11%。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "label": "第3问",
+      "ask": "再加多少克水能使蔗糖的质量分数降至 5%？",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "由目标质量分数反推加水量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先算目标溶液总质量，再扣除已有的糖水质量。"
+          },
+          {
+            "id": "s2",
+            "say": "加水后仍有 11 克蔗糖，目标溶液质量为 11÷5%＝220 克。"
+          },
+          {
+            "id": "s3",
+            "say": "应加水 220－100＝120 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "11/0.05-100",
+          "text": "应加水 220－100＝120 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

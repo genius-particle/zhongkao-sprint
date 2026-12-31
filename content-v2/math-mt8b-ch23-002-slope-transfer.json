@@ -1,0 +1,75 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-transfer",
+  "subject": "math",
+  "title": "放置中的水温（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "在实际情境中根据一次函数斜率的符号判断水温的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一杯水的温度 $T$（℃）与放置时间 $t$（分钟）满足 $T=-2t+80$。放置时间增加时，水温怎样变化？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "关系式是一次函数，$t$ 的系数是 $-2$。"
+      },
+      {
+        "id": "s2",
+        "say": "系数为负，$t$ 增大时 $T$ 减小。"
+      },
+      {
+        "id": "s3",
+        "say": "所以放置时间增加时，水温降低。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "升高"
+        },
+        {
+          "key": "B",
+          "text": "保持不变"
+        },
+        {
+          "key": "C",
+          "text": "先升高后降低"
+        },
+        {
+          "key": "D",
+          "text": "降低"
+        }
+      ],
+      "text": "斜率为 $-2$，是负数，所以放置时间增加时水温降低，选 D。"
+    }
+  }
+}

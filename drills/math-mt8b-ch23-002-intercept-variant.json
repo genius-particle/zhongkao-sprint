@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-variant",
+  "subject": "math",
+  "title": "向右平移后的截距（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "利用纵轴上横坐标为零的条件，确定截距及其变化。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 9,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=-2x+1$ 向右平移 $3$ 个单位，求新直线的纵截距。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "新直线上横坐标为 $0$ 的点原来横坐标为 $-3$。"
+      },
+      {
+        "id": "s2",
+        "say": "代入原式，得 $y=-2\\times(-3)+1=7$。"
+      },
+      {
+        "id": "s3",
+        "say": "水平移动不改变纵坐标，新截距为 $7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7",
+      "value": 7,
+      "tol": 1e-9,
+      "text": "水平移动不改变纵坐标，新截距为 $7$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

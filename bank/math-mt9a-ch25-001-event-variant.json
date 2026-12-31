@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-001-event-variant",
+  "subject": "math",
+  "title": "抽签记录（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_001",
+      "why": "根据事件能否发生判断概率范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_001",
+    "skill": "辨别事件与概率范围",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "盒中有红签和白签各若干支，每支被抽到的机会相同。随机抽一支，哪个数可能是抽到红签的概率？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两色签都有，抽到红签的概率大于 0 且小于 1。"
+      },
+      {
+        "id": "s2",
+        "say": "只有 0.2 符合，例如 1 支红签和 4 支白签，选 D。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "−0.2"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "1.2"
+        },
+        {
+          "key": "D",
+          "text": "0.2"
+        }
+      ],
+      "text": "只有 0.2 符合，例如 1 支红签和 4 支白签，选 D。"
+    }
+  }
+}

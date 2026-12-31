@@ -1,0 +1,80 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality-transfer",
+  "subject": "math",
+  "title": "交点两侧的高低比较（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "用两条直线交点的横坐标作分界，判断哪一侧上升直线更高，并处理严格不等号的边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图定范围",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中上升直线表示 $y=f(x)$，下降直线表示 $y=g(x)$。哪些 $x$ 使 $f(x)>g(x)$？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两条直线相交于 $(2,1)$，交点的横坐标 $2$ 是左右两侧高低关系发生交换的分界点。"
+      },
+      {
+        "id": "s2",
+        "say": "在分界点右侧，上升直线位于下降直线上方；不等式是严格大于，交点处两线相等不能取。"
+      },
+      {
+        "id": "s3",
+        "say": "因此 $f(x)>g(x)$ 的解集为 $x>2$，应选 C。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x < 2$"
+        },
+        {
+          "key": "B",
+          "text": "$x \\le 2$"
+        },
+        {
+          "key": "C",
+          "text": "$x > 2$"
+        },
+        {
+          "key": "D",
+          "text": "$x \\ge 2$"
+        }
+      ],
+      "text": "交点为 $(2,1)$，右侧上升直线更高且不能取交点，所以解集为 $x>2$，选 C。"
+    }
+  }
+}

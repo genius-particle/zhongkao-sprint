@@ -1,0 +1,119 @@
+{
+  "v": 2,
+  "id": "integrated-quadratic-basic",
+  "subject": "math",
+  "title": "木牌的两种规格",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_005",
+      "why": "利用长方形面积列一元二次方程并检验根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_005",
+    "skill": "根据面积还原尺寸",
+    "order": 7,
+    "difficulty": "basic",
+    "purpose": "practice",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "工坊制作甲、乙两种长方形木牌，每种木牌的长都比宽多3厘米。甲牌面积为40平方厘米，乙牌面积为70平方厘米。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "甲牌的宽是多少厘米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "由长宽差和面积求正根。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把宽设为未知数，用宽表示长，再利用面积列式。"
+          },
+          {
+            "id": "s2",
+            "say": "设宽为x厘米，则x(x+3)=40，整理得(x−5)(x+8)=0。"
+          },
+          {
+            "id": "s3",
+            "say": "宽须为正，舍去−8，甲牌宽5厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "5",
+          "value": 5,
+          "tol": 1e-9,
+          "text": "宽须为正，舍去−8，甲牌宽5厘米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "给乙牌四周包一圈边条，不计接头损耗，需要多少厘米边条？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "由乙牌面积确定尺寸并计算周长。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先从乙牌面积求出两边的长度，再计算周长。"
+          },
+          {
+            "id": "s2",
+            "say": "设宽为x厘米，由x(x+3)=70得(x−7)(x+10)=0。舍去负根，宽7厘米，长10厘米。"
+          },
+          {
+            "id": "s3",
+            "say": "需要边条2×(7+10)=34厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "34",
+          "value": 34,
+          "tol": 1e-9,
+          "text": "需要边条2×(7+10)=34厘米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

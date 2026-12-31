@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "phys-circuit-next",
+  "subject": "phys",
+  "title": "两档测试电压",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-9-full"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_9_ch17_002",
+      "why": "用定值电阻两端的电压和通过它的电流建立数量关系。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_9_ch17_002",
+    "skill": "运用欧姆定律",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "测试仪给同一只定值电阻先后加上两档电压。低档为2伏，电流为80毫安，高档为5伏。电阻值保持不变。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "被测电阻的阻值是多少欧？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "用伏和欧计算时，先把毫安换成安。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "用伏和欧计算时，先把毫安换成安。"
+          },
+          {
+            "id": "s2",
+            "say": "低档电流为80÷1000＝0.08安。"
+          },
+          {
+            "id": "s3",
+            "say": "电阻为2÷0.08＝25欧。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "25",
+          "text": "电阻为2÷0.08＝25欧。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "高档电流是多少毫安？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "同一个定值电阻的电流与电压成正比，可以直接按倍数换算。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "同一个定值电阻的电流与电压成正比，可以直接按倍数换算。"
+          },
+          {
+            "id": "s2",
+            "say": "高档电压是低档的5÷2＝2.5倍。"
+          },
+          {
+            "id": "s3",
+            "say": "高档电流为80×2.5＝200毫安。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "200",
+          "text": "高档电流为80×2.5＝200毫安。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-basic",
+  "subject": "math",
+  "title": "平方差分解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把二次式写成两个一次因式的乘积，再分别令因式为零。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 12,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用平方差公式解 $9x^2-1=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $9x^2=(3x)^2$，所以左边是两个平方的差。"
+      },
+      {
+        "id": "s2",
+        "say": "分解得 $(3x-1)(3x+1)=0$，因此 $3x=1$ 或 $3x=-1$。"
+      },
+      {
+        "id": "s3",
+        "say": "两边分别除以 $3$，得到 $1/3$ 和 $-1/3$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-1/3,1/3"
+      ],
+      "text": "答案为 -1/3,1/3。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

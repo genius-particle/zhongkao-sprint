@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "phys-motion-transfer",
+  "subject": "phys",
+  "title": "接力赛的目标时间",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch1_006",
+      "why": "根据所选时段的路程和用时求平均速度。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch1_006",
+    "skill": "计算平均速度",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "两名同学各跑150米完成接力。第一棒用时30秒，交接用时忽略不计。目标是使全程平均速度恰好为6米每秒。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "两棒合计应当用时多少秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "先算两棒的总路程，再用平均速度反求总时间。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先算两棒的总路程，再用平均速度反求总时间。"
+          },
+          {
+            "id": "s2",
+            "say": "两棒共跑150×2＝300米。"
+          },
+          {
+            "id": "s3",
+            "say": "目标时间为300÷6＝50秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "50",
+          "text": "目标时间为300÷6＝50秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "第二棒的平均速度应为多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "从目标总时间里减去第一棒用时，再看第二棒要跑多远。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "从目标总时间里减去第一棒用时，再看第二棒要跑多远。"
+          },
+          {
+            "id": "s2",
+            "say": "第二棒可用50－30＝20秒。"
+          },
+          {
+            "id": "s3",
+            "say": "第二棒平均速度应为150÷20＝7.5米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "7.5",
+          "text": "第二棒平均速度应为150÷20＝7.5米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

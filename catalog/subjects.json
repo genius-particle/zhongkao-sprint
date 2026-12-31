@@ -1,0 +1,403 @@
+[
+  {
+    "id": "math",
+    "name": "数学",
+    "volumes": [
+      "七上",
+      "七下",
+      "八上",
+      "八下",
+      "九上",
+      "九下"
+    ],
+    "domains": [
+      {
+        "name": "数与式",
+        "color": "blue",
+        "score": 24,
+        "scoreLabel": "合计约 24 分",
+        "partners": [
+          "方程与不等式"
+        ]
+      },
+      {
+        "name": "方程与不等式",
+        "color": "orange",
+        "score": 24,
+        "scoreLabel": "合计约 24 分",
+        "partners": [
+          "数与式"
+        ]
+      },
+      {
+        "name": "函数",
+        "color": "green",
+        "score": 42,
+        "scoreLabel": "约 42 分",
+        "partners": []
+      },
+      {
+        "name": "图形的性质",
+        "color": "teal",
+        "score": 42,
+        "scoreLabel": "合计约 42 分",
+        "partners": [
+          "图形的变化"
+        ]
+      },
+      {
+        "name": "图形的变化",
+        "color": "gold",
+        "score": 42,
+        "scoreLabel": "合计约 42 分",
+        "partners": [
+          "图形的性质"
+        ]
+      },
+      {
+        "name": "统计与概率",
+        "color": "red",
+        "score": 12,
+        "scoreLabel": "约 12 分",
+        "partners": []
+      }
+    ],
+    "blocks": [
+      {
+        "name": "数与式 ＋ 方程与不等式",
+        "domains": [
+          "数与式",
+          "方程与不等式"
+        ],
+        "score": 24,
+        "color": "blue",
+        "note": "卷面约 20%"
+      },
+      {
+        "name": "函数",
+        "domains": [
+          "函数"
+        ],
+        "score": 42,
+        "color": "green",
+        "note": "卷面约 35%，含压轴 23 题"
+      },
+      {
+        "name": "图形的性质 ＋ 图形的变化",
+        "domains": [
+          "图形的性质",
+          "图形的变化"
+        ],
+        "score": 42,
+        "color": "teal",
+        "note": "卷面约 35%，含压轴 22 题"
+      },
+      {
+        "name": "统计与概率",
+        "domains": [
+          "统计与概率"
+        ],
+        "score": 12,
+        "color": "red",
+        "note": "卷面约 10%，必拿分"
+      }
+    ],
+    "c": "#2F5D8C",
+    "c_bg": "#e7eaeb",
+    "c_ink": "#214162",
+    "default_view": "path"
+  },
+  {
+    "id": "physics",
+    "name": "物理",
+    "volumes": [
+      "八上",
+      "八下",
+      "九年级"
+    ],
+    "domains": [
+      {
+        "name": "力与运动",
+        "color": "blue",
+        "score": 6,
+        "pct": 7.5,
+        "scoreLabel": "6 分 · 占比 7.5%",
+        "partners": [],
+        "exact": false
+      },
+      {
+        "name": "声与光",
+        "color": "orange",
+        "score": 13,
+        "pct": 16.25,
+        "scoreLabel": "13 分 · 占比 16.25%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "热学",
+        "color": "green",
+        "score": 12,
+        "pct": 15.0,
+        "scoreLabel": "12 分 · 占比 15%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "压强与浮力",
+        "color": "teal",
+        "score": 6,
+        "pct": 7.5,
+        "scoreLabel": "6 分 · 占比 7.5%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "电学",
+        "color": "gold",
+        "score": 21,
+        "pct": 26.25,
+        "scoreLabel": "21 分 · 占比 26.25%",
+        "partners": [],
+        "exact": false
+      },
+      {
+        "name": "功和能",
+        "color": "red",
+        "score": 14,
+        "pct": 17.5,
+        "scoreLabel": "14 分 · 占比 17.5%",
+        "partners": [],
+        "exact": false
+      },
+      {
+        "name": "电磁与能源",
+        "color": "blue",
+        "score": 8,
+        "pct": 10.0,
+        "scoreLabel": "8 分 · 占比 10%",
+        "partners": [],
+        "exact": false
+      }
+    ],
+    "blocks": [
+      {
+        "name": "力与运动",
+        "domains": [
+          "力与运动"
+        ],
+        "score": 6,
+        "pct": 7.5,
+        "color": "blue",
+        "note": "占比 7.5%",
+        "exact": false
+      },
+      {
+        "name": "声与光",
+        "domains": [
+          "声与光"
+        ],
+        "score": 13,
+        "pct": 16.25,
+        "color": "orange",
+        "note": "占比 16.25%",
+        "exact": true
+      },
+      {
+        "name": "热学",
+        "domains": [
+          "热学"
+        ],
+        "score": 12,
+        "pct": 15.0,
+        "color": "green",
+        "note": "占比 15%",
+        "exact": true
+      },
+      {
+        "name": "压强与浮力",
+        "domains": [
+          "压强与浮力"
+        ],
+        "score": 6,
+        "pct": 7.5,
+        "color": "teal",
+        "note": "占比 7.5%",
+        "exact": true
+      },
+      {
+        "name": "电学",
+        "domains": [
+          "电学"
+        ],
+        "score": 21,
+        "pct": 26.25,
+        "color": "gold",
+        "note": "占比 26.25%",
+        "exact": false
+      },
+      {
+        "name": "功和能",
+        "domains": [
+          "功和能"
+        ],
+        "score": 14,
+        "pct": 17.5,
+        "color": "red",
+        "note": "占比 17.5%",
+        "exact": false
+      },
+      {
+        "name": "电磁与能源",
+        "domains": [
+          "电磁与能源"
+        ],
+        "score": 8,
+        "pct": 10.0,
+        "color": "blue",
+        "note": "占比 10%",
+        "exact": false
+      }
+    ],
+    "c": "#9C5A2E",
+    "c_bg": "#f2eae2",
+    "c_ink": "#6d3f20",
+    "default_view": "book"
+  },
+  {
+    "id": "chemistry",
+    "name": "化学",
+    "volumes": [
+      "九上",
+      "九下"
+    ],
+    "domains": [
+      {
+        "name": "实验与探究",
+        "color": "blue",
+        "score": 14,
+        "pct": 28.0,
+        "scoreLabel": "14 分 · 占比 28%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "空气、水与能源",
+        "color": "green",
+        "score": 13,
+        "pct": 26.0,
+        "scoreLabel": "13 分 · 占比 26%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "酸碱盐与生活",
+        "color": "teal",
+        "score": 7,
+        "pct": 14.0,
+        "scoreLabel": "7 分 · 占比 14%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "变化与方程式",
+        "color": "red",
+        "score": 6,
+        "pct": 12.0,
+        "scoreLabel": "6 分 · 占比 12%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "组成与化学用语",
+        "color": "blue",
+        "score": 6,
+        "pct": 12.0,
+        "scoreLabel": "6 分 · 占比 12%",
+        "partners": [],
+        "exact": true
+      },
+      {
+        "name": "金属与溶液",
+        "color": "teal",
+        "score": 4,
+        "pct": 8.0,
+        "scoreLabel": "4 分 · 占比 8%",
+        "partners": [],
+        "exact": true
+      }
+    ],
+    "blocks": [
+      {
+        "name": "实验与探究",
+        "domains": [
+          "实验与探究"
+        ],
+        "score": 14,
+        "pct": 28.0,
+        "color": "blue",
+        "note": "占比 28%",
+        "exact": true
+      },
+      {
+        "name": "空气、水与能源",
+        "domains": [
+          "空气、水与能源"
+        ],
+        "score": 13,
+        "pct": 26.0,
+        "color": "green",
+        "note": "占比 26%",
+        "exact": true
+      },
+      {
+        "name": "酸碱盐与生活",
+        "domains": [
+          "酸碱盐与生活"
+        ],
+        "score": 7,
+        "pct": 14.0,
+        "color": "teal",
+        "note": "占比 14%",
+        "exact": true
+      },
+      {
+        "name": "变化与方程式",
+        "domains": [
+          "变化与方程式"
+        ],
+        "score": 6,
+        "pct": 12.0,
+        "color": "red",
+        "note": "占比 12%",
+        "exact": true
+      },
+      {
+        "name": "组成与化学用语",
+        "domains": [
+          "组成与化学用语"
+        ],
+        "score": 6,
+        "pct": 12.0,
+        "color": "blue",
+        "note": "占比 12%",
+        "exact": true
+      },
+      {
+        "name": "金属与溶液",
+        "domains": [
+          "金属与溶液"
+        ],
+        "score": 4,
+        "pct": 8.0,
+        "color": "teal",
+        "note": "占比 8%",
+        "exact": true
+      }
+    ],
+    "c": "#75507F",
+    "c_bg": "#eee9ea",
+    "c_ink": "#523859",
+    "default_view": "book"
+  }
+]

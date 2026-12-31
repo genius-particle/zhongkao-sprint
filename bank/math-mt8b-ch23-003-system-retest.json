@@ -1,0 +1,71 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system-retest",
+  "subject": "math",
+  "title": "水平线与斜线（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "用两条直线公共点的横纵坐标确定方程组的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读交点解方程组",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中斜线表示 $y=f(x)$，水平线表示 $y=c$。按 $(x,y)$ 写出这两个方程的公共解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "水平线在横轴下方三格，因而 $c=-3$。"
+      },
+      {
+        "id": "s2",
+        "say": "沿水平线找到它与斜线的交点，读得横坐标 $2$。"
+      },
+      {
+        "id": "s3",
+        "say": "两个条件同时成立时，$(x,y)=(2,-3)$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "(2,-3)",
+        "2,-3",
+        "（2，-3）",
+        "2，-3"
+      ],
+      "text": "交点为 $(2,-3)$。",
+      "input": {
+        "kind": "text",
+        "format": "ordered-pair",
+        "placeholder": "填 (x,y)"
+      }
+    }
+  }
+}

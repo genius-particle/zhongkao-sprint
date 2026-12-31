@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-quadratic-transfer",
+  "subject": "math",
+  "title": "拼接展墙",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_005",
+      "why": "利用长方形面积列一元二次方程并检验根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_005",
+    "skill": "根据面积还原尺寸",
+    "order": 10,
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲、乙两面展墙分别用边长1分米的正方形板拼成完整长方形，无缝无重叠。两面墙原来各自每行的块数都比各自的行数多4，原行数可以不同。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "甲墙增加2行，每行块数不变，改造后共有120块板，甲墙原来有多少行？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "按增加行数后的总块数求原行数。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "设原行数为未知数，改造后只有行数增加。"
+          },
+          {
+            "id": "s2",
+            "say": "设原有x行，则(x+2)(x+4)=120，整理得(x−8)(x+14)=0。"
+          },
+          {
+            "id": "s3",
+            "say": "舍去负根，原来有8行。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "8",
+          "value": 8,
+          "tol": 1e-9,
+          "text": "舍去负根，原来有8行。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "乙墙减少1行且每行增加3块，改造后共有128块板，乙墙原来的面积是多少平方分米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "由两方向改造后的面积反推原面积。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "将改造后的两个数量都用原行数表示，求根后还原原墙尺寸。"
+          },
+          {
+            "id": "s2",
+            "say": "设原有x行，则(x−1)(x+7)=128，即(x−9)(x+15)=0，舍去负根得x=9。"
+          },
+          {
+            "id": "s3",
+            "say": "原墙每行13块，每块面积1平方分米，原墙面积为9×13=117平方分米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "117",
+          "value": 117,
+          "tol": 1e-9,
+          "text": "原墙每行13块，每块面积1平方分米，原墙面积为9×13=117平方分米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

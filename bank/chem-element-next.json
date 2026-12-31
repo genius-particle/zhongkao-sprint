@@ -1,0 +1,111 @@
+{
+  "v": 2,
+  "id": "chem-element-next",
+  "subject": "chem",
+  "title": "反推碳酸钙的用量（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch4_008",
+      "why": "按化学式计算各元素的质量份数，再按比例换算样品中的元素质量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch4_008",
+    "skill": "根据化学式求元素质量",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一份纯碳酸钙（CaCO₃）中含钙元素 12 克。相对原子质量为钙 40、碳 12、氧 16。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "这份碳酸钙重多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "用钙的质量反推化合物的质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "已知的是部分质量，先算钙占整体的比例。"
+          },
+          {
+            "id": "s2",
+            "say": "碳酸钙的相对式量为 40＋12＋3×16＝100，钙占 40%。"
+          },
+          {
+            "id": "s3",
+            "say": "碳酸钙的质量为 12÷40%＝30 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "12*100/40",
+          "text": "碳酸钙的质量为 12÷40%＝30 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "这份碳酸钙含氧元素多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "利用钙与氧的质量比求氧的质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "可以直接比较氧和钙的质量份数。"
+          },
+          {
+            "id": "s2",
+            "say": "氧与钙的质量比为（3×16）∶40＝48∶40。"
+          },
+          {
+            "id": "s3",
+            "say": "氧的质量为 12×48÷40＝14.4 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "12*48/40",
+          "text": "氧的质量为 12×48÷40＝14.4 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

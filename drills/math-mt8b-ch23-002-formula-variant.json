@@ -1,0 +1,79 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-formula-variant",
+  "subject": "math",
+  "title": "从坐标图确定直线（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "将点的坐标代入一次函数，确定斜率和常数项。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "由点求解析式",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 14,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线的解析式是哪一个？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "图象与两轴分别交于 $(0,-2)$ 和 $(4,0)$。"
+      },
+      {
+        "id": "s2",
+        "say": "代入 $y=kx+b$ 得 $b=-2$，$4k-2=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "解得 $k=0.5$，所以 $y=0.5x-2$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "y = 2x − 2"
+        },
+        {
+          "key": "B",
+          "text": "y = 0.5x − 2"
+        },
+        {
+          "key": "C",
+          "text": "y = −0.5x − 2"
+        },
+        {
+          "key": "D",
+          "text": "y = 0.5x + 4"
+        }
+      ],
+      "text": "选 B。解得 $k=0.5$，所以 $y=0.5x-2$。"
+    }
+  }
+}

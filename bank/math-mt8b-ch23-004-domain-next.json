@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-next",
+  "subject": "math",
+  "title": "钢管截段（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "由总长度限制列出不等式，结合实际段数取整确定最大整数取值。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 10,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一根钢管长 $6.5$ 米，每截一段长 $0.6$ 米。最多可以截成多少段？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设可以截成 $n$ 段，每段长 $0.6$ 米，截出的总长度不能超过钢管长，所以 $0.6n\\le 6.5$。"
+      },
+      {
+        "id": "s2",
+        "say": "两边同时除以 $0.6$，得到 $n\\le\\frac{6.5}{0.6}\\approx10.83$，而段数必须是正整数。"
+      },
+      {
+        "id": "s3",
+        "say": "不超过 $10.83$ 的最大整数是 $10$；若截 $11$ 段需要 $6.6$ 米，超过钢管长度，所以最多截 $10$ 段。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "10",
+      "value": 10,
+      "tol": 1e-9,
+      "text": "不超过 $10.83$ 的最大整数是 $10$，所以最多可以截成 $10$ 段。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

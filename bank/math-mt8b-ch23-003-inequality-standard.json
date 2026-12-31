@@ -1,0 +1,67 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality-standard",
+  "subject": "math",
+  "title": "函数值的下限（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "根据直线与指定高度的相对位置判断范围，检查端点是否满足条件。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图定范围",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 9,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。满足 $f(x)\\ge 2$ 的最小整数 $x$ 是多少？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "在高度为 $2$ 的水平线上找到交点 $(-1,2)$。"
+      },
+      {
+        "id": "s2",
+        "say": "直线从左向右上升，交点及其右侧满足条件。"
+      },
+      {
+        "id": "s3",
+        "say": "范围为 $x\\ge -1$，最小整数为 $-1$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-1",
+      "value": -1,
+      "tol": 1e-9,
+      "text": "范围为 $x\\ge -1$，最小整数为 $-1$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

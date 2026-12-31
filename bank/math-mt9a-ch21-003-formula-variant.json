@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-formula-variant",
+  "subject": "math",
+  "title": "负的二次项系数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "由一般式代入求根公式，处理负号和分母，再分别计算两根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用求根公式求解",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 14,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用公式法解 $-2x^2+3x+2=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "原式中 $a=-2$，所以 $\\Delta=9-4\\times(-2)\\times2=25$。"
+      },
+      {
+        "id": "s2",
+        "say": "分母为 $-4$，代入得 $x=(-3\\pm5)/(-4)$。"
+      },
+      {
+        "id": "s3",
+        "say": "因此一个根为 $2/(-4)=-1/2$，另一个根为 $-8/(-4)=2$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-1/2,2"
+      ],
+      "text": "答案为 -1/2,2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

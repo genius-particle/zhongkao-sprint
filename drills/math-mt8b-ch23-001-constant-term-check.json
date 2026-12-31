@@ -1,0 +1,73 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-001-constant-term-check",
+  "subject": "math",
+  "title": "一次函数的常数项（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数和正比例函数的概念考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_001",
+      "why": "一次函数 y=kx+b 中，一次项系数 k 与常数项 b 表示不同的量，要能直接从解析式里认出常数项。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_001",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数 $y=-3x+7$ 的常数项是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一次函数的一般形式是 $y=kx+b$，其中 $k$ 是 $x$ 的系数，$b$ 是不含 $x$ 的常数项。"
+      },
+      {
+        "id": "s2",
+        "say": "对照 $y=-3x+7$，$-3$ 是 $x$ 的系数，$7$ 才是单独加在后面的常数项；常数项就是 $x=0$ 时的函数值。"
+      },
+      {
+        "id": "s3",
+        "say": "所以常数项是 $7$，不要把它和一次项系数 $-3$ 混在一起。选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "−3"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "−7"
+        }
+      ],
+      "text": "选 A。一次函数 $y=-3x+7$ 的常数项是 $7$。"
+    }
+  }
+}

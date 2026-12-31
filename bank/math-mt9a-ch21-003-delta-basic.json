@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-delta-basic",
+  "subject": "math",
+  "title": "不同实根的个数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "在一般式中确定系数，计算判别式并判断实根情况。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用判别式判断实根",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "方程 $x^2+6x+9=0$ 有几个不同的实根？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "取 $a=1,b=6,c=9$。"
+      },
+      {
+        "id": "s2",
+        "say": "判别式 $6^2-4\\times1\\times9=0$，所以两个根相等。"
+      },
+      {
+        "id": "s3",
+        "say": "因为 $(x+3)^2=0$，两根都是 $-3$，不同的实根只有 $1$ 个。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1",
+      "value": 1,
+      "tol": 1e-9,
+      "text": "因为 $(x+3)^2=0$，两根都是 $-3$，不同的实根只有 $1$ 个。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

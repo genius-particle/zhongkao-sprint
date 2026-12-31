@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-retest",
+  "subject": "math",
+  "title": "迎面骑行（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分清固定量和单位变化量，建立关系式并解释计算结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "两人从相距 $42$ 千米的两地同时沿直路相向骑行，速度分别为每小时 $12$ 和 $16$ 千米。相遇前经过多少分钟两人还相距 $7$ 千米？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每小时距离缩短 $12+16=28$ 千米。"
+      },
+      {
+        "id": "s2",
+        "say": "设经过 $t$ 小时，由 $42-28t=7$ 得 $t=1.25$。"
+      },
+      {
+        "id": "s3",
+        "say": "换算为分钟得 $1.25\\times60=75$ 分钟。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "75",
+      "value": 75,
+      "tol": 1e-9,
+      "text": "换算为分钟得 $1.25\\times60=75$ 分钟。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

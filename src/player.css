@@ -1,0 +1,63 @@
+.item-title { margin-inline-start: 20px; font-weight: 500; color: var(--color-muted) }
+.parts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; padding: 8px; border-radius: 16px; background: #eff3ea }
+.parts small { margin: 0 8px 0 auto }
+.parts button { background: transparent; color: #275448; padding: 8px 14px }
+.parts button[aria-pressed=true] { color: white; background: var(--color-primary) }
+.parts + h2 { font-size: 20px; margin: 10px 0 12px }
+.multiple h1 { font-size: 21px; line-height: 1.5 }
+.multiple label { margin-block: 6px; padding-block: 6px }
+.multiple .feedback { padding-block: 8px }
+.multiple .feedback button { padding-block: 6px; margin-top: 6px }
+.parts button[aria-current=true] { color: var(--color-primary); background: #fff }
+.subparts { background: transparent; padding: 0 }
+.answer-input { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 }
+.answer-input input[type=text] { flex: 1; min-width: 125px; margin: 0 }
+.answer-input summary { min-height: 46px; align-content: center; cursor: pointer; color: var(--color-primary); padding-inline: 8px }
+.answer-input details[open] { width: 100% }
+.answer-input details div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-block: 4px }
+.answer-input button { background: #eef5e9; color: #174436; padding: 6px; font-size: 19px }
+.answer-input button:last-child { grid-column: 1 / -1; font-size: 16px }
+.answer-input button:active { background: #c4e6d9 }
+article form > small { display: inline-block; margin: 8px }
+article .read-only p { margin-bottom: 16px }
+.zoom > button { display: block; background: #f3f8f6; color: var(--color-brand); padding: 4px; width: 100%; cursor: zoom-in }
+.zoom > button:hover { box-shadow: inset 0 0 0 2px #207465 }
+.zoom svg { display: block; width: 100%; max-height: 138px; margin: auto }
+.zoom svg text { fill: #163e38 }
+.picture-choice { display: flex; gap: 8px; margin-block: 6px; align-items: center }
+.picture-choice label { margin: 0; min-height: 48px }
+.picture-choice .zoom { width: 48px; flex-shrink: 0 }
+.picture-choice .zoom svg { height: 38px }
+.zoom dialog { width: min(92vw, 760px); border: 0; border-radius: 16px; padding: 20px; text-align: center; color: #174436 }
+.zoom dialog::backdrop { background: #0a2326ad }
+.zoom dialog svg { max-width: 100% !important; max-height: 65vh; margin: 12px auto; height: 52vh !important }
+.graph-question .zoom { grid-column: 1; grid-row: 3 }
+.graph-question .zoom > button { background: transparent }
+.graph-question .zoom > button svg { max-height: 215px; margin-top: 0 }
+.material-table { overflow: auto }
+article .material-table table { width: 100%; font-size: 16px; margin-block: 12px 0 }
+article .material-table :is(th,td) { padding: 4px; font-style: normal }
+article.illustrated .conditions { min-width: 0 }
+article.illustrated h1 { font-size: 18px; font-weight: 500; line-height: 1.7 }
+@media (min-width: 960px) {
+  .answer-input details[open] { display: contents }
+  .answer-input details::details-content { flex-basis: 100% }
+  .answer-input details div { grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100% }
+  .answer-input button:last-child { grid-column: 6; grid-row: 1 / span 4 }
+  main.wrap:has(.illustrated) { width: min(1090px, 94%) }
+  article.illustrated { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); column-gap: 30px; align-content: start }
+  article.illustrated > strong { grid-column: 1 / -1; padding-bottom: 12px; border-bottom: 1px solid #e3e7df; margin-bottom: 10px }
+  .illustrated .conditions { grid-column: 1; grid-row: 2 / span 12; padding-right: 24px; border-right: 1px solid #e3e7df }
+  article.illustrated > :not(strong, .conditions) { grid-column: 2 }
+}
+@media (max-width: 959px) {
+  .conditions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: center }
+  .conditions h1 { grid-column: 1 / -1; margin-bottom: 0 }
+}
+@media (max-width: 690px) {
+  .conditions, article.graph-question { display: block }
+  .item-title { display: block; margin-inline-start: 0 }
+  .feedback .step-nav { flex-wrap: wrap }
+  article { overflow-wrap: anywhere }
+  article table { display: block; overflow: auto }
+}

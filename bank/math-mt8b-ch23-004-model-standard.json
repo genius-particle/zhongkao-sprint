@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-standard",
+  "subject": "math",
+  "title": "从账单推算费用（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分清固定量和单位变化量，建立关系式并解释计算结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "印刷费由固定制版费和按张计的费用组成。根据表中账单，印 $80$ 张共需多少元？$\\begin{array}{c|rr}张数&20&50\\\\\\hline 费用(元)&16&25\\end{array}$",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "多印 $30$ 张多付 $9$ 元，每张 $0.3$ 元。"
+      },
+      {
+        "id": "s2",
+        "say": "制版费为 $16-20\\times0.3=10$ 元。"
+      },
+      {
+        "id": "s3",
+        "say": "印 $80$ 张需 $10+0.3\\times80=34$ 元。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "34",
+      "value": 34,
+      "tol": 1e-9,
+      "text": "印 $80$ 张需 $10+0.3\\times80=34$ 元。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-conservation-basic",
+  "subject": "chem",
+  "title": "水分解的记录（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch5_001",
+      "why": "确定称量范围，利用反应前后总质量相等推算未知量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch5_001",
+    "skill": "用质量守恒定律推算质量",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "密闭装置中有 18 克水，其中 9 克水分解，只生成氢气和氧气。测得生成氢气 1 克。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "氢气和氧气共生成多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "区分初始水量和实际反应量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先找出真正发生分解的那部分水。"
+          },
+          {
+            "id": "s2",
+            "say": "未分解的水仍是水，只有分解的水转化为两种气体。"
+          },
+          {
+            "id": "s3",
+            "say": "两种气体的总质量等于分解的水的质量，即 9 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "9",
+          "text": "两种气体的总质量等于分解的水的质量，即 9 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "生成的氧气有多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "由生成物总质量扣除已知生成物质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "列出两种气体的质量和。"
+          },
+          {
+            "id": "s2",
+            "say": "氢气与氧气共 9 克，其中氢气 1 克。"
+          },
+          {
+            "id": "s3",
+            "say": "氧气质量为 9－1＝8 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "9-1",
+          "text": "氧气质量为 9－1＝8 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

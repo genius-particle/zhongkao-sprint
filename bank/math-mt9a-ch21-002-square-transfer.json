@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-square-transfer",
+  "subject": "math",
+  "title": "半径增加后面积变九倍（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "由面积扩大到九倍列方程，两边都是完全平方，开平方后按半径为正取舍。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "直接开平方",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一个圆的半径增加 $2$ 厘米后，面积变为原来的 $9$ 倍。求原来的半径（单位：厘米）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设原来的半径为 $r$ 厘米，则增加后半径为 $r+2$ 厘米。由面积变为原来的 $9$ 倍得 $\\pi(r+2)^2=9\\pi r^2$。"
+      },
+      {
+        "id": "s2",
+        "say": "两边同除以 $\\pi$，并把 $9r^2$ 写成 $(3r)^2$，得 $(r+2)^2=(3r)^2$。两边开平方，得 $r+2=3r$ 或 $r+2=-3r$。"
+      },
+      {
+        "id": "s3",
+        "say": "分别解得 $r=1$ 或 $r=-\\dfrac{1}{2}$。半径必须大于 $0$，所以 $r=-\\dfrac{1}{2}$ 不合题意舍去，原来的半径是 $1$ 厘米。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1",
+      "value": 1,
+      "tol": 1e-9,
+      "text": "原来的半径是 $1$ 厘米，$r=-\\dfrac{1}{2}$ 不合题意已舍去。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填半径的数值（单位：厘米）"
+      }
+    }
+  }
+}

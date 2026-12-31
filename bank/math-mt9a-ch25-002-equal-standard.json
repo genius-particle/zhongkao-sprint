@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-standard",
+  "subject": "math",
+  "title": "抽取字母（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "先分清等可能的基本结果，再数出满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "六张卡片分别写着 A、A、A、B、B、C。每张卡片被抽到的机会相同，随机抽一张，抽到的字母不是 A 的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "即使字母相同，也要把每张卡片分别计数。"
+      },
+      {
+        "id": "s2",
+        "say": "两张 B 和一张 C 共 3 张，所以概率为 $3/6=1/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/2",
+      "value": 0.5,
+      "tol": 1e-9,
+      "text": "两张 B 和一张 C 共 3 张，所以概率为 $3/6=1/2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

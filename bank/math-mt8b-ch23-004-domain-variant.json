@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-variant",
+  "subject": "math",
+  "title": "两种座位的安排（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "结合容量、时间或整数限制检验自变量的取值边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 9,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用 $10$ 辆车接送 $43$ 人，每辆可坐 $4$ 人或 $6$ 人。两种车都要用，满足座位够用的六座车数量有几种取值？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设六座车有 $x$ 辆，总座位数为 $6x+4(10-x)=40+2x$。"
+      },
+      {
+        "id": "s2",
+        "say": "由 $40+2x\\ge43$ 得 $x\\ge1.5$。两种车都用，所以 $x\\le9$。"
+      },
+      {
+        "id": "s3",
+        "say": "整数从 $2$ 到 $9$，共有 $9-2+1=8$ 种。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "8",
+      "value": 8,
+      "tol": 1e-9,
+      "text": "整数从 $2$ 到 $9$，共有 $9-2+1=8$ 种。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

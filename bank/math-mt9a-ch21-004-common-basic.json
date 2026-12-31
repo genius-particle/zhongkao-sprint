@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-common-basic",
+  "subject": "math",
+  "title": "一次项与二次项的公因式（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "移项后提取公因式，保留使公因式为零的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "提公因式保留零根",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用因式分解法解 $3x^2+12x=0$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两项共有因式 $3x$。"
+      },
+      {
+        "id": "s2",
+        "say": "提取后得 $3x(x+4)=0$，所以 $3x=0$ 或 $x+4=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "因此 $x=0$ 或 $x=-4$，第二个根要取 $4$ 的相反数。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-4,0"
+      ],
+      "text": "答案为 -4,0。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

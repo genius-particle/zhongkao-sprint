@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-probability-next",
+  "subject": "math",
+  "title": "机器人两步移动",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "对同一组等可能有序结果按不同条件计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按不同条件筛选有序结果",
+    "order": 25,
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "机器人从数轴原点出发。袋内有三张指令卡，分别写着−2、1、3。每次从袋中等可能抽一张，按卡上数值移动后放回洗匀，两次抽取相互独立。正数表示向右，负数表示向左，移动距离为该数的绝对值。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "两步后机器人在原点右侧的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "用位移和的符号筛选有序结果。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把两个指令相加，按第一步分类统计和为正的情况。"
+          },
+          {
+            "id": "s2",
+            "say": "第一步为−2时第二步只能为3，为1时可取1或3，为3时三张均可，共1+2+3=6种。"
+          },
+          {
+            "id": "s3",
+            "say": "两次放回抽取有9种等可能结果，概率为6/9=2/3。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "2/3",
+          "value": 0.6666666666666666,
+          "tol": 1e-9,
+          "text": "两次放回抽取有9种等可能结果，概率为6/9=2/3。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "两步走过的路程合计为4个单位长度的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "用绝对值之和统计符合路程要求的结果。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "路程要把每一步的绝对值相加，方向相反也不抵消。"
+          },
+          {
+            "id": "s2",
+            "say": "长度组合有1与3、2与2。对应的有序指令为(1,3)、(3,1)、(−2,−2)。"
+          },
+          {
+            "id": "s3",
+            "say": "共有3×3=9种等可能结果，概率为3/9=1/3。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "1/3",
+          "value": 0.3333333333333333,
+          "tol": 1e-9,
+          "text": "共有3×3=9种等可能结果，概率为3/9=1/3。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-003-frequency-standard",
+  "subject": "math",
+  "title": "合并两组试验（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_003",
+      "why": "根据大量重复试验的记录，用目标事件的频率估计概率。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_003",
+    "skill": "用多次试验的频率估计概率",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "两组同学在相同条件下转动同一转盘。甲组转了 200 次，停在红区 52 次；乙组转了 800 次，停在红区 248 次。合并全部数据估计停在红区的概率，可用小数或分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两组次数不同，要把红区次数和总次数分别相加。"
+      },
+      {
+        "id": "s2",
+        "say": "红区共 300 次，总计 1000 次，所以估计概率为 $300/1000=0.3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0.3",
+      "value": 0.3,
+      "tol": 1e-9,
+      "text": "红区共 300 次，总计 1000 次，所以估计概率为 $300/1000=0.3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写小数或分数"
+      }
+    }
+  }
+}

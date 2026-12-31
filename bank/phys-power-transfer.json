@@ -1,0 +1,106 @@
+{
+  "v": 2,
+  "id": "phys-power-transfer",
+  "subject": "phys",
+  "title": "划船训练计划",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8b_ch11_003",
+      "why": "用机械功与时间的关系计算平均功率、做功或用时。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8b_ch11_003",
+    "skill": "计算机械功率",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "划船训练分两段，目标是在100秒内对训练器做功共12000焦。前40秒的平均功率为90瓦，后60秒要完成剩余的功。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "前40秒内对训练器做了多少焦的功？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "把前段每秒平均做的功乘以前段用时。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把前段每秒平均做的功乘以前段用时。"
+          },
+          {
+            "id": "s2",
+            "say": "前段做功为90×40＝3600焦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "3600",
+          "text": "前段做功为90×40＝3600焦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "后60秒对训练器做功的平均功率应为多少瓦？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "先从目标总功中减去已经做的功，再按剩余时间分配。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先从目标总功中减去已经做的功，再按剩余时间分配。"
+          },
+          {
+            "id": "s2",
+            "say": "后段还需做功12000－3600＝8400焦。"
+          },
+          {
+            "id": "s3",
+            "say": "后段平均功率应为8400÷60＝140瓦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "140",
+          "text": "后段平均功率应为8400÷60＝140瓦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

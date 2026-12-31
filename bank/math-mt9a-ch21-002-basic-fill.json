@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-basic-fill",
+  "subject": "math",
+  "title": "配方法：补常数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题自编。能力范围对照肖杨的 cn-math-taxonomy 14b50d4（cnm_221，CC BY-NC 4.0，生成题未经教师审核），未使用其题库文本或解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "题干只问把 x^2+10x 补成完全平方式，动作就是加上一次项系数一半的平方。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server",
+    "skill": "配方解方程"
+  },
+  "stem": {
+    "text": "把 $x^{2}+10x$ 配成完全平方式，需要加上的常数是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "看什么：要让 $x^{2}+10x$ 变成一个完全平方式，先盯住一次项系数 $10$，因为完全平方公式里一次项系数等于 $2$ 乘括号里的数。"
+      },
+      {
+        "id": "s2",
+        "say": "为什么这样算：把 $10$ 除以 $2$ 得 $5$，说明括号里应是 $x+5$；展开 $(x+5)^{2}=x^{2}+10x+25$，差的正是常数 $25$。"
+      },
+      {
+        "id": "s3",
+        "say": "展开核对，$x^{2}+10x+25=(x+5)^{2}$，所以应加上的常数是 $25$。当二次项系数为 $1$ 时，补上一次项系数一半的平方，就能配成完全平方式。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "25",
+      "value": 25,
+      "tol": 1e-9,
+      "text": "需要加上的常数是 $25$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

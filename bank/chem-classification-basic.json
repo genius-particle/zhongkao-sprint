@@ -1,0 +1,156 @@
+{
+  "v": 2,
+  "id": "chem-classification-basic",
+  "subject": "chem",
+  "title": "给样品贴标签（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch2_002",
+      "why": "根据样品中的物质种类判断它是纯净物还是混合物。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch2_002",
+    "skill": "区分纯净物和混合物",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "样品架上层有四瓶气体，分别是空气、天然气、纯氧气和呼出的气体。下层另有一瓶待鉴定的液体。",
+    "figures": [],
+    "materials": [
+      { "id": "rack", "art": "rack", "alt": "上层放四瓶气体，下层放一瓶待鉴定液体" },
+      { "id": "gas", "art": "bottle", "alt": "装有气体的集气瓶" },
+      { "id": "samples", "rows": [["位置", "样品", "数量"], ["上层", "气体", "4 瓶"], ["下层", "液体", "1 瓶"]] }
+    ],
+    "notes": [
+      { "before": "p2", "id": "symbols", "label": "符号说明", "ask": "像 $\\mathrm{H}_2\\mathrm{O}$ 这样的化学式中，右下角的数字表示原子个数。$\\mathrm{Ca}^{2+}$ 右上角标的是离子所带的电荷。" }
+    ]
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "上层哪瓶气体是纯净物？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "按样品组成判断纯净物。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "逐瓶判断里面是否只有一种物质。"
+          },
+          {
+            "id": "s2",
+            "say": "空气和呼出的气体都含氮气、氧气等多种气体，天然气除甲烷外还含其他成分。"
+          },
+          {
+            "id": "s3",
+            "say": "只有纯氧气由一种物质组成，选 C。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "C",
+          "options": [
+            {
+              "key": "A",
+              "text": "空气",
+              "figure": "gas"
+            },
+            {
+              "key": "B",
+              "text": "天然气",
+              "figure": "gas"
+            },
+            {
+              "key": "C",
+              "text": "纯氧气",
+              "figure": "gas"
+            },
+            {
+              "key": "D",
+              "text": "呼出的气体",
+              "figure": "gas"
+            }
+          ],
+          "text": "只有纯氧气由一种物质组成，选 C。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "哪项证据足以说明下层的液体是混合物？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "区分组成证据和外观特征。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "哪些信息能直接说明物质的种类数？"
+          },
+          {
+            "id": "s2",
+            "say": "无色、透明和呈液态都可能是纯净物的特征。"
+          },
+          {
+            "id": "s3",
+            "say": "水和多种矿物质共同存在，选 A。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "A",
+          "options": [
+            {
+              "key": "A",
+              "text": "含有水和多种矿物质"
+            },
+            {
+              "key": "B",
+              "text": "呈液态"
+            },
+            {
+              "key": "C",
+              "text": "无色"
+            },
+            {
+              "key": "D",
+              "text": "透明"
+            }
+          ],
+          "text": "水和多种矿物质共同存在，选 A。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

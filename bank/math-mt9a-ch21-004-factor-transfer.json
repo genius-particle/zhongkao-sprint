@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-transfer",
+  "subject": "math",
+  "title": "已知面积求长方形的宽（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为延迟变式自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "根据长与宽的数量关系列出二次方程，分解为两个一次因式后按实际长度取舍。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一个长方形的长比宽多 $5$ 米，面积是 $84$ 平方米。求它的宽（单位：米）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设宽为 $x$ 米，则长为 $x+5$ 米。由面积等于长乘宽，得 $x(x+5)=84$。"
+      },
+      {
+        "id": "s2",
+        "say": "展开并移项得 $x^2+5x-84=0$，寻找两个数使其积为 $-84$、和为 $5$，即 $12$ 与 $-7$，所以分解为 $(x+12)(x-7)=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "解得 $x=-12$ 或 $x=7$。宽表示实际长度必须大于 $0$，舍去 $-12$，所以宽是 $7$ 米。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7",
+      "value": 7,
+      "tol": 1e-9,
+      "text": "解得 $x=7$ 或 $x=-12$，宽为正，所以宽是 $7$ 米。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填宽的数值（单位：米）"
+      }
+    }
+  }
+}

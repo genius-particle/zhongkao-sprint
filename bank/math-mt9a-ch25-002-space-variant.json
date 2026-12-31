@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-variant",
+  "subject": "math",
+  "title": "提前停止的分支（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按顺序逐支列举，检查是否重复或遗漏。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 9,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "抛一枚硬币，出现正面就停止，最多抛三次。按顺序记录每次结果，哪一组恰好列全所有可能的停止记录？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "首次出现正面时停止，对应正、反正、反反正。"
+      },
+      {
+        "id": "s2",
+        "say": "连续三次反面也要停止，补上反反反才完整，选 D。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "正、反正、反反正"
+        },
+        {
+          "key": "B",
+          "text": "正、反、反反、反反反"
+        },
+        {
+          "key": "C",
+          "text": "正正正、反正正、反反正、反反反"
+        },
+        {
+          "key": "D",
+          "text": "正、反正、反反正、反反反"
+        }
+      ],
+      "text": "连续三次反面也要停止，补上反反反才完整，选 D。"
+    }
+  }
+}

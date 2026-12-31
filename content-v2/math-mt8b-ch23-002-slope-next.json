@@ -1,0 +1,75 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-next",
+  "subject": "math",
+  "title": "由两点看增减（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "用两点的函数值变化判断一次函数随自变量增大时的增减。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数满足 $f(2)=1$，$f(6)=-7$。当 $x$ 增大时，函数值怎样变化？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "自变量从 $2$ 增加到 $6$，增大了 $4$。"
+      },
+      {
+        "id": "s2",
+        "say": "函数值从 $1$ 变到 $-7$，变化量为 $-7-1=-8$。"
+      },
+      {
+        "id": "s3",
+        "say": "函数值变化量为负，所以 $x$ 增大时函数值减小。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "增大"
+        },
+        {
+          "key": "B",
+          "text": "减小"
+        },
+        {
+          "key": "C",
+          "text": "先增大后减小"
+        },
+        {
+          "key": "D",
+          "text": "保持不变"
+        }
+      ],
+      "text": "自变量从 $2$ 增加到 $6$，函数值从 $1$ 变到 $-7$，所以函数值随 $x$ 增大而减小，选 B。"
+    }
+  }
+}

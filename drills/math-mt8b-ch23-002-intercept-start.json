@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-intercept-start",
+  "subject": "math",
+  "title": "纵轴上的交点（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "利用纵轴上横坐标为零的条件，确定截距及其变化。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "辨认截距与平移",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "直线 $y=4-2x$ 与纵轴交点的纵坐标是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "纵轴上每个点的横坐标都为零。"
+      },
+      {
+        "id": "s2",
+        "say": "把 $x=0$ 代入，得 $y=4-2\\times0$。"
+      },
+      {
+        "id": "s3",
+        "say": "交点为 $(0,4)$，纵坐标是 $4$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "4",
+      "value": 4,
+      "tol": 1e-9,
+      "text": "交点为 $(0,4)$，纵坐标是 $4$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

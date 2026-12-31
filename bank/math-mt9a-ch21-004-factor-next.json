@@ -1,0 +1,64 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-factor-next",
+  "subject": "math",
+  "title": "两根都是分数的一元二次方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为隔日巩固自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把二次三项式分解成两个一次因式，再由每个因式为零求两根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "分解为两个一次因式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $4x^2+4x-3=0$。写出全部实根，两根用逗号隔开。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先看常数项 $-3$ 与二次项 $4x^2$ 的配合，十字相乘可得 $(2x-1)(2x+3)=4x^2+4x-3$。"
+      },
+      {
+        "id": "s2",
+        "say": "于是原方程写成 $(2x-1)(2x+3)=0$，两个因式的乘积为 $0$，至少有一个因式等于 $0$。"
+      },
+      {
+        "id": "s3",
+        "say": "分别解 $2x-1=0$ 得 $x=\\dfrac{1}{2}$，解 $2x+3=0$ 得 $x=-\\dfrac{3}{2}$，所以两根是 $-\\dfrac{3}{2}$ 和 $\\dfrac{1}{2}$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-3/2,1/2"
+      ],
+      "text": "两个根为 $-3/2$ 和 $1/2$，写作 -3/2,1/2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-variant",
+  "subject": "math",
+  "title": "含参数的增减性（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "从变化量或斜率的符号判断函数值的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "若 $y=(2-m)x+7$ 随 $x$ 增大而减小，整数 $m$ 的最小值是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "递减要求斜率为负。"
+      },
+      {
+        "id": "s2",
+        "say": "由 $2-m<0$ 得 $m>2$，取 $2$ 时斜率为零。"
+      },
+      {
+        "id": "s3",
+        "say": "大于 $2$ 的最小整数为 $3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "3",
+      "value": 3,
+      "tol": 1e-9,
+      "text": "大于 $2$ 的最小整数为 $3$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

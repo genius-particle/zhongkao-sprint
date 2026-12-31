@@ -1,0 +1,67 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system-standard",
+  "subject": "math",
+  "title": "交点坐标的差（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "用两条直线公共点的横纵坐标确定方程组的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读交点解方程组",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 13,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中两条直线对应的方程组的解为 $(a,b)$。求 $a-b$。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "从两条直线的交点分别向两轴作垂线。"
+      },
+      {
+        "id": "s2",
+        "say": "读得 $a=3$，$b=-2$，纵坐标是负数。"
+      },
+      {
+        "id": "s3",
+        "say": "代入得 $a-b=3-(-2)=5$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "5",
+      "value": 5,
+      "tol": 1e-9,
+      "text": "代入得 $a-b=3-(-2)=5$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

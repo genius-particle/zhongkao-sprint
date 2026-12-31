@@ -1,0 +1,75 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-001-method-next",
+  "subject": "math",
+  "title": "一元二次方程的解法选择（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为隔日巩固自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_001",
+      "why": "方程左边是完全平方式、右边是正数，按结构选择直接开平方法。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_001",
+    "skill": "根据结构选择解法",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $(2x-1)^2=5$，最适宜选用的方法是（　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "方程左边已经是完全平方 $(2x-1)^2$，右边是正数 $5$，结构上可以直接去掉平方。"
+      },
+      {
+        "id": "s2",
+        "say": "两边开平方得 $2x-1=\\pm\\sqrt{5}$，不需要展开成一般式，也不需要配方或分解因式。"
+      },
+      {
+        "id": "s3",
+        "say": "移项除以 $2$ 得 $x=\\frac{1\\pm\\sqrt{5}}{2}$，所以最适宜的方法是直接开平方法，选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接开平方法"
+        },
+        {
+          "key": "B",
+          "text": "配方法"
+        },
+        {
+          "key": "C",
+          "text": "公式法"
+        },
+        {
+          "key": "D",
+          "text": "因式分解法"
+        }
+      ],
+      "text": "选 A。两边开平方得 $2x-1=\\pm\\sqrt{5}$，用直接开平方法解得 $x=\\frac{1\\pm\\sqrt{5}}{2}$。"
+    }
+  }
+}

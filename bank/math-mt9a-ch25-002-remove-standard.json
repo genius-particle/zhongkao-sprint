@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-standard",
+  "subject": "math",
+  "title": "同色的两球（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "抽出后不放回，下一次可选对象减少一个。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 18,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "袋中有 3 黄球和 1 蓝球，除颜色外相同。依次随机摸两球，不放回。两球同色的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "不放回时有 $4×3=12$ 种等可能的有序结果。"
+      },
+      {
+        "id": "s2",
+        "say": "只有两黄才同色，共 $3×2=6$ 种，所以概率为 $6/12=1/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "1/2",
+      "value": 0.5,
+      "tol": 1e-9,
+      "text": "只有两黄才同色，共 $3×2=6$ 种，所以概率为 $6/12=1/2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

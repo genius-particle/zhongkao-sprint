@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-square-retest",
+  "subject": "math",
+  "title": "括号里有系数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "识别已经配好的平方，把括号内的式子作为整体求根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "直接开平方",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解 $(2x-3)^2=4$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为 $4=2^2$，所以 $2x-3=\\pm2$。"
+      },
+      {
+        "id": "s2",
+        "say": "两边加 $3$，得到 $2x=5$ 或 $2x=1$。"
+      },
+      {
+        "id": "s3",
+        "say": "两种情况都要除以 $2$，所以根是 $5/2$ 和 $1/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "1/2,5/2"
+      ],
+      "text": "答案为 1/2,5/2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

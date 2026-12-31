@@ -1,0 +1,111 @@
+{
+  "v": 2,
+  "id": "chem-solution-next",
+  "subject": "chem",
+  "title": "取样后蒸发（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9b_ch9_006",
+      "why": "根据溶质和溶液质量的变化计算溶质的质量分数。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9b_ch9_006",
+    "skill": "计算溶质的质量分数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从 120 克质量分数为 10% 的硝酸钾溶液中取出 40 克，再从取出的这份溶液中蒸发掉 15 克水。全程无晶体析出，无其他损失。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "刚取出的这份溶液中有多少克硝酸钾？",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "根据溶液均一性计算取样中的溶质质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "从均匀溶液取样时，浓度会随取样量改变吗？"
+          },
+          {
+            "id": "s2",
+            "say": "取出的 40 克溶液仍含 10% 的硝酸钾。"
+          },
+          {
+            "id": "s3",
+            "say": "取出的硝酸钾有 40×10%＝4 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "40*0.1",
+          "text": "取出的硝酸钾有 40×10%＝4 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "这份溶液蒸发后硝酸钾的质量分数是多少？只填百分号前的数。",
+      "knowledge_points": [
+        {
+          "id": "ct_9b_ch9_006",
+          "why": "根据蒸发后溶液的质量计算浓度。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "只跟踪取出的那份溶液，判断蒸发带走了什么。"
+          },
+          {
+            "id": "s2",
+            "say": "剩余溶液为 40－15＝25 克，硝酸钾仍为 4 克。"
+          },
+          {
+            "id": "s3",
+            "say": "质量分数为 4÷25×100%＝16%。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "4/25*100",
+          "text": "质量分数为 4÷25×100%＝16%。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

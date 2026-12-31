@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-delta-start",
+  "subject": "math",
+  "title": "一次项系数的平方（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "在一般式中确定系数，计算判别式并判断实根情况。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用判别式判断实根",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "求 $x^2-5x+4=0$ 的判别式。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "一般式中 $a=1,b=-5,c=4$。"
+      },
+      {
+        "id": "s2",
+        "say": "因为 $b^2=(-5)^2=25$，所以平方后取正值。"
+      },
+      {
+        "id": "s3",
+        "say": "代入得 $\\Delta=b^2-4ac=25-16=9$，因此有两个不等的实根。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "9",
+      "value": 9,
+      "tol": 1e-9,
+      "text": "代入得 $\\Delta=b^2-4ac=25-16=9$，因此有两个不等的实根。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

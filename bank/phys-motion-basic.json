@@ -1,0 +1,112 @@
+{
+  "v": 2,
+  "id": "phys-motion-basic",
+  "subject": "phys",
+  "title": "巡线车过弯",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch1_006",
+      "why": "根据所选时段的路程和用时求平均速度。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch1_006",
+    "skill": "计算平均速度",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "巡线车先用20秒走完60米直道，再用10秒走完12米弯道，中途没有停顿。",
+    "figures": [],
+    "materials": [
+      { "id": "track", "art": "track", "alt": "巡线车先沿直道行驶，再通过弯道" },
+      { "id": "record", "rows": [["路段", "路程 $s$ / m", "用时 $t$ / s"], ["直道", "60", "20"], ["弯道", "12", "10"]] }
+    ],
+    "notes": [
+      { "before": "p2", "id": "units", "label": "单位说明", "ask": "这里的 $\\mathrm{m/s}$ 表示米每秒。$$1\\,\\mathrm{m/s}=\\frac{1\\,\\mathrm{m}}{1\\,\\mathrm{s}}$$作答时只填数值，不填单位。" }
+    ]
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "直道上的平均速度是多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "只取直道对应的路程和时间。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "只取直道对应的路程和时间。"
+          },
+          {
+            "id": "s2",
+            "say": "直道平均速度为60÷20＝3米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "3",
+          "text": "直道平均速度为60÷20＝3米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "全程的平均速度是多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "两段用时不同，先把两段路程和时间分别相加。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "两段用时不同，先把两段路程和时间分别相加。"
+          },
+          {
+            "id": "s2",
+            "say": "全程走了60＋12＝72米，用时20＋10＝30秒。"
+          },
+          {
+            "id": "s3",
+            "say": "全程平均速度为72÷30＝2.4米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "2.4",
+          "text": "全程平均速度为72÷30＝2.4米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

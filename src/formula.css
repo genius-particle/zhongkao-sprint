@@ -1,0 +1,19 @@
+.formula {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.formula.block { display: block; text-align: center; margin-block: 14px; overflow-x: auto; padding-block: 5px }
+
+.formula .katex {
+  font-size: 1.08em;
+}
+
+.formula .katex-display {
+  margin: 0;
+}
+
+.answer-input input {
+  font-family: KaTeX_Main, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}

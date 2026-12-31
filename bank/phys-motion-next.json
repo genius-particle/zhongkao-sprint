@@ -1,0 +1,106 @@
+{
+  "v": 2,
+  "id": "phys-motion-next",
+  "subject": "phys",
+  "title": "水面采样往返",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch1_006",
+      "why": "根据所选时段的路程和用时求平均速度。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch1_006",
+    "skill": "计算平均速度",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "采样船从岸边沿直线行驶80米到达浮标，用时50秒，随即沿原路返回，用时30秒。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "往返的总路程是多少米？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "想一想回到原点时，船实际走过的路线有多长。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "想一想回到原点时，船实际走过的路线有多长。"
+          },
+          {
+            "id": "s2",
+            "say": "去程和回程各走80米，总路程为80×2＝160米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "160",
+          "text": "去程和回程各走80米，总路程为80×2＝160米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "往返全程的平均速度是多少米每秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch1_006",
+          "why": "用往返总路程除以两次航行的总时间。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "用往返总路程除以两次航行的总时间。"
+          },
+          {
+            "id": "s2",
+            "say": "往返共用50＋30＝80秒。"
+          },
+          {
+            "id": "s3",
+            "say": "全程平均速度为160÷80＝2米每秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "2",
+          "text": "全程平均速度为160÷80＝2米每秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

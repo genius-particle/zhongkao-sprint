@@ -1,0 +1,79 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-inequality-basic",
+  "subject": "math",
+  "title": "横轴下方的部分（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "根据直线与指定高度的相对位置判断范围，检查端点是否满足条件。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读图定范围",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 8,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中直线表示 $y=f(x)$。哪些 $x$ 使 $f(x)<0$？",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "图象与横轴交于 $(1,0)$。"
+      },
+      {
+        "id": "s2",
+        "say": "直线从左向右下降，交点右侧的部分在横轴下方。"
+      },
+      {
+        "id": "s3",
+        "say": "严格小于零时不含交点，所以 $x>1$。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x < 1$"
+        },
+        {
+          "key": "B",
+          "text": "$x > 1$"
+        },
+        {
+          "key": "C",
+          "text": "$x \\ge 1$"
+        },
+        {
+          "key": "D",
+          "text": "$x \\le 1$"
+        }
+      ],
+      "text": "选 B。严格小于零时不含交点，所以 $x>1$。"
+    }
+  }
+}

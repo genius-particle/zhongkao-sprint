@@ -1,0 +1,106 @@
+{
+  "v": 2,
+  "id": "phys-circuit-transfer",
+  "subject": "phys",
+  "title": "选择限流电阻",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-9-full"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_9_ch17_002",
+      "why": "用定值电阻两端的电压和通过它的电流建立数量关系。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_9_ch17_002",
+    "skill": "运用欧姆定律",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "在6伏恒压电源上串联一只指示灯和一只定值电阻。设计要求灯两端电压为2伏，灯中电流为20毫安。现有一只150欧的备选电阻，忽略导线电阻。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "若让20毫安的电流通过备选电阻，它两端的电压是多少伏？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "将毫安换为安后，用电流乘备选电阻的阻值。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "将毫安换为安后，用电流乘备选电阻的阻值。"
+          },
+          {
+            "id": "s2",
+            "say": "20毫安等于0.02安，备选电阻两端电压为0.02×150＝3伏。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "3",
+          "text": "20毫安等于0.02安，备选电阻两端电压为0.02×150＝3伏。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "为达到设计要求，实际应选多少欧的定值电阻？",
+      "knowledge_points": [
+        {
+          "id": "pt_9_ch17_002",
+          "why": "先扣除指示灯所需电压，再利用串联电路各处电流相等的特点求电阻。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先扣除指示灯所需电压，再利用串联电路各处电流相等的特点求电阻。"
+          },
+          {
+            "id": "s2",
+            "say": "电阻应分担6－2＝4伏电压，通过它的电流为0.02安。"
+          },
+          {
+            "id": "s3",
+            "say": "所需电阻为4÷0.02＝200欧。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "200",
+          "text": "所需电阻为4÷0.02＝200欧。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "v": 2,
+  "id": "chem-classification-transfer",
+  "subject": "chem",
+  "title": "过滤后的清液（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch2_002",
+      "why": "根据样品中的物质种类判断它是纯净物还是混合物。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch2_002",
+    "skill": "区分纯净物和混合物",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一杯水中有已完全溶解的氯化钠和不溶于水的细沙。过滤除尽细沙，滤液澄清。随后将滤液中的水全部蒸出，水蒸气冷凝后单独收集。忽略空气和液滴夹带，无其他杂质。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "刚过滤得到的滤液属于哪一类？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "判断澄清滤液中是否仍有多种物质。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "滤纸能截留细沙，溶解的氯化钠会去哪里？"
+          },
+          {
+            "id": "s2",
+            "say": "氯化钠随水通过滤纸，滤液中仍有两种物质。"
+          },
+          {
+            "id": "s3",
+            "say": "滤液是混合物，选 D。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "D",
+          "options": [
+            {
+              "key": "A",
+              "text": "纯净物，因为澄清"
+            },
+            {
+              "key": "B",
+              "text": "纯净物，因为没有细沙"
+            },
+            {
+              "key": "C",
+              "text": "无法判断，因为不知道盐的质量"
+            },
+            {
+              "key": "D",
+              "text": "混合物，因为含水和氯化钠"
+            }
+          ],
+          "text": "滤液是混合物，选 D。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "单独收集的冷凝水和蒸干后的残留物怎样分类？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "追踪分离后各份样品的物质种类。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "沿着水蒸气的去向，分清哪些物质留在原容器中。"
+          },
+          {
+            "id": "s2",
+            "say": "冷凝水中只有水，蒸干后原容器中只有氯化钠。"
+          },
+          {
+            "id": "s3",
+            "say": "两份各含一种物质，都是纯净物，选 B。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "B",
+          "options": [
+            {
+              "key": "A",
+              "text": "都是混合物"
+            },
+            {
+              "key": "B",
+              "text": "都是纯净物"
+            },
+            {
+              "key": "C",
+              "text": "仅冷凝水是纯净物"
+            },
+            {
+              "key": "D",
+              "text": "仅残留物是纯净物"
+            }
+          ],
+          "text": "两份各含一种物质，都是纯净物，选 B。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

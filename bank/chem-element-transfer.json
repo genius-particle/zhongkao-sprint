@@ -1,0 +1,111 @@
+{
+  "v": 2,
+  "id": "chem-element-transfer",
+  "subject": "chem",
+  "title": "两种铁矿物的含铁量（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch4_008",
+      "why": "按化学式计算各元素的质量份数，再按比例换算样品中的元素质量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch4_008",
+    "skill": "根据化学式求元素质量",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲样品为 60 克纯 Fe₂O₃，乙样品为纯 Fe₃O₄。两份样品含铁元素的质量相同。相对原子质量为铁 56、氧 16。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "甲样品中铁元素的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "按氧化铁的组成求铁的质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先看铁元素符号后的下标，再乘以铁的相对原子质量。"
+          },
+          {
+            "id": "s2",
+            "say": "甲中铁占（2×56）÷（2×56＋3×16）＝70%。"
+          },
+          {
+            "id": "s3",
+            "say": "甲含铁 60×70%＝42 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "60*112/160",
+          "text": "甲含铁 60×70%＝42 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "乙样品中氧元素的质量是多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch4_008",
+          "why": "用相同的铁质量换算另一种氧化物中的氧质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "换用乙的化学式，比较氧和铁的质量份数。"
+          },
+          {
+            "id": "s2",
+            "say": "乙中氧与铁的质量比为（4×16）∶（3×56）＝64∶168。"
+          },
+          {
+            "id": "s3",
+            "say": "乙含氧 42×64÷168＝16 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "42*64/168",
+          "text": "乙含氧 42×64÷168＝16 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

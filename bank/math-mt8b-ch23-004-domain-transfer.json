@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-transfer",
+  "subject": "math",
+  "title": "采购篮球与跳绳（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "同时考虑两类物品的固定支出与总预算约束，用不等式求整数数量的最大取值并核对边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "班级用不超过 $500$ 元购买篮球和跳绳。篮球每个 $18$ 元，跳绳每副 $35$ 元，需买 $2$ 副跳绳，篮球至少买 $1$ 个。最多能买多少个篮球？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先扣除跳绳的费用：$2$ 副跳绳需 $35\\times2=70$ 元，留给篮球的费用不超过 $500-70=430$ 元。"
+      },
+      {
+        "id": "s2",
+        "say": "设买 $x$ 个篮球，每个篮球 $18$ 元，总费用不超过预算，所以 $18x\\le430$，两边除以 $18$ 得 $x\\le\\frac{430}{18}\\approx23.89$。"
+      },
+      {
+        "id": "s3",
+        "say": "篮球个数取整数，不超过 $23.89$ 的最大整数是 $23$；若买 $24$ 个需 $432+70=502$ 元，超出预算，所以最多买 $23$ 个。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "23",
+      "value": 23,
+      "tol": 1e-9,
+      "text": "篮球个数必须为整数，最大取 $23$，所以最多能买 $23$ 个篮球。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

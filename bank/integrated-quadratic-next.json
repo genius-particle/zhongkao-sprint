@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-quadratic-next",
+  "subject": "math",
+  "title": "围墙旁的苗圃",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_005",
+      "why": "利用长方形面积列一元二次方程并检验根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_005",
+    "skill": "根据面积还原尺寸",
+    "order": 9,
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "苗圃有一边紧靠笔直的长墙，这一边不用围栏。用26米围栏恰好围住长方形苗圃的其余三边，不留缺口。垂直于墙的边长小于平行于墙的边长。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "若面积为72平方米，垂直于墙的边长是多少米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "依据边长关系筛选两个正根。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "垂直于墙的边有两条，列面积方程后要逐个检查根。"
+          },
+          {
+            "id": "s2",
+            "say": "设垂直边长x米，则x(26−2x)=72，即(x−4)(x−9)=0。若取9米，平行边只有8米，不合题意。"
+          },
+          {
+            "id": "s3",
+            "say": "取4米时平行边为18米，符合要求，故垂直边长4米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "4",
+          "value": 4,
+          "tol": 1e-9,
+          "text": "取4米时平行边为18米，符合要求，故垂直边长4米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "若改围成面积为60平方米的苗圃，平行于墙的边长是多少米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "由三边总长和新面积反求平行边。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "用平行边表示另外两条等长边，注意剩余围栏要平分。"
+          },
+          {
+            "id": "s2",
+            "say": "设平行边长y米，由y(26−y)÷2=60得(y−6)(y−20)=0。取6米时垂直边为10米，不合要求。"
+          },
+          {
+            "id": "s3",
+            "say": "取20米时垂直边为3米，故平行边长20米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "20",
+          "value": 20,
+          "tol": 1e-9,
+          "text": "取20米时垂直边为3米，故平行边长20米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

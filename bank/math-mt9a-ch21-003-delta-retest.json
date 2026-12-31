@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-delta-retest",
+  "subject": "math",
+  "title": "一元二次方程的实根个数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "在一般式中确定系数，计算判别式并判断实根情况。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用判别式判断实根",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "方程 $2x^2+5=3x$ 有几个不同的实根？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "右边的 $3x$ 移到左边后，方程为 $2x^2-3x+5=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "因此 $\\Delta=(-3)^2-4\\times2\\times5=9-40=-31$。"
+      },
+      {
+        "id": "s3",
+        "say": "判别式小于 $0$，所以没有实根，不同实根的个数为 $0$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0",
+      "value": 0,
+      "tol": 1e-9,
+      "text": "判别式小于 $0$，所以没有实根，不同实根的个数为 $0$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

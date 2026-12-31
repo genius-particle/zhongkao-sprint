@@ -1,0 +1,64 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-common-next",
+  "subject": "math",
+  "title": "两边含括号的一元二次方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题为隔日巩固自编题。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "把右边移到左边后符号改变，再提取公因式 $x(x-1)$，保留 $x=0$ 这个根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "提公因式保留零根",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $3x(x-1)=2x(1-x)$。写出全部实根，两根用逗号隔开。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "把右边的 $2x(1-x)$ 移到左边。因为 $1-x=-(x-1)$，所以原方程化为 $3x(x-1)+2x(x-1)=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "两项都含公因式 $x(x-1)$，提取后得 $5x(x-1)=0$；不能两边同除以 $x$，否则会漏掉 $x=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "令各因式为 $0$：$x=0$ 或 $x-1=0$，所以两根是 $0$ 和 $1$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "0,1"
+      ],
+      "text": "提取公因式得 $5x(x-1)=0$，两个根为 $0$ 和 $1$，写作 0,1。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

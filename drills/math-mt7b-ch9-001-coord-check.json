@@ -1,0 +1,73 @@
+{
+  "v": 2,
+  "id": "math-mt7b-ch9-001-coord-check",
+  "subject": "math",
+  "title": "读点坐标（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "7-down"
+    ],
+    "note": "本题自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_7b_ch9_001",
+      "why": "在平面直角坐标系中写点的坐标，横坐标表示左右位置、写在前面，纵坐标表示上下位置、写在后面。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_7b_ch9_001",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "在平面直角坐标系中，点 $A$ 在 $y$ 轴右侧 $3$ 个单位长度、$x$ 轴下方 $2$ 个单位长度。点 $A$ 的坐标是（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "横坐标写在前面，表示左右位置。在 $y$ 轴右侧 $3$ 个单位长度，横坐标是 $3$。"
+      },
+      {
+        "id": "s2",
+        "say": "纵坐标写在后面，表示上下位置。在 $x$ 轴下方 $2$ 个单位长度，纵坐标是 $-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "按先横后纵的顺序写出点 $A(3,-2)$，选 A。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(3,-2)$"
+        },
+        {
+          "key": "B",
+          "text": "$(-2,3)$"
+        },
+        {
+          "key": "C",
+          "text": "$(-3,2)$"
+        },
+        {
+          "key": "D",
+          "text": "$(2,-3)$"
+        }
+      ],
+      "text": "选 A。点 $A$ 的坐标是 $(3,-2)$。"
+    }
+  }
+}

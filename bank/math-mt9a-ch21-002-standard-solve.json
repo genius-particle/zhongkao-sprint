@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-standard-solve",
+  "subject": "math",
+  "title": "配方法：配方解方程（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "本题自编。能力范围对照肖杨的 cn-math-taxonomy 14b50d4（cnm_221，CC BY-NC 4.0，生成题未经教师审核），未使用其题库文本或解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "题干要求用配方法独立解一元二次方程，移项、配方、开平方求两个根都属于配方法解方程。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server",
+    "skill": "配方解方程"
+  },
+  "stem": {
+    "text": "用配方法解方程 $x^{2}+4x-5=0$。两个根不分先后，用逗号隔开，写作（　　）。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "看什么：先把常数项移到右边，$x^{2}+4x=5$。为什么先移项：配方法的目标是把左边变成 $(x+m)^{2}$，常数项要单独算到右边去。得到什么：左边只留下二次项和一次项。"
+      },
+      {
+        "id": "s2",
+        "say": "怎么配方：一次项系数 $4$ 的一半是 $2$，两边同时加上 $2^{2}=4$，得 $x^{2}+4x+4=9$。左边现在正好是 $(x+2)^{2}$，右边算得 $9$，两边仍然相等。"
+      },
+      {
+        "id": "s3",
+        "say": "开平方求解：$x+2=\\pm3$，所以 $x+2=3$ 得 $x=1$，$x+2=-3$ 得 $x=-5$。按从小到大写两个根是 -5,1；代回原方程可检验两根都使等式成立。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-5,1"
+      ],
+      "text": "两个根为 -5,1，即 $x=-5$ 或 $x=1$。",
+      "input": {
+        "kind": "text",
+        "placeholder": "两个根用逗号隔开"
+      },
+      "rootPair": true
+    }
+  }
+}

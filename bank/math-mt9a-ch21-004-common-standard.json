@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-004-common-standard",
+  "subject": "math",
+  "title": "等号两边都有未知数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_004",
+      "why": "移项后提取公因式，保留使公因式为零的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_004",
+    "skill": "提公因式保留零根",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "用因式分解法解 $4x^2=6x$。 写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为要把乘积与零比较，先移项得 $4x^2-6x=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "提取 $2x$，得到 $2x(2x-3)=0$。"
+      },
+      {
+        "id": "s3",
+        "say": "所以 $x=0$ 或 $2x=3$，两根为 $0$ 和 $3/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "0,3/2"
+      ],
+      "text": "答案为 0,3/2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

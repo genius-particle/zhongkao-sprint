@@ -1,0 +1,119 @@
+{
+  "v": 2,
+  "id": "integrated-linear-retest",
+  "subject": "math",
+  "title": "展板印刷预算",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "按不同阶段的变化率推算总量和可行范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "分段计算用量与时间",
+    "order": 13,
+    "difficulty": "basic",
+    "purpose": "retest",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "印刷一批展板收一次制版费30元。前8块每块15元，超过8块的部分每块10元。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "印13块展板共需多少元？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "分段计价并加上固定费用。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "找出按优惠单价收费的块数，别漏掉制版费。"
+          },
+          {
+            "id": "s2",
+            "say": "其中13−8=5块享受优惠，印刷费为8×15+5×10=170元。"
+          },
+          {
+            "id": "s3",
+            "say": "加上制版费共需170+30=200元。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "200",
+          "value": 200,
+          "tol": 1e-9,
+          "text": "加上制版费共需170+30=200元。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "预算为225元，最多能印多少块展板？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "在分段收费下求预算允许的最大整数。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "扣除制版费和前一段费用后，考虑余额能买几整块。"
+          },
+          {
+            "id": "s2",
+            "say": "余额为225−30−8×15=75元，能再印7块，余5元不足再印一块。"
+          },
+          {
+            "id": "s3",
+            "say": "最多能印8+7=15块。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "15",
+          "value": 15,
+          "tol": 1e-9,
+          "text": "最多能印8+7=15块。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

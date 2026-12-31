@@ -1,0 +1,106 @@
+/* 数学年卷与逐题：沿用 exams.css 的卡片风格，横竖屏与触控均不溢出 */
+
+.mp-meta { color: #4b6b62; margin: 0 }
+.mp-stem { background: white; border-radius: 18px; padding: 18px }
+.mp-title { font-size: 18px; margin: 0 0 8px }
+.mp-figure { width: 100%; max-width: 420px; margin: 6px auto 0 }
+
+.mp-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.mp-options .choice-radio { touch-action: manipulation }
+.mp-options button, .mp-options .choice-radio {
+  display: flex; gap: 4px; align-items: baseline; text-align: left; min-height: 48px;
+  padding: 10px 14px; border: 1px solid #d7e2d9; border-radius: 14px; background: white; color: var(--color-text);
+}
+.mp-options b { color: #136452 }
+.mp-options button[aria-pressed=true], .mp-options .choice-radio:has(:checked) { background: #e2f3e5; border-color: #487969; font-weight: 650 }
+/* 禁用不整体淡化：已答选项底色变灰绿，文字保持 ≥4.5 对比；选中项保留绿色底与描边可辨 */
+.mp-options button:disabled, .mp-options .choice-radio:has(:disabled) { background: #e8eee9; border-color: #d7e2d9 }
+.mp-options button:disabled[aria-pressed=true], .mp-options .choice-radio:has(:disabled:checked) { background: #e2f3e5; border-color: #487969 }
+
+/* 选项图（E03）：选项下方原创简笔缩略图，点缩略图放大，关闭后不影响已选 */
+.mp-option { display: grid; gap: 6px }
+.mp-option .zoom > button { padding: 6px 10px; border: 1px solid #d7e2d9; border-radius: 12px; background: white }
+.mp-option .zoom > button svg { width: min(132px, 60vw); height: auto }
+.mp-option .zoom dialog svg { width: min(420px, 76vw); height: auto }
+
+.mp-form { background: white; border-radius: 18px; padding: 18px; display: grid; gap: 10px }
+.mp-form small { color: #4b6b62 }
+.mp-submit, .mp-reveal, .mp-self button {
+  justify-self: start; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 14px;
+  background: #136452; color: white; font-weight: 650;
+}
+
+.mp-message { margin: 0; padding: 10px 14px; border-radius: 14px }
+.mp-message.mp-ok { background: #e2f3e5; color: var(--color-brand) }
+.mp-message.mp-wrong, .mp-message.mp-missing { background: #fff0e6; color: #8a4419 }
+.mp-message.mp-missing { background: #fff5da; color: #694914 }
+.mp-reveal { background: #edf7ef; color: #136452 }
+
+.mp-solution { background: #edf7ef; border-radius: 14px; padding: 12px 15px }
+.mp-solution p { margin: 0 0 6px }
+.mp-solution summary { color: var(--color-primary); cursor: pointer; font-weight: 650; padding: 11px 0 }
+
+.mp-draft { display: grid; gap: 7px; font-weight: 650; background: white; border-radius: 18px; padding: 18px }
+.mp-draft textarea {
+  width: 100%; resize: vertical; padding: 12px; font: inherit; font-weight: 400;
+  border: 1px solid #98b5a8; border-radius: 12px;
+}
+.mp-fill input {
+  min-height: 48px; padding: 10px 14px; font: inherit; font-weight: 400;
+  border: 1px solid #98b5a8; border-radius: 12px; max-width: 320px;
+}
+
+.mp-solve { gap: 14px }
+.mp-part { border: 1px solid #d7e2d9; border-radius: 14px; padding: 14px; display: grid; gap: 10px }
+.mp-part h4 { margin: 0; color: #136452 }
+.mp-self { display: flex; gap: 10px; flex-wrap: wrap }
+.mp-self button:last-child { background: #fff0e6; color: #8a4419 }
+/* 禁用按钮：浅灰绿底配深绿字（对比 5.3），与可用态深绿底白字（7.1）明显区分，文字仍可读 */
+.mp-submit:disabled, .mp-reveal:disabled, .mp-self button:disabled {
+  background: #caddd3; color: #2f5d51; cursor: default
+}
+
+.mp-history { background: white; border-radius: 18px; padding: 14px 18px }
+.mp-history h4 { margin: 0 0 8px; color: #136452 }
+.mp-history ul { list-style: none; margin: 0; padding: 0 }
+.mp-history li { padding: 5px 0; border-top: 1px solid #e7efe9 }
+.mp-history li:first-child { border-top: 0 }
+.mp-ok { color: var(--color-primary) }
+.mp-wrong { color: #b04a17 }
+.mp-missing { color: #8a6a15 }
+
+.mp-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 4px 0 18px;
+}
+.mp-nav a, .mp-edge {
+  min-height: 44px; display: inline-flex; align-items: center; padding: 8px 16px;
+  border-radius: 14px; background: white; border: 1px solid #d7e2d9;
+  color: #136452; font-weight: 650; text-decoration: none;
+}
+.mp-edge { color: #7d948c; border-style: dashed }
+
+.mp-year small { display: block; color: #4b6b62 }
+.mp-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.mp-slots a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 10px;
+  background: white; border: 1px solid #d7e2d9; border-radius: 14px; padding: 11px 14px;
+  color: #136452; text-decoration: none; min-height: 48px;
+}
+.mp-slots a b { color: var(--color-text) }
+.mp-slots a span { font-size: 14px; color: #4b6b62; overflow: hidden }
+.mp-slots a small:first-of-type { color: #4b6b62 }
+.mp-slots .mp-focus a, .mp-slots a:hover { background: #e2f3e5; border-color: #487969 }
+.mp-last { justify-self: end; padding: 3px 10px; border-radius: 999px; background: #eef3f0; color: #5c6f68 }
+.mp-last.mp-ok { background: #e2f3e5; color: var(--color-primary) }
+.mp-last.mp-wrong { background: #fff0e6; color: #b04a17 }
+.mp-last.mp-missing { background: #fff5da; color: #8a6a15 }
+
+@media (max-width: 480px) {
+  .mp-stem, .mp-form, .mp-draft, .mp-history { padding: 14px; border-radius: 14px }
+  .mp-options { grid-template-columns: 1fr }
+  .mp-slots a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto }
+  .mp-slots a b { grid-column: 1; grid-row: 1 }
+  .mp-slots a .mp-last { grid-column: 2; grid-row: 1 }
+  .mp-slots a span, .mp-slots a small:first-of-type { grid-column: 1 / -1 }
+}

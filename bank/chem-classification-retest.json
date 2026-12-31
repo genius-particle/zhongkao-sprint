@@ -1,0 +1,144 @@
+{
+  "v": 2,
+  "id": "chem-classification-retest",
+  "subject": "chem",
+  "title": "冰和水共存（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch2_002",
+      "why": "根据样品中的物质种类判断它是纯净物还是混合物。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch2_002",
+    "skill": "区分纯净物和混合物",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲杯只有纯水和由纯水制成的冰，乙杯只有完全溶解了蔗糖的糖水。忽略空气的影响。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "两杯中的物质应怎样分类？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "辨别同种物质的不同状态与多种物质共存。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先看冰融化前后，水的化学式是否变化。"
+          },
+          {
+            "id": "s2",
+            "say": "冰和水都是 H₂O，糖水中有蔗糖和水。"
+          },
+          {
+            "id": "s3",
+            "say": "甲是纯净物，乙是混合物，选 B。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "B",
+          "options": [
+            {
+              "key": "A",
+              "text": "都是纯净物"
+            },
+            {
+              "key": "B",
+              "text": "甲是纯净物，乙是混合物"
+            },
+            {
+              "key": "C",
+              "text": "甲是混合物，乙是纯净物"
+            },
+            {
+              "key": "D",
+              "text": "都是混合物"
+            }
+          ],
+          "text": "甲是纯净物，乙是混合物，选 B。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "甲杯中的冰全部融化后，哪项判断正确？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch2_002",
+          "why": "判断状态变化能否改变纯净物的分类。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "想一想融化过程中有没有引入或生成其他物质。"
+          },
+          {
+            "id": "s2",
+            "say": "冰融化只是状态改变，杯中仍只有水。"
+          },
+          {
+            "id": "s3",
+            "say": "融化后仍是纯净物，选 D。"
+          }
+        ],
+        "answer": {
+          "kind": "choice",
+          "key": "D",
+          "options": [
+            {
+              "key": "A",
+              "text": "变成混合物，因为体积变化"
+            },
+            {
+              "key": "B",
+              "text": "变成混合物，因为曾有两种状态"
+            },
+            {
+              "key": "C",
+              "text": "无法判断，必须知道质量"
+            },
+            {
+              "key": "D",
+              "text": "仍是纯净物，因为只有一种物质"
+            }
+          ],
+          "text": "融化后仍是纯净物，选 D。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

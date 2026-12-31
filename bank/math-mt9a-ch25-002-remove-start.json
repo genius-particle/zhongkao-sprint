@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-remove-start",
+  "subject": "math",
+  "title": "抽取两张号码卡（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "抽出后不放回，下一次可选对象减少一个。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "不放回抽取的概率",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 16,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从编号为 1、2、3 的三张卡片中依次抽两张，不放回。按顺序写成两位数，哪一组恰好列全所有结果？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "不放回时第二张不能与第一张相同，十位固定后个位只有两个选择。"
+      },
+      {
+        "id": "s2",
+        "say": "按十位分组得到 12、13，21、23，31、32，选 C。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "12、13、23"
+        },
+        {
+          "key": "B",
+          "text": "11、12、13、21、22、23、31、32、33"
+        },
+        {
+          "key": "C",
+          "text": "12、13、21、23、31、32"
+        },
+        {
+          "key": "D",
+          "text": "12、13、21、23、31、31"
+        }
+      ],
+      "text": "按十位分组得到 12、13，21、23，31、32，选 C。"
+    }
+  }
+}

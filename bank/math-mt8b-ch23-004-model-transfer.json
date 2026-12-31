@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-transfer",
+  "subject": "math",
+  "title": "课程方案费用比较（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分别为两种收费方案建立一次函数模型，用不等式求出严格更省时的最小整数次数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 6,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲、乙两家机构开设同类课程。甲先交会员费 $40$ 元，每次课再付 $8$ 元；乙不收会员费，每次课付 $12$ 元。至少上多少次课，甲的总费用才比乙低？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设上课次数为 $n$，每次课按次数计费，甲的总费用为 $40+8n$ 元，乙的总费用为 $12n$ 元。"
+      },
+      {
+        "id": "s2",
+        "say": "要使甲的总费用比乙低，需 $40+8n<12n$，移项得 $40<4n$，两边除以 $4$ 得 $n>10$。"
+      },
+      {
+        "id": "s3",
+        "say": "上课次数取整数，大于 $10$ 的最小整数是 $11$；此时甲需 $128$ 元，乙需 $132$ 元，甲确实更低。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "11",
+      "value": 11,
+      "tol": 1e-9,
+      "text": "次数取整数，大于 $10$ 的最小整数是 $11$，所以至少上 $11$ 次课甲的总费用才比乙低。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

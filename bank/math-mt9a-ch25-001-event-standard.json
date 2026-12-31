@@ -1,0 +1,58 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-001-event-standard",
+  "subject": "math",
+  "title": "两张卡片的和（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_001",
+      "why": "根据事件能否发生判断概率范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_001",
+    "skill": "辨别事件与概率范围",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从分别写有 2、4、6、8 的四张卡片中随机抽两张，和为奇数的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "每张卡片上的数都是偶数，两个偶数的和仍是偶数。"
+      },
+      {
+        "id": "s2",
+        "say": "奇数和不可能出现，所以概率为 $0$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "0",
+      "value": 0,
+      "tol": 1e-9,
+      "text": "奇数和不可能出现，所以概率为 $0$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填写数值或分数"
+      }
+    }
+  }
+}

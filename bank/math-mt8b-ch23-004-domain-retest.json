@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-domain-retest",
+  "subject": "math",
+  "title": "电量预留（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "结合容量、时间或整数限制检验自变量的取值边界。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "确定实际取值范围",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 10,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "设备初始电量为 $95\\%$，每小时下降 $7$ 个百分点。要求剩余电量至少为 $20\\%$，最多可以连续使用多少个完整小时？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "连续使用 $t$ 小时后，剩余电量的百分数为 $95-7t$。"
+      },
+      {
+        "id": "s2",
+        "say": "由 $95-7t\\ge20$ 得 $t\\le75/7$。"
+      },
+      {
+        "id": "s3",
+        "say": "完整小时取整数，最多 $10$ 小时，此时还剩 $25\\%$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "10",
+      "value": 10,
+      "tol": 1e-9,
+      "text": "完整小时取整数，最多 $10$ 小时，此时还剩 $25\\%$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

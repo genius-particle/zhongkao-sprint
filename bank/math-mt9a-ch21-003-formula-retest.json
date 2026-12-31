@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-003-formula-retest",
+  "subject": "math",
+  "title": "一元二次方程的重根（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_003",
+      "why": "由一般式代入求根公式，处理负号和分母，再分别计算两根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_003",
+    "skill": "用求根公式求解",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "解方程 $4x^2+12x+9=0$。写出全部实根，两根用逗号隔开，重根可只写一次，若不存在实数解则写出结论。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "由 $a=4,b=12,c=9$ 得 $\\Delta=144-144=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "因此 $x=(-12\\pm0)/8$，加零和减零的结果相同。"
+      },
+      {
+        "id": "s3",
+        "say": "两根相等，都是 $-12/8=-3/2$。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "-3/2,-3/2"
+      ],
+      "text": "答案为 -3/2,-3/2。",
+      "input": {
+        "kind": "text",
+        "placeholder": "填实根或说明实根情况"
+      },
+      "rootPair": true
+    }
+  }
+}

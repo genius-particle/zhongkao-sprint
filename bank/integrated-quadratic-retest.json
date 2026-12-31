@@ -1,0 +1,119 @@
+{
+  "v": 2,
+  "id": "integrated-quadratic-retest",
+  "subject": "math",
+  "title": "相框留边",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_005",
+      "why": "利用长方形面积列一元二次方程并检验根。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_005",
+    "skill": "根据面积还原尺寸",
+    "order": 8,
+    "difficulty": "basic",
+    "purpose": "retest",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "两张长24厘米、宽18厘米的长方形卡纸各在中央开一个长方形窗口，窗口各边与卡纸对应边平行。每张卡纸四边留边等宽，两张卡纸的留边宽度可以不同。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "第一张的窗口面积为280平方厘米，留边宽多少厘米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "用内框面积求符合尺寸限制的留边宽度。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "窗口的长和宽都要各减去两侧的留边。"
+          },
+          {
+            "id": "s2",
+            "say": "设留边宽x厘米，由(24−2x)(18−2x)=280得(x−2)(x−19)=0。"
+          },
+          {
+            "id": "s3",
+            "say": "留边宽须小于9厘米，舍去19，故宽2厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "2",
+          "value": 2,
+          "tol": 1e-9,
+          "text": "留边宽须小于9厘米，舍去19，故宽2厘米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "第二张留边部分共占272平方厘米，窗口的长是多少厘米？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch21_005",
+          "why": "由剩余面积与长宽差求窗口长。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先把留边面积换成窗口面积，再用窗口长宽之差列式。"
+          },
+          {
+            "id": "s2",
+            "say": "窗口面积为24×18−272=160平方厘米，长比宽多6厘米。设长为y厘米，由y(y−6)=160得(y−16)(y+10)=0。"
+          },
+          {
+            "id": "s3",
+            "say": "舍去负根，窗口长16厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "16",
+          "value": 16,
+          "tol": 1e-9,
+          "text": "舍去负根，窗口长16厘米。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

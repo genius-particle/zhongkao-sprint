@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-001-event-start",
+  "subject": "math",
+  "title": "骰子上的事件（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_001",
+      "why": "根据事件能否发生判断概率范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_001",
+    "skill": "辨别事件与概率范围",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "掷一枚均匀的六面骰子，点数为 1 至 6。哪个是随机事件？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "点数小于 7 一定发生，出现 0 或超过 6 都不可能。"
+      },
+      {
+        "id": "s2",
+        "say": "只有掷出 4 既可能发生也可能不发生，选 B。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "点数小于 7"
+        },
+        {
+          "key": "B",
+          "text": "点数是 4"
+        },
+        {
+          "key": "C",
+          "text": "点数为 0"
+        },
+        {
+          "key": "D",
+          "text": "点数大于 6"
+        }
+      ],
+      "text": "只有掷出 4 既可能发生也可能不发生，选 B。"
+    }
+  }
+}

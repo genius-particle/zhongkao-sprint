@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-linear-transfer",
+  "subject": "math",
+  "title": "夜跑灯带测试",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "按不同阶段的变化率推算总量和可行范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "分段计算用量与时间",
+    "order": 15,
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "灯带电池起初存电96瓦时。开灯后的前4小时用亮光模式，每小时耗电9瓦时。此后改用柔光模式，每小时耗电量恒定。开灯满7小时时还剩45瓦时。全程不充电。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "开灯满11小时时还剩多少瓦时？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "用两次电量推算后段变化率并预测余量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "利用切换时和第7小时末的电量求柔光模式的耗电速度。"
+          },
+          {
+            "id": "s2",
+            "say": "切换时剩96−4×9=60瓦时，柔光模式每小时耗电(60−45)÷(7−4)=5瓦时。"
+          },
+          {
+            "id": "s3",
+            "say": "第11小时末还剩45−(11−7)×5=25瓦时。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "25",
+          "value": 25,
+          "tol": 1e-9,
+          "text": "第11小时末还剩45−(11−7)×5=25瓦时。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "另一次从相同初始电量开始，仍先亮光后柔光。要连续照明12小时且结束时至少剩12瓦时，亮光模式最多用多少整小时？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "按两种模式的耗电差求可行时长上限。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先把全程按柔光计算，再看每改用一小时亮光会多耗多少电。"
+          },
+          {
+            "id": "s2",
+            "say": "柔光每小时耗电(96−4×9−45)÷3=5瓦时。全用柔光后可额外消耗96−12×5−12=24瓦时。"
+          },
+          {
+            "id": "s3",
+            "say": "每小时亮光多耗9−5=4瓦时，所以最多用24÷4=6小时。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "6",
+          "value": 6,
+          "tol": 1e-9,
+          "text": "每小时亮光多耗9−5=4瓦时，所以最多用24÷4=6小时。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

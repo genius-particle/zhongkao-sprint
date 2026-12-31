@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch21-002-complete-basic",
+  "subject": "math",
+  "title": "配方后等号右边的数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "题干、选项和解析均由本仓库自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch21_002",
+      "why": "题干要求先化二次项系数为 1，再配成完全平方。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch21_002",
+    "skill": "配方解方程",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "把 $3x^2-18x+6=0$ 配成 $(x-3)^2=k$，求 $k$。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "因为目标式中二次项系数是 $1$，所以每一项都除以 $3$，得到 $x^2-6x+2=0$。"
+      },
+      {
+        "id": "s2",
+        "say": "移项得 $x^2-6x=-2$。一次项系数的一半是 $-3$，所以两边同时加 $9$。"
+      },
+      {
+        "id": "s3",
+        "say": "左边等于 $(x-3)^2$，右边等于 $-2+9=7$，所以 $k=7$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7",
+      "value": 7,
+      "tol": 1e-9,
+      "text": "左边等于 $(x-3)^2$，右边等于 $-2+9=7$，所以 $k=7$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填一个数"
+      }
+    }
+  }
+}

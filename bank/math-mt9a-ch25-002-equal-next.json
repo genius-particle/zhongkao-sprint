@@ -1,0 +1,65 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-next",
+  "subject": "math",
+  "title": "抽到红桃或 A（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "把 52 张扑克牌作为等可能结果，并减去同时属于两类而重复计数的牌。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一副去掉大小王的扑克牌共 52 张，每张被抽到的机会相同。随机抽一张，抽到红桃或 A 的概率是多少？（红桃 A 同时符合两个条件，只算一张牌。）可用分数作答。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "去掉大小王后共有 $52$ 张牌，每张等可能。红桃有 $13$ 张，标有 A 的牌有 $4$ 张。"
+      },
+      {
+        "id": "s2",
+        "say": "红桃 A 同时属于两类，被数了两次，要减去 $1$ 次，符合条件的有 $13+4-1=16$ 张。"
+      },
+      {
+        "id": "s3",
+        "say": "所以抽到红桃或 A 的概率为 $16/52=4/13$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "4/13",
+      "value": 0.3076923076923077,
+      "tol": 0.000001,
+      "text": "符合条件的牌有 $13+4-1=16$ 张，所以概率为 $16/52=4/13$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}

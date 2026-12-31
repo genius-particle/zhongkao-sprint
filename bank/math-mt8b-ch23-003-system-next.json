@@ -1,0 +1,72 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-system-next",
+  "subject": "math",
+  "title": "两条斜线的公共解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。坐标图按直线方程原创绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "找出两条直线的交点，按横坐标在前、纵坐标在后的顺序写出方程组的解。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "skill": "读交点解方程组",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 15,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图中两条直线分别表示一个二元一次方程组的两个方程。按 $(x,y)$ 的顺序写出该方程组的解。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "直角坐标系，每格表示一个单位，横轴向右、纵轴向上为正方向"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "两条直线的交点同时落在两条直线上，所以交点的横、纵坐标就是方程组的公共解。"
+      },
+      {
+        "id": "s2",
+        "say": "找到交点后先读横坐标：交点在纵轴左侧一格，横坐标为 $-1$；再读纵坐标，交点在横轴上方两格，纵坐标为 $2$。"
+      },
+      {
+        "id": "s3",
+        "say": "按 $(x,y)$ 的顺序写成 $(-1,2)$，横纵坐标的顺序不能颠倒。"
+      }
+    ],
+    "answer": {
+      "kind": "text",
+      "accept": [
+        "(-1,2)",
+        "-1,2",
+        "（-1，2）",
+        "-1，2"
+      ],
+      "text": "交点为 $(-1,2)$，所以方程组的解为 $(-1,2)$。",
+      "input": {
+        "kind": "text",
+        "format": "ordered-pair",
+        "placeholder": "填 (x,y)"
+      }
+    }
+  }
+}

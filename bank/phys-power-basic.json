@@ -1,0 +1,101 @@
+{
+  "v": 2,
+  "id": "phys-power-basic",
+  "subject": "phys",
+  "title": "升降台搬运",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8b_ch11_003",
+      "why": "用机械功与时间的关系计算平均功率、做功或用时。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8b_ch11_003",
+    "skill": "计算机械功率",
+    "difficulty": "basic",
+    "purpose": "practice",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "升降台在12秒内对货物做功3600焦。接下来它以相同的平均功率对另一批货物做功8秒。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "第一次搬运时升降台对货物做功的平均功率是多少瓦？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "每秒平均做多少焦的功，就对应多少瓦的功率。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "每秒平均做多少焦的功，就对应多少瓦的功率。"
+          },
+          {
+            "id": "s2",
+            "say": "用功除以时间，平均功率为3600÷12＝300瓦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "300",
+          "text": "用功除以时间，平均功率为3600÷12＝300瓦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "第二次搬运时升降台对货物做了多少焦的功？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "已知每秒平均做的功，再乘第二次的用时。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "已知每秒平均做的功，再乘第二次的用时。"
+          },
+          {
+            "id": "s2",
+            "say": "第二次做功为300×8＝2400焦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "2400",
+          "text": "第二次做功为300×8＝2400焦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

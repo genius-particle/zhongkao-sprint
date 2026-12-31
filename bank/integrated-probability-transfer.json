@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-probability-transfer",
+  "subject": "math",
+  "title": "抽签决定展位",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "对同一组等可能有序结果按不同条件计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按不同条件筛选有序结果",
+    "order": 26,
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲、乙两个社团依次从1至5号五个展位中各抽一个，已抽到的展位不能再抽，每次剩余展位等可能被抽中。展位按编号从左到右排成一行。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "两社团展位之间恰好隔一个展位的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "从空间间隔转化到有序编号差。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把间隔转成编号差的绝对值，再考虑两个社团互换位置。"
+          },
+          {
+            "id": "s2",
+            "say": "编号相差2的组合有1和3、2和4、3和5，每组可交换，得到6种结果。"
+          },
+          {
+            "id": "s3",
+            "say": "共有5×4=20种等可能结果，概率为6/20=3/10。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "3/10",
+          "value": 0.3,
+          "tol": 1e-9,
+          "text": "共有5×4=20种等可能结果，概率为6/20=3/10。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "至少一个社团抽到最左端或最右端展位的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "用对立事件计算至少一次抽到端点的概率。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "反过来数两个社团都抽到中间展位的情况。"
+          },
+          {
+            "id": "s2",
+            "say": "中间有3个展位，两社团都在中间有3×2=6种结果，全部有5×4=20种等可能结果。"
+          },
+          {
+            "id": "s3",
+            "say": "所求概率为1−6/20=7/10。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "7/10",
+          "value": 0.7,
+          "tol": 1e-9,
+          "text": "所求概率为1−6/20=7/10。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

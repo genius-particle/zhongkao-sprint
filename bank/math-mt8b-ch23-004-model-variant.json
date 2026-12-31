@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-004-model-variant",
+  "subject": "math",
+  "title": "两种配送方案（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "分清固定量和单位变化量，建立关系式并解释计算结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "建立模型与比较方案",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲每件收费 $5$ 元，乙每批收 $18$ 元另加每件 $2$ 元。一次寄一批，至少寄多少件时乙严格更省钱？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "设件数为 $x$，甲收费 $5x$ 元，乙收费 $18+2x$ 元。"
+      },
+      {
+        "id": "s2",
+        "say": "乙更便宜要求 $18+2x<5x$，解得 $x>6$。"
+      },
+      {
+        "id": "s3",
+        "say": "寄 $6$ 件时价格相等，乙更省钱至少要寄 $7$ 件。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "7",
+      "value": 7,
+      "tol": 1e-9,
+      "text": "寄 $6$ 件时价格相等，乙更省钱至少要寄 $7$ 件。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

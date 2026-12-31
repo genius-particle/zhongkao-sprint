@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "chem-conservation-retest",
+  "subject": "chem",
+  "title": "铜粉增重（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch5_001",
+      "why": "确定称量范围，利用反应前后总质量相等推算未知量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch5_001",
+    "skill": "用质量守恒定律推算质量",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "密闭容器中原有 16 克铜粉和 6 克氧气。反应后铜粉全部转化为氧化铜，所得氧化铜重 20 克，未生成其他物质。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "有多少克氧气参加了反应？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "由固体增重推算参与反应的氧气质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "想一想氧化铜比原铜粉多出的质量来自哪里。"
+          },
+          {
+            "id": "s2",
+            "say": "氧化铜的质量等于铜与参加反应的氧气的质量之和。"
+          },
+          {
+            "id": "s3",
+            "say": "消耗氧气 20－16＝4 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "20-16",
+          "text": "消耗氧气 20－16＝4 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "容器中还剩多少克氧气？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "按密闭容器内的总质量求剩余氧气。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把容器内的所有物质一起计入总质量。"
+          },
+          {
+            "id": "s2",
+            "say": "反应前共有 16＋6＝22 克，反应后只有氧化铜和氧气。"
+          },
+          {
+            "id": "s3",
+            "say": "剩余氧气为 22－20＝2 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "16+6-20",
+          "text": "剩余氧气为 22－20＝2 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

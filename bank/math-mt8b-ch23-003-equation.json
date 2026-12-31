@@ -1,0 +1,67 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-003-equation",
+  "subject": "math",
+  "title": "从图象读出方程的解（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据人教版八年级下册一次函数考点自编，坐标图由直线方程绘制。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_003",
+      "why": "读出直线与横轴交点的横坐标。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_003",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server",
+    "skill": "读图解方程"
+  },
+  "stem": {
+    "text": "图中直线表示一次函数 $y=kx+b$。方程 $kx+b=0$ 的解是多少？只填一个数。",
+    "figures": [
+      {
+        "id": "graph",
+        "alt": "一次函数的图象，每格表示一个单位"
+      }
+    ]
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "方程右边是 $0$，所以要找直线上纵坐标为 $0$ 的点。这样的点在 $x$ 轴上。"
+      },
+      {
+        "id": "s2",
+        "say": "从原点沿横轴向左数两格到达交点，每格表示一个单位，横坐标是 $-2$。"
+      },
+      {
+        "id": "s3",
+        "say": "交点的坐标是 $(-2,0)$，所以方程的解为 $x=-2$。横轴上的点纵坐标都为零，解要读横坐标。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "-2",
+      "value": -2,
+      "tol": 1e-9,
+      "text": "方程的解为 $x=-2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "填 x 的值"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "v": 2,
+  "id": "phys-density-retest",
+  "subject": "phys",
+  "title": "量杯里的果汁",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch6_002",
+      "why": "用同种均匀材料的质量与体积之比求密度并换算。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch6_002",
+    "skill": "应用密度公式",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "空量杯质量为65克，装入150毫升均匀果汁后总质量为230克。另取同样的果汁220克。每毫升等于一立方厘米。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "果汁的密度是多少克每立方厘米？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "称量结果包含杯子的质量，先求杯中果汁的净质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "称量结果包含杯子的质量，先求杯中果汁的净质量。"
+          },
+          {
+            "id": "s2",
+            "say": "杯中果汁质量为230－65＝165克，体积为150立方厘米。"
+          },
+          {
+            "id": "s3",
+            "say": "密度为165÷150＝1.1克每立方厘米。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "1.1",
+          "text": "密度为165÷150＝1.1克每立方厘米。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "另取的果汁体积是多少毫升？",
+      "knowledge_points": [
+        {
+          "id": "pt_8a_ch6_002",
+          "why": "同样的果汁密度相同，质量除以密度得到体积。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "同样的果汁密度相同，质量除以密度得到体积。"
+          },
+          {
+            "id": "s2",
+            "say": "体积为220÷1.1＝200立方厘米，即200毫升。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "200",
+          "text": "体积为220÷1.1＝200立方厘米，即200毫升。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

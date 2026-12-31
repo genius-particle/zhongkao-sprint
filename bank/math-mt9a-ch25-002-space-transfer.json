@@ -1,0 +1,63 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-space-transfer",
+  "subject": "math",
+  "title": "两枚骰子的点数和（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "按第一枚、第二枚的顺序列出两步试验结果，再数出点数和满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "列表与树状图的样本空间",
+    "difficulty": "advanced",
+    "purpose": "retest",
+    "retest_stage": "transfer",
+    "order": 11,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "同时抛掷两枚质地均匀的骰子，按第一枚、第二枚的顺序记录点数。两枚骰子的点数之和为 7 的结果有多少个？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "第一枚的点数确定后，第二枚的点数等于 7 减去第一枚的点数。"
+      },
+      {
+        "id": "s2",
+        "say": "第一枚可取 1 到 6，每个点数对应的第二枚点数也都在 1 到 6 之间。"
+      },
+      {
+        "id": "s3",
+        "say": "六个结果分别是 $(1,6)$、$(2,5)$、$(3,4)$、$(4,3)$、$(5,2)$、$(6,1)$，共有 $6$ 个。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "6",
+      "value": 6,
+      "tol": 1e-9,
+      "text": "点数和为 7 的结果共有 $6$ 个。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

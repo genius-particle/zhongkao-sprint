@@ -1,0 +1,119 @@
+{
+  "v": 2,
+  "id": "integrated-probability-retest",
+  "subject": "math",
+  "title": "编号卡组成两位数",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "对同一组等可能有序结果按不同条件计数。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按不同条件筛选有序结果",
+    "order": 24,
+    "difficulty": "basic",
+    "purpose": "retest",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "把编号为1、2、3、4的四张卡片洗匀，依次随机抽两张，不放回，每次剩余各卡等可能被抽中。第一张作十位，第二张作个位。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "组成的数大于30的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "按十位限制统计不放回抽卡结果。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先看十位能选哪些卡，再数每种情况下个位的选择。"
+          },
+          {
+            "id": "s2",
+            "say": "十位为3或4时符合要求，各有3种个位选择。全部等可能结果有4×3=12种。"
+          },
+          {
+            "id": "s3",
+            "say": "所求概率为6/12=1/2。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "1/2",
+          "value": 0.5,
+          "tol": 1e-9,
+          "text": "所求概率为6/12=1/2。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "组成的数是3的倍数的概率是多少？",
+      "knowledge_points": [
+        {
+          "id": "mt_9a_ch25_002",
+          "why": "按数位和统计能被整除的排列。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "用两位数字之和判定整除性，同一对卡要考虑两种顺序。"
+          },
+          {
+            "id": "s2",
+            "say": "数位和为3或6时符合，能组成12、21、24、42，共4个数。"
+          },
+          {
+            "id": "s3",
+            "say": "全部有4×3=12种等可能结果，概率为4/12=1/3。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "1/3",
+          "value": 0.3333333333333333,
+          "tol": 1e-9,
+          "text": "全部有4×3=12种等可能结果，概率为4/12=1/3。",
+          "input": {
+            "kind": "number",
+            "placeholder": "可填分数"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "v": 2,
+  "id": "chem-conservation-next",
+  "subject": "chem",
+  "title": "气体离开烧杯（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch5_001",
+      "why": "确定称量范围，利用反应前后总质量相等推算未知量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch5_001",
+    "skill": "用质量守恒定律推算质量",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "烧杯和杯内稀盐酸共重 125 克。加入 10 克纯碳酸钙，恰好完全反应。生成的二氧化碳全部逸出，无其他损失。反应后烧杯和杯内溶液共重 130.6 克。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "加入碳酸钙后，若把逸出的气体也算在内，总质量是多少克（含烧杯）？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "统一反应前后的称量范围。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先列出混合前分别称量的两部分。"
+          },
+          {
+            "id": "s2",
+            "say": "把烧杯、稀盐酸和碳酸钙都计入，反应前后总质量相等。"
+          },
+          {
+            "id": "s3",
+            "say": "含烧杯和全部气体的总质量为 125＋10＝135 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "125+10",
+          "text": "含烧杯和全部气体的总质量为 125＋10＝135 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "逸出的二氧化碳有多少克？",
+      "knowledge_points": [
+        {
+          "id": "ct_9a_ch5_001",
+          "why": "利用称量差计算逸出气体质量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "检查最后一次称量中缺少了哪种物质。"
+          },
+          {
+            "id": "s2",
+            "say": "二氧化碳是唯一离开烧杯的物质。"
+          },
+          {
+            "id": "s3",
+            "say": "逸出二氧化碳 135－130.6＝4.4 克。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "135-130.6",
+          "text": "逸出二氧化碳 135－130.6＝4.4 克。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

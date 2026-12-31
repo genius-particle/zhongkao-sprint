@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-start",
+  "subject": "math",
+  "title": "比较函数值（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "从变化量或斜率的符号判断函数值的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "basic",
+    "purpose": "diagnostic",
+    "order": 1,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "已知 $y=-3x+5$，当 $x$ 从 $1$ 增大到 $4$，$y$ 减少了多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "斜率为 $-3$，横坐标每增加 $1$，纵坐标减少 $3$。"
+      },
+      {
+        "id": "s2",
+        "say": "横坐标增加 $4-1=3$。"
+      },
+      {
+        "id": "s3",
+        "say": "减少量为 $3\\times3=9$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "9",
+      "value": 9,
+      "tol": 1e-9,
+      "text": "减少量为 $3\\times3=9$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

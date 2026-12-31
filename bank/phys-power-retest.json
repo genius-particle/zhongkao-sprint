@@ -1,0 +1,105 @@
+{
+  "v": 2,
+  "id": "phys-power-retest",
+  "subject": "phys",
+  "title": "两台卷扬机",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8b_ch11_003",
+      "why": "用机械功与时间的关系计算平均功率、做功或用时。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8b_ch11_003",
+    "skill": "计算机械功率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 2,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "甲卷扬机在15秒内对货物做功9000焦。乙卷扬机对货物做功的平均功率是甲的1.5倍。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "甲对货物做功的平均功率是多少瓦？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "把甲做的功按所用秒数平均分配。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把甲做的功按所用秒数平均分配。"
+          },
+          {
+            "id": "s2",
+            "say": "甲的平均功率为9000÷15＝600瓦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "600",
+          "text": "甲的平均功率为9000÷15＝600瓦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "乙对货物做同样多的功需要多少秒？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "先按倍数求乙的功率，再用相同的功除以乙的功率。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先按倍数求乙的功率，再用相同的功除以乙的功率。"
+          },
+          {
+            "id": "s2",
+            "say": "乙的平均功率为600×1.5＝900瓦。"
+          },
+          {
+            "id": "s3",
+            "say": "乙所需时间为9000÷900＝10秒。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "10",
+          "text": "乙所需时间为9000÷900＝10秒。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

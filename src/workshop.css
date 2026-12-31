@@ -1,0 +1,46 @@
+.workshop, .lab-board { color: #153d36 }
+.lab-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.lab-bar span { margin-right: 14px; font-weight: 600; color: #185d51 }
+.lab-bar select { max-width: 100%; font: inherit; min-height: 46px; padding: 6px 14px; color: #174237; background: white; border: 1px solid #bad1c2; border-radius: 12px }
+.lab-grid { display: flex; margin-top: 12px; background: #fff; border: 1px solid #d9e3d5; border-radius: 20px; padding: 18px; gap: 26px }
+.lab-board { flex: 1.25; min-width: 0 }
+.lab-board svg { width: 100%; max-height: 340px; margin-block: 6px; background: #f6faf6; border-radius: 14px; display: block }
+.lab-bar label { width: auto; padding: 0; border: none; margin: 0 }
+.lab-board svg { touch-action: none }
+.lab-board text { fill: #1a443b; font-weight: bold; stroke: none }
+.lab-question label, .lab-question input[type=text] { margin: 0 }
+.workshop button { -webkit-tap-highlight-color: transparent }
+.workshop button:disabled { cursor: default }
+body:has(.lab-board) { overscroll-behavior-x: none }
+.lab-grip { touch-action: none; cursor: grab }
+.lab-grip:active { cursor: grabbing }
+.lab-grip:focus-visible circle { stroke: #1e4a38 }
+.lab-board p { padding-top: 8px }
+.lab-board label { padding: 0 10px; margin-bottom: 4px }
+.lab-board input { min-width: 65px; min-height: 40px; flex: 1; accent-color: var(--color-primary) }
+.study-home .lab-bar button { font-size: 16px; color: #135847; border: 1px solid #b5d1c1; background: white; min-height: 44px; padding: 6px 14px }
+.lab-question { flex: 1; padding: 12px; max-width: 680px; margin: 0 auto }
+.lab-question h1 { font-size: 24px; margin-bottom: 14px }
+.lab-question p { font-size: 18px; line-height: 1.75; margin-bottom: 14px }
+.lab-question form { display: grid; gap: 12px; justify-items: start; margin-bottom: 16px }
+.lab-question form input[type=text] { width: 100%; border-radius: 12px; border: 1px solid #a4bcb3; min-height: 48px; padding: 10px; font: inherit }
+.lab-question form label { border: 1px solid #bfd1c4; border-radius: 12px; padding: 12px; width: 100% }
+.lab-question form input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--color-primary) }
+.lab-feedback { padding: 14px; border-radius: 14px; margin-block: 12px; background: #e6f6d9 }
+.lab-feedback.wrong { background: #fff4df }
+.lab-feedback p { margin: 6px 0 0; font-size: 16px }
+.lab-question small { color: #4d655e }
+.lab-question [role=alert] { color: #9f351d }
+@media (max-width: 940px) {
+  .lab-grid { flex-direction: column; gap: 8px; padding: 14px 18px }
+  .lab-question { display: contents }
+  .lab-question > h1, .lab-question > p:first-of-type { order: -1 }
+  .lab-question form { margin-bottom: 0 }
+  .lab-feedback { margin: 0; padding: 10px 14px }
+  .lab-question h1 { font-size: 21px; margin-bottom: 5px }
+  .lab-question p { margin-bottom: 6px }
+  .lab-board svg { max-height: 340px }
+}
+.lab-zoom { position: fixed; z-index: 50; inset: 0; display: flex; flex-direction: column; background: #fff; padding: 18px; overflow-y: auto }
+.lab-zoom svg { flex: 1; min-height: 300px; max-height: none }
+body:has(.lab-zoom) { overflow: hidden }

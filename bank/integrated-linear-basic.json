@@ -1,0 +1,119 @@
+{
+  "v": 2,
+  "id": "integrated-linear-basic",
+  "subject": "math",
+  "title": "雨水箱分段排水",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "按不同阶段的变化率推算总量和可行范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "分段计算用量与时间",
+    "order": 12,
+    "difficulty": "basic",
+    "purpose": "practice",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "水箱中有180升水。先用甲管匀速排水6分钟，每分钟排8升，再换乙管每分钟排12升，直到排空。换管不耗时，全程没有进水。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "从开始排水算起，10分钟时还剩多少升水？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "分段计算累计排水量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把总时间分给两根管，注意换管的时刻。"
+          },
+          {
+            "id": "s2",
+            "say": "乙管工作了10−6=4分钟，两管共排出8×6+12×4=96升。"
+          },
+          {
+            "id": "s3",
+            "say": "还剩180−96=84升水。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "84",
+          "value": 84,
+          "tol": 1e-9,
+          "text": "还剩180−96=84升水。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "从开始排水算起，多少分钟后水箱刚好排空？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "由余量为零反求总时间。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "先确定换管时还需排多少水，再按乙管的速度折算时间。"
+          },
+          {
+            "id": "s2",
+            "say": "换管时剩180−8×6=132升，乙管还要工作132÷12=11分钟。"
+          },
+          {
+            "id": "s3",
+            "say": "总用时为6+11=17分钟。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "17",
+          "value": 17,
+          "tol": 1e-9,
+          "text": "总用时为6+11=17分钟。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

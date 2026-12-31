@@ -1,0 +1,110 @@
+{
+  "v": 2,
+  "id": "phys-power-next",
+  "subject": "phys",
+  "title": "输送带间歇运转",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8b_ch11_003",
+      "why": "用机械功与时间的关系计算平均功率、做功或用时。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8b_ch11_003",
+    "skill": "计算机械功率",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "order": 3,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "输送带连续运转1分钟，对箱子共做功24千焦，随后停机20秒。停机期间输送带对箱子不做功。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "运转期间输送带对箱子做功的平均功率是多少瓦？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "把千焦换成焦，把分钟换成秒，再求每秒平均做的功。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "把千焦换成焦，把分钟换成秒，再求每秒平均做的功。"
+          },
+          {
+            "id": "s2",
+            "say": "24千焦等于24000焦，1分钟等于60秒。"
+          },
+          {
+            "id": "s3",
+            "say": "运转期间平均功率为24000÷60＝400瓦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "400",
+          "text": "运转期间平均功率为24000÷60＝400瓦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "从开始运转到停机满20秒，输送带对箱子做功的平均功率是多少瓦？",
+      "knowledge_points": [
+        {
+          "id": "pt_8b_ch11_003",
+          "why": "停机期间总功没有增加，计算平均功率时要计入这段时间。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "停机期间总功没有增加，计算平均功率时要计入这段时间。"
+          },
+          {
+            "id": "s2",
+            "say": "全程用时60＋20＝80秒。"
+          },
+          {
+            "id": "s3",
+            "say": "全程平均功率为24000÷80＝300瓦。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "input": {"kind":"number"},
+          "expr": "300",
+          "text": "全程平均功率为24000÷80＝300瓦。"
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

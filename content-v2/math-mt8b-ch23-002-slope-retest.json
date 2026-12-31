@@ -1,0 +1,62 @@
+{
+  "v": 2,
+  "id": "math-mt8b-ch23-002-slope-retest",
+  "subject": "math",
+  "title": "区间上的函数值（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "8-down"
+    ],
+    "note": "依据八年级下册一次函数考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_002",
+      "why": "从变化量或斜率的符号判断函数值的变化方向。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_002",
+    "skill": "判断增减性",
+    "difficulty": "standard",
+    "purpose": "retest",
+    "order": 5,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "一次函数满足 $f(-1)=4$，$f(3)=-4$。在 $0\\le x\\le 2$ 上，最大值是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "斜率为 $(-4-4)\\div(3+1)=-2$，函数递减。"
+      },
+      {
+        "id": "s2",
+        "say": "最大值在左端 $x=0$ 取得。从 $-1$ 到 $0$，函数值减少 $2$。"
+      },
+      {
+        "id": "s3",
+        "say": "最大值为 $4-2=2$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2",
+      "value": 2,
+      "tol": 1e-09,
+      "text": "最大值为 $4-2=2$。",
+      "input": {
+        "kind": "number",
+        "placeholder": "只填数值"
+      }
+    }
+  }
+}

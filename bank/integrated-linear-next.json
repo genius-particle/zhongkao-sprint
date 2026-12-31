@@ -1,0 +1,120 @@
+{
+  "v": 2,
+  "id": "integrated-linear-next",
+  "subject": "math",
+  "title": "接力运书",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "math-8-down"
+    ]
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_8b_ch23_004",
+      "why": "按不同阶段的变化率推算总量和可行范围。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_8b_ch23_004",
+    "skill": "分段计算用量与时间",
+    "order": 14,
+    "difficulty": "standard",
+    "purpose": "retest",
+    "retest_stage": "next",
+    "grading": "server"
+  },
+  "stem": {
+    "text": "图书室原有待运图书420本。甲组先单独搬运5分钟，随后乙组加入，两组一起搬到运完。按匀速计算，甲组每分钟搬18本，乙组每分钟搬12本。",
+    "figures": []
+  },
+  "shared": {
+    "scene": []
+  },
+  "parts": [
+    {
+      "id": "p1",
+      "label": "第1问",
+      "ask": "从甲组开始算起，第9分钟末还剩多少本待运？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "按两组不同的起点计算总搬运量。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "分别计算两组实际工作的时间，甲组一直在搬。"
+          },
+          {
+            "id": "s2",
+            "say": "甲组搬了18×9=162本，乙组搬了12×(9−5)=48本。"
+          },
+          {
+            "id": "s3",
+            "say": "还剩420−162−48=210本。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "210",
+          "value": 210,
+          "tol": 1e-9,
+          "text": "还剩420−162−48=210本。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "label": "第2问",
+      "ask": "从甲组开始算起，多少分钟后还剩60本待运？",
+      "knowledge_points": [
+        {
+          "id": "mt_8b_ch23_004",
+          "why": "按合搬速度反求达到指定余量的时刻。"
+        }
+      ],
+      "model": {
+        "steps": [
+          {
+            "id": "s1",
+            "say": "看乙组加入时余量是否已达目标，再用合搬速度求时间。"
+          },
+          {
+            "id": "s2",
+            "say": "乙组加入时还剩420−18×5=330本，此后每分钟搬18+12=30本。"
+          },
+          {
+            "id": "s3",
+            "say": "总用时为5+(330−60)÷30=14分钟。"
+          }
+        ],
+        "answer": {
+          "kind": "value",
+          "expr": "14",
+          "value": 14,
+          "tol": 1e-9,
+          "text": "总用时为5+(330−60)÷30=14分钟。",
+          "input": {
+            "kind": "number",
+            "placeholder": "只填数值"
+          }
+        },
+        "events": [
+          "cw:complete"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "v": 2,
+  "id": "math-mt9a-ch25-002-equal-variant",
+  "subject": "math",
+  "title": "整数的倍数（原创）",
+  "source": {
+    "exam": "原创",
+    "region": "—",
+    "author": "exam-prep-kb 本仓库自编",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "9-up"
+    ],
+    "note": "依据九年级上册概率考点自编。"
+  },
+  "knowledge_points": [
+    {
+      "id": "mt_9a_ch25_002",
+      "why": "先分清等可能的基本结果，再数出满足条件的结果。"
+    }
+  ],
+  "practice": {
+    "topic": "mt_9a_ch25_002",
+    "skill": "按等可能结果计数",
+    "difficulty": "advanced",
+    "purpose": "variant",
+    "order": 4,
+    "grading": "server"
+  },
+  "stem": {
+    "text": "从 1 至 12 的整数中等可能地选一个数。选到 2 或 3 的倍数的概率是多少？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "2 的倍数有 6 个，3 的倍数有 4 个，其中 6 和 12 各数了两次。"
+      },
+      {
+        "id": "s2",
+        "say": "符合条件的有 $6+4-2=8$ 个，所以概率为 $8/12=2/3$。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "expr": "2/3",
+      "value": 0.6666666666666666,
+      "tol": 0.000001,
+      "text": "符合条件的有 $6+4-2=8$ 个，所以概率为 $8/12=2/3$。",
+      "input": {
+        "kind": "expr",
+        "exact": true,
+        "approxHint": "请用分数表示精确值。",
+        "placeholder": "填写精确分数，不写小数"
+      }
+    }
+  }
+}
