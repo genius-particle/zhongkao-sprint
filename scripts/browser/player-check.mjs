@@ -75,8 +75,12 @@ async function journey(page, { width, height }) {
     assert.equal(await page.locator('.conditions .zoom').count(), 1);
     assert.equal(await page.locator('form .zoom').count(), 4);
     await shot('chemistry');
-    await button('放大选项 A 的图').tap();
-    await page.getByRole('dialog').waitFor();
+    const thumbnail = button('放大选项 A 的图');
+    const small = await thumbnail.locator('svg').boundingBox();
+    await thumbnail.tap();
+    const enlarged = page.getByRole('dialog').locator('svg');
+    await enlarged.waitFor();
+    assert.ok((await enlarged.boundingBox()).height > small.height, '放大后的题图应高于缩略图');
     await shot('zoom');
     await button('关闭大图').tap();
     assert.equal(await page.locator('input:checked').count(), 0);

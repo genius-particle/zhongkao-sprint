@@ -13,8 +13,7 @@ export function BankGraph(props: { graph: Graph } | React.ComponentProps<typeof 
   const { graph } = props
   const description = graph.lines.map(({ x1, y1, x2, y2 }) =>
     `直线经过 (${x1}, ${y1}) 和 (${x2}, ${y2})。`).join('')
-  return <svg className="knowledge-graph" viewBox="-150 -105 300 210" role="img"
-    style={{ maxWidth: 'min(100%, 300px)', height: 'auto' }}
+  return <svg className="knowledge-graph bank-graph" viewBox="-150 -105 300 210" role="img"
     aria-label={`直角坐标系，每格一个单位，向右、向上为正方向。${description}`}>
     <g stroke="#cbdad8">
       {xs.map(x => <path key={x} d={`M${unit * x} -84v168`} />)}
