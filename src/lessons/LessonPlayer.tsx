@@ -339,6 +339,9 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     if (!res || selection.current !== selected) return
     if (mode === 'answer') {
       if (cur.mode !== 'manual-review') setShowReference(!explaining)
+      if (exam) requestAnimationFrame(() => {
+        if (selection.current === selected) rootRef.current?.querySelector('.ll-ref-answer')?.scrollIntoView({ block: 'nearest' })
+      })
       return
     }
     setShowReference(false)
@@ -524,7 +527,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
           {curState?.lastResult === 'wrong' && hasSteps && <button type="button" className="ll-btn" disabled={busy}
             onClick={() => void doHelp('step')}>查看当前问关键步骤</button>}
         </div>
-        {curState?.lastResult === 'wrong' && (hasSteps || canRequestReference) && <div className="ll-row ll-sub-actions">
+        {(exam || curState?.lastResult === 'wrong') && (hasSteps || canRequestReference) && <div className="ll-row ll-sub-actions">
           {hasSteps && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>}
           {canRequestReference && !explaining && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('answer')}>查看参考答案</button>}
         </div>}
@@ -539,12 +542,15 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
           </label>
           <p className="ll-meta">草稿仅在本题页面保留，不自动判分，不计入掌握。写完可查看原解析，自行对照。</p>
         </div> : <p className="ll-meta">{hasSteps ? '本单元为推导/讲解参考，无需提交作答，可按步查看原解析。' : '本单元无需提交作答。'}</p>}
-        {hasSteps ? <div className="ll-row">
-          <button type="button" className="ll-primary" disabled={busy}
-            onClick={() => void doHelp('step')}>{curState?.unlockedSteps ? '看下一步解析' : '逐步看解析'}</button>
-          <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>
-        </div> : canRequestReference && <button type="button" className="ll-btn" disabled={busy}
-          onClick={() => void doHelp('answer')}>查看参考答案</button>}
+        <div className="ll-row">
+          {hasSteps && <>
+            <button type="button" className="ll-primary" disabled={busy}
+              onClick={() => void doHelp('step')}>{curState?.unlockedSteps ? '看下一步解析' : '逐步看解析'}</button>
+            <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>
+          </>}
+          {(exam || !hasSteps) && canRequestReference && !explaining && <button type="button" className="ll-btn" disabled={busy}
+            onClick={() => void doHelp('answer')}>查看参考答案</button>}
+        </div>
       </div>}
     </div>
 
@@ -593,7 +599,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
             ? <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('step')}>看下一步解析</button>
             : <span className="ll-meta">已到本单元末步</span>}
       </div>
-      {cur.mode !== 'manual-review' && cur.answerable && canRequestReference && curState.lastResult !== 'ok' &&
+      {cur.mode !== 'manual-review' && (exam || cur.answerable) && canRequestReference && curState.lastResult !== 'ok' &&
         <div className="ll-row"><button type="button" className="ll-btn" disabled={busy}
           onClick={() => void doHelp('answer')}>展开参考答案</button></div>}
     </section>}

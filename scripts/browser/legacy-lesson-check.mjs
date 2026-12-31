@@ -54,6 +54,7 @@ for (const s of activeList) {
   assert.equal(r.data.parts.some(p => 'steps' in p || p.stepsUnlocked || 'referenceAnswer' in p), false, '初始锁定件泄步骤：' + s.id);
   assert.equal(s.originalExam, r.data.originalExam ? true : undefined, '清单与单题原卷标记不一致');
   if (s.originalExam) {
+    assert(r.data.parts.every(part => part.hasReferenceAnswer && part.totalSteps > 0), '原题分问应有参考答案和解析步骤');
     const { images } = r.data.originalExam;
     assert(images.length >= 1 && images.length <= 12);
     assert(images.every(image => /^ra-[0-9a-f]{24}$/.test(image.assetRef) && image.width > 0 && image.height > 0));
@@ -87,7 +88,7 @@ const phys21Id = bySlot('physics/2026/21');
 const phys22Id = bySlot('physics/2026/22');
 const drawSample = [...views.values()].find(v => v.parts.some(p => p.mode === 'draw'));
 assert(drawSample, '课片清单缺少作图样本');
-const explainSample = [...views.values()].find(v => v.parts.some(p => !p.answerable));
+const explainSample = [...views.values()].find(v => v.slot !== 'math/2026/23' && v.parts.some(p => !p.answerable));
 assert(explainSample, '课片清单缺少非提交讲解单元样本');
 const assetSample = [...views.values()].find(v => v.stem.figures.some(f => f.kind === 'asset' && f.assetRef));
 assert(assetSample, '课片清单缺少可显示的原始题图样本');
@@ -169,6 +170,25 @@ async function selectPartInPlayer(page, viewData, partId) {
     }
   }
   await page.locator(`[data-current-part="${partId}"]`).waitFor();
+}
+
+async function revealReference(page, part, expanded) {
+  const scope = page.locator(expanded ? '.ll-explain' : '.ll-answer-anchor');
+  const answer = page.locator(expanded ? '.ll-explain .ll-ref-answer' : '.ll-reference .ll-ref-answer');
+  assert.equal(await page.locator('.ll-ref-answer').count(), 0);
+  const response = page.waitForResponse(r => r.url().endsWith('/help') && r.request().method() === 'POST');
+  await scope.getByRole('button', { name: expanded ? '展开参考答案' : '查看参考答案', exact: true }).click();
+  const reply = await response;
+  assert.equal(reply.status(), 200);
+  const request = reply.request().postDataJSON();
+  assert.equal(request.partKey, part.id);
+  assert.equal(request.mode, 'answer');
+  const view = await reply.json();
+  assert(view.parts.find(p => p.id === part.id)?.referenceAnswer?.trim());
+  assert.equal(view.state[part.id].solved, false);
+  if (!expanded) assert.equal(view.state[part.id].unlockedSteps, 0);
+  await answer.waitFor();
+  assert((await answer.textContent()).replace('参考答案', '').trim().length > 0);
 }
 
 async function answerCurrentPartWrong(page, partDef) {
@@ -496,6 +516,7 @@ async function checkLessons(context) {
   const cond2Text = await page.locator('[data-extra-conditions]').innerText();
   assert(cond2Text.trim().length > 0, '（2）② 选中后求助前未显示补充条件');
   assert.equal(await page.locator('.ll-explain').count(), 0, '补充条件显示前不应已展开讲解');
+  if (m23View.originalExam) await page.locator('.ll-answer').getByRole('button', { name: '查看参考答案' }).waitFor();
   await selectPartInPlayer(page, m23View, p3.id);
   await page.locator('[data-extra-conditions]').waitFor();
   const cond3Text = await page.locator('[data-extra-conditions]').innerText();
@@ -503,6 +524,20 @@ async function checkLessons(context) {
   const m23Api = await api(userA, 'GET', '/me/lessons/item/' + m23Id);
   assert.equal(m23Api.data.state[p2.id].unlockedSteps, 0, '未求助却已解锁②步骤');
   assert.equal(m23Api.data.state[p3.id].unlockedSteps, 0, '未求助却已解锁③步骤');
+
+  if (m23View.originalExam) {
+    const proof = m23View.parts.find(p => p.id === 'p4');
+    assert.equal(proof?.mode, 'explain-only');
+    await selectPartInPlayer(page, m23View, proof.id);
+    const draft = page.getByRole('textbox', { name: '我的推导（选填）' });
+    await draft.fill('独立查看答案前的草稿');
+    await revealReference(page, proof, false);
+    assert.equal(await draft.inputValue(), '独立查看答案前的草稿');
+    await page.getByRole('button', { name: '展开完整过程' }).click();
+    await page.locator('.ll-explain .ll-say').waitFor();
+    await page.locator('.ll-explain .ll-ref-answer').waitFor();
+    assert.equal(await draft.inputValue(), '独立查看答案前的草稿');
+  }
 
   // 2) 非目标分问拦截、真实错答求助、切主问子项与步位保留、刷新恢复
   const pairs = [];
@@ -644,6 +679,12 @@ async function checkLessons(context) {
   await page.getByRole('button', { name: /逐步看解析|看下一步解析/ }).first().click();
   assert.equal((await helpEp).status(), 200);
   await page.locator('.ll-explain').waitFor();
+  if (explainSample.originalExam) {
+    await page.locator('.ll-explain-only').getByRole('button', { name: '展开完整过程' }).click();
+    await page.locator('.ll-step-btn').nth(ep.totalSteps - 1).waitFor();
+    await revealReference(page, ep, true);
+    await page.locator('.ll-explain .ll-say').waitFor();
+  }
   const apiAfterEp = await api(userA, 'GET', '/me/lessons/item/' + explainSample.id);
   assert.equal(apiAfterEp.data.state[ep.id].solved, false);
   assert(!JSON.stringify(apiAfterEp.data).includes('合成推导草稿'));
