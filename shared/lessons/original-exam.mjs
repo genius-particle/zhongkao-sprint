@@ -92,7 +92,8 @@ export function originalExamIndex({ originals, assets, assetsByRef, sha256Hex, f
       }
       // 此处课片与每张裁片均已逐字节验过摘要。登记还固定了题位、配对关系和阅读顺序。
       const digest = sha256Hex([slot, rawSha256, ...exam.images.map(image => image.sha256)].join('|'));
-      if (!bindings || !Object.hasOwn(bindings, slot) || bindings[slot] !== digest) fail();
+      const expected = digest.match(/.{8}/g).join('-');
+      if (!bindings || !Object.hasOwn(bindings, slot) || bindings[slot] !== expected) fail();
       return { originalExam: { images }, score: row.score, progressKey: sha256Hex(progressKey + '|originalExam|' + JSON.stringify(binding)) };
     },
     finish(lessons, slotIndex) {

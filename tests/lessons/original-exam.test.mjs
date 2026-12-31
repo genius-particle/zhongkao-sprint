@@ -30,18 +30,34 @@ function pack(rows = contents.slice(0, 1), count = 1) {
 
 function syntheticBindings(manifest) {
   return Object.fromEntries(manifest.entries.filter(e => e.originalExam).map(({ slot, sha256: rawHash, originalExam }) =>
-    [slot, sha256([slot, rawHash, ...originalExam.images.map(image => image.sha256)].join('|'))]));
+    [slot, sha256([slot, rawHash, ...originalExam.images.map(image => image.sha256)].join('|')).replace(/(.{8})(?=.)/g, '$1-')]));
 }
 
 test('正式登记逐项覆盖九卷，默认装载和导入均拒绝清单自报的登记', () => {
   assert.deepEqual(Object.keys(registered).sort(), contents.map(row => row.slot).sort());
   assert.equal(new Set(Object.values(registered)).size, 183);
-  for (const digest of Object.values(registered)) assert.match(digest, /^[0-9a-f]{64}$/);
+  for (const digest of Object.values(registered)) {
+    assert.match(digest, /^[0-9a-f]{8}(?:-[0-9a-f]{8}){7}$/);
+    assert.match(digest.replaceAll('-', ''), /^[0-9a-f]{64}$/);
+  }
   const m = pack(contents);
   m.examBindings = syntheticBindings(m);
   m.entries[0].binding = m.examBindings[m.entries[0].slot];
   assert.throws(() => createStagedLessonStore(m), { code: 'E_ORIGINAL_EXAM' });
   assert.throws(() => validateExamPack(m), { code: 'E_ORIGINAL_EXAM' });
+});
+
+test('登记严格匹配八组小写十六进制，拒绝缺少分隔、错位、大小写变化和摘要改动', () => {
+  const m = pack();
+  const slot = m.entries[0].slot;
+  const digest = syntheticBindings(m)[slot];
+  assert.doesNotThrow(() => createStagedLessonStore(m, { [slot]: digest }));
+  for (const value of [
+    digest.replaceAll('-', ''), digest.replace(/(.)-/, '-$1'), digest.toUpperCase(),
+    digest.replace('-', '--'), digest + ' ', (digest[0] === '0' ? '1' : '0') + digest.slice(1),
+  ]) {
+    assert.throws(() => createStagedLessonStore(m, { [slot]: value }), { code: 'E_ORIGINAL_EXAM' });
+  }
 });
 
 test('同卷两项对调课片且保持题号和图不变，运行时和完整包均拒绝', () => {
