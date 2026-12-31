@@ -121,4 +121,75 @@ async function journey(page, { width, height }) {
   }
 }
 
-await withChromium(browser => forEachTabletPage(browser, journey));
+async function checkTrack(page, { width }) {
+  page.setDefaultTimeout(12000);
+  const [invite] = JSON.parse(process.env.STUDY_TEST_INVITES);
+  await page.goto(base + '/login');
+  await page.getByLabel('昵称').fill(invite.nickname);
+  await page.getByLabel('邀请码').fill(invite.invite_code);
+  await page.getByRole('button', { name: '登录', exact: true }).click();
+  await page.waitForURL('**/today');
+
+  const asset = '**/api/me/assets/phys-motion-basic/v2/track.png';
+  let requests = 0;
+  let offline = true;
+  await page.route(asset, route => {
+    requests++;
+    return offline ? route.abort() : route.continue();
+  });
+  await page.goto(base + '/item/phys-motion-basic?part=p1');
+  const fallback = page.getByText(/已显示路线示意图/);
+  await fallback.waitFor();
+  offline = false;
+  const zoom = page.locator('.conditions .zoom > button');
+  await zoom.tap();
+  await page.getByRole('dialog').getByText('直道 60 m').waitFor();
+  await page.keyboard.press('Escape');
+  const second = page.locator('[data-part="p2"]');
+  const saved = page.waitForResponse(r => r.url().endsWith('/phys-motion-basic/events') &&
+    r.request().postDataJSON().part_id === 'p2' && r.ok());
+  await second.tap();
+  await saved;
+  const input = page.getByLabel('数值答案');
+  await input.fill('2.4');
+  assert.equal(requests, 1);
+  assert.ok(await fallback.isVisible());
+  const retry = page.getByRole('button', { name: '重试原图' });
+  assert.ok(await retry.isVisible(), '切问后示意图应提供重试原图按钮');
+
+  const completed = page.locator('.parts small');
+  const before = await completed.innerText();
+  const writes = [];
+  page.on('request', req => {
+    if (/\/(grade|events|position)$/.test(req.url())) writes.push(req.url());
+  });
+  const unchanged = async () => {
+    assert.equal(await input.inputValue(), '2.4');
+    assert.equal(await second.getAttribute('aria-pressed'), 'true');
+    assert.equal(await completed.innerText(), before);
+    assert.deepEqual(writes, []);
+  };
+  offline = true;
+  const failed = page.waitForEvent('requestfailed', req => req.url().endsWith('/track.png'));
+  await retry.press('Enter');
+  await failed;
+  await fallback.waitFor();
+  await retry.waitFor();
+  await unchanged();
+  assert.equal(requests, 2);
+
+  offline = false;
+  const restored = page.waitForResponse(asset);
+  await retry.press('Space');
+  assert.ok((await restored).ok());
+  await fallback.waitFor({ state: 'hidden' });
+  await zoom.locator('image').waitFor();
+  assert.equal(requests, 3);
+  await unchanged();
+  console.log(port, width, '巡线车切问、键盘重试、输入与进度保持通过');
+}
+
+await withChromium(async browser => {
+  if (process.env.STUDY_TEST_INVITES) await forEachTabletPage(browser, checkTrack);
+  await forEachTabletPage(browser, journey);
+});
