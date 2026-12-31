@@ -47,7 +47,7 @@ test('GitHub CI 固定只读检出与 Node 版本，仅信任当前工作区，�
   for (const [before, after] of [
     ['contents: read', 'contents: write'],
     ['persist-credentials: false', 'persist-credentials: true'],
-    ['11bd71901bbe5b1630ceea73d27597364c9af683', 'v4'],
+    ['3d3c42e5aac5ba805825da76410c181273ba90b1', 'v7'],
     ['--frozen-lockfile', '--no-frozen-lockfile'],
     ['budget:check', 'publish'],
   ]) {
@@ -63,7 +63,7 @@ function verifyWorkflow(github, gitea) {
   for (const job of jobs.slice(1)) {
     const steps = job.split('    steps:\n')[1].split('\n');
     assert.deepEqual(steps.slice(0, 5), [
-      '      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2',
+      '      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1',
       '        with:',
       '          persist-credentials: false',
       workspaceStep,
