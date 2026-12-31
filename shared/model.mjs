@@ -12,7 +12,7 @@ const comp = (src) => {
 // overrides：学生拖动造成的坐标覆盖（点的 id → 坐标）。只对作者在 scene 里声明过
 // drag 的点生效，声明检查在 scene-to-jsxgraph 里做——这里不判断合法性，只认账。
 function resolvePoint(def, points, env, overrides) {
-  if (overrides && Object.prototype.hasOwnProperty.call(overrides, def.id)) {
+  if (overrides && Object.hasOwn(overrides, def.id)) {
     const o = overrides[def.id];
     return { x: o.x, y: o.y };
   }
@@ -242,7 +242,7 @@ export const DEVICE_KINDS = new Set(['wire', 'symbol', 'surface', 'box', 'arrow'
  * 判定放在这里而不是 Player 里，是为了让 node 测试能直接问「这道题要不要板」。
  */
 export function needsBoard(model) {
-  return Array.isArray(model && model.scene) && model.scene.length > 0;
+  return Array.isArray(model?.scene) && model.scene.length > 0;
 }
 
 export function rendererOf(model) {

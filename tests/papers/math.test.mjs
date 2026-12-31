@@ -98,7 +98,7 @@ test('H34 题面：选择给选项不给答案，填空标输入，解答按问�
   assert.equal(sym.optionFigs?.length, sym.options.length);
   for (const fig of sym.optionFigs) {
     assert.equal(typeof fig.path, 'string');
-    assert.match(fig.path, /^[MLVHAZ mlvhaz\d,.\-]+$/);
+    assert.match(fig.path, /^[MLVHAZ mlvhaz\d,.-]+$/);
     assert.ok(Array.isArray(fig.labels));
   }
   assert.ok(!('optionFigs' in choice), '无选项图的题不携带该字段');
@@ -327,7 +327,7 @@ test('真实数据：69 个数学题位全部可访问、类型判定正确、�
   const list = call('GET', '/api/me/solve');
   assert.deepEqual(list.data.years.map(y => [y.year, y.count]), [[2026, 23], [2025, 23], [2024, 23]]);
 
-  let counts = { choice: 0, fill: 0, solve: 0 };
+  const counts = { choice: 0, fill: 0, solve: 0 };
   for (const year of [2024, 2025, 2026]) {
     for (let number = 1; number <= 23; number++) {
       const view = call('GET', `/api/me/solve/${year}/${number}`);

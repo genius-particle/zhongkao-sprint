@@ -142,7 +142,7 @@ export function locateStyleColor(offlineText, selector, property, label) {
   // !important 优先级覆盖同理，都按歧义拒绝；color 前景与独立背景互不影响，不误报；
   // 前置且无 !important 的 background-color 会被随后的 background 简写覆盖，不构成歧义。
   if (property === 'background') {
-    const colorDecls = [...body.matchAll(new RegExp('(^|;)[ \\t\\r\\n\\f]*background-color[ \\t\\r\\n\\f]*:[ \\t\\r\\n\\f]*([^;]*)', 'gi'))]
+    const colorDecls = [...body.matchAll(/(^|;)[ \t\r\n\f]*background-color[ \t\r\n\f]*:[ \t\r\n\f]*([^;]*)/gi)]
     for (const item of colorDecls) {
       assert.ok(item.index < decl.index && !/!\s*important/i.test(item[2]),
         label + ' 的 ' + selector + ' 背景色被后置 background-color 或优先级覆盖，判定歧义')

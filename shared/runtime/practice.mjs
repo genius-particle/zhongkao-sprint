@@ -118,7 +118,7 @@ export function createPractice(items, store = new Map(), clock = () => new Date(
     const knowledge = { ...buildKnowledge({ items: allItems, events,
       paperEvidence: paperEvidenceOf(user), browsed: [...browsedOf(user)] }),
       lessons: store.get('lessons/' + user) ?? {} };
-    const goal = (store.get('goal/' + user) ?? {})[date] ?? null;
+    const goal = store.get('goal/' + user)?.[date] ?? null;
     // A01–A05 学档聚合只算一次：三科年卷判分/自评的学习日与 streak 作为唯一口径回传反馈，
     // 避免两处各算一套（浏览、时长、标记不计；自评与旧成绩不进当版掌握与预算达标）。
     const archive = buildArchive({ tasks, drills, events, date, ...(user && {
@@ -247,7 +247,7 @@ export function createPractice(items, store = new Map(), clock = () => new Date(
     const rows = history();
     const attempt = rows.findLast(e => e.result);
     if (!attempt && extras.includes(item)) return null;
-    if (mode === 'step' ? !attempt || attempt.grading !== 'server' || attempt.id !== attemptId ||
+    if (mode === 'step' ? attempt?.grading !== 'server' || attempt.id !== attemptId ||
       attempt.version !== undefined && attempt.version !== item.v : attempt || attemptId !== undefined) return null;
     const prior = rows.at(-1);
     if (prior?.kind === mode) return prior.explanation ?? { source: 'standard', steps: explain(part ?? item, mode) };

@@ -85,7 +85,7 @@ export function collect(spec) {
   for (const el of document.querySelectorAll('body > header a, main a.back, article button, article label, article input[type=text], article summary')) {
     if (!visible(el)) continue;
     const rect = el.getBoundingClientRect();
-    const name = el.getAttribute('aria-label') || el.innerText.trim().slice(0, 16);
+    const name = el.getAttribute('aria-label') || el.outerText.trim().slice(0, 16);
     for (const other of boxes) {
       if (rect.left < other.rect.right && rect.right > other.rect.left &&
           rect.top < other.rect.bottom && rect.bottom > other.rect.top) issues.push(name + ' 与 ' + other.name + ' 触控区域重叠');
@@ -146,7 +146,7 @@ async function journey(page, base, width, height, failures) {
         el.scrollIntoView({ block: 'center', behavior: 'instant' });
         const rect = el.getBoundingClientRect();
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        if (!el.contains(hit)) issues.push('触控中心被遮挡 ' + (el.getAttribute('aria-label') || el.innerText.trim()));
+        if (!el.contains(hit)) issues.push('触控中心被遮挡 ' + (el.getAttribute('aria-label') || el.outerText.trim()));
       }
       window.scrollTo({ top: y, behavior: 'instant' });
       return issues;
@@ -177,7 +177,7 @@ async function journey(page, base, width, height, failures) {
   const keyboard = page.locator('.answer-input details');
   const toggle = keyboard.locator('summary');
   const visibleKeys = () => keyboard.locator('button').evaluateAll(keys =>
-    keys.filter(key => key.checkVisibility({ visibilityProperty: true })).map(key => key.innerText.trim()));
+    keys.filter(key => key.checkVisibility({ visibilityProperty: true })).map(key => key.outerText.trim()));
   assert.deepEqual(await visibleKeys(), []);
   await toggle.tap();
   assert.ok(await keyboard.evaluate(el => el.open));

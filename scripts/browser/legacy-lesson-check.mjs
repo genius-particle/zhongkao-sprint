@@ -130,14 +130,14 @@ async function enterViaRealPaper(page, spec) {
     if (label === 'math') {
     const link = page.locator(`.mp-slots a[href="${itemHrefPrefix}${year}/${num}"]`);
     await link.first().waitFor();
-    const listText = await page.evaluate(() => document.body.innerText);
+    const listText = await page.locator('body').innerText();
     assert(listText.includes('旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 年卷列表来源文案应为“旧版题面与解析”');
     await link.first().click();
   } else {
     await page.locator('.science-slots a').first().waitFor();
     const link = page.locator(`.science-slots a[href="${itemHrefPrefix}${year}-${num}"]`);
     assert.equal(await link.count(), 1, label + ' 卷面上该题位链接必须存在且唯一');
-    const listText = await page.evaluate(() => document.body.innerText);
+    const listText = await page.locator('body').innerText();
     assert(listText.includes('旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 年卷列表来源文案应为“旧版题面与解析”');
     await link.click();
   }
@@ -298,7 +298,7 @@ async function assertContrastHover(page, loc, label) {
       return [255, 255, 255];
     };
     const lum = rgb => {
-      const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
       return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
     };
     const fg = parseRgb(getComputedStyle(el).color), bg = bgOf(el);
@@ -403,7 +403,7 @@ async function checkLessons(context) {
     assert.equal((await root.locator('.ll-badge').first().innerText()).trim(), '真题研习', spec.label + ' 原解析来源短标应为统一“真题研习”');
     assert.equal(await root.locator('[data-current-ask]').count(), 1);
     // 原解析页不得同时宣称“原卷题面未收录/练习与讲解均为自编/本卷使用原创练习”
-    const pageText = await page.evaluate(() => document.body.innerText);
+    const pageText = await page.locator('body').innerText();
     assert(!pageText.includes('原卷题面未收录'), spec.label + ' 原解析页仍出现“原卷题面未收录”矛盾提示');
     assert(!pageText.includes('练习与讲解均为自编'), spec.label + ' 原解析页仍出现“均为自编”矛盾提示');
     assert(!pageText.includes('本卷使用原创练习'), spec.label + ' 原解析页仍出现“本卷使用原创练习”矛盾提示');
@@ -461,7 +461,7 @@ async function checkLessons(context) {
   await link23.first().click();
   await page.locator('[data-testid="legacy-lesson"]').waitFor();
   assert.equal(new URL(page.url()).pathname, '/solve/2026/23');
-  const m23Text = await page.evaluate(() => document.body.innerText);
+  const m23Text = await page.locator('body').innerText();
   assert(!m23Text.includes('原卷题面未收录') && !m23Text.includes('练习与讲解均为自编'), '2026/23 真题页出现自编/未收录矛盾声明');
   const m23View = views.get(m23Id);
   const p2 = m23View.parts.find(p => p.label === '（2）②');
@@ -593,7 +593,7 @@ async function checkLessons(context) {
     };
     return { tab: within(tab), subs: within(subs) };
   });
-  assert(c13NavIn && c13NavIn.tab && c13NavIn.subs, '切到（3）后主问标签与子项 chips 未同时落在视窗内');
+  assert(c13NavIn?.tab && c13NavIn.subs, '切到（3）后主问标签与子项 chips 未同时落在视窗内');
   await snap(page, '1220x814-c13-hierarchy.png', screens);
 
   // 5) 非提交讲解单元：真实进入对应分问核对不造作答
@@ -891,10 +891,10 @@ async function checkLessons(context) {
   assert.equal(await backLink.count(), 1, '驾驶舱年卷抽屉应有唯一“进入逐题作答”入口');
   const backH = await backLink.evaluate(el => el.getBoundingClientRect().height);
   assert(backH >= 43.5, '驾驶舱“进入逐题作答”触控高度不足 44px：' + backH);
-  const previewBefore = await page.evaluate(() => Boolean((history.state ?? {}).previewPaper));
+  const previewBefore = await page.evaluate(() => Boolean(history.state?.previewPaper));
   await backLink.click();
   await page.waitForURL(u => u.pathname === '/solve/chem/2026');
-  const previewAfter = await page.evaluate(() => Boolean((history.state ?? {}).previewPaper));
+  const previewAfter = await page.evaluate(() => Boolean(history.state?.previewPaper));
   assert(previewBefore && !previewAfter, '“进入逐题作答”应把 history.state.previewPaper 由真转假');
   const chemYearView = await api(userA, 'GET', '/me/solve/chem/2026');
   assert.equal(chemYearView.status, 200);
@@ -1057,7 +1057,7 @@ async function checkLessons(context) {
       return [255, 255, 255];
     };
     const lum = rgb => {
-      const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
       return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
     };
     const fg = parseRgb(cs.color), bg = bgOf(el);

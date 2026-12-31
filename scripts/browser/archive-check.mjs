@@ -278,7 +278,7 @@ await withChromium(async browser => {
       await selfFocus.getByRole('button', { name: '订正后重新自评：我答对了' }).click();
       await page.waitForFunction(() => {
         const el = document.querySelector('[data-archive-focus="true"]');
-        return el && el.textContent.replace(/\s+/g, '').includes('我的自评答对了');
+        return el?.textContent.replace(/\s+/g, '').includes('我的自评答对了');
       });
       const q16After = await getJson('me/solve/2024/16', user1);
       assert.equal(q16After.parts.find(p => p.n === 2).self, true);
@@ -405,14 +405,14 @@ await withChromium(async browser => {
       assert.equal((await getJson('me/knowledge/mt_7a_ch1_010', user1)).id, 'mt_7a_ch1_010');
       await page.waitForFunction(name => {
         const first = document.querySelector('[data-testid="archive-point-events"] li');
-        return first && first.textContent.includes(name) && first.querySelector('a[href="/knowledge/mt_7a_ch1_010"]');
+        return first?.textContent.includes(name) && first.querySelector('a[href="/knowledge/mt_7a_ch1_010"]');
       }, movedName);
       assert.ok((await classesRoot.innerText()).includes('不代表已掌握'));
       await markForm.locator('select[aria-label="手动标记状态"]').selectOption('none');
       await markForm.getByRole('button', { name: '保存标记' }).click();
       await page.waitForFunction(() => {
         const form = document.querySelector('.archive-mark-form [role="status"]');
-        return form && form.textContent.includes('已更新');
+        return form?.textContent.includes('已更新');
       });
       const afterNone = await getJson('me/archive', user1);
       await waitForClassification('none');

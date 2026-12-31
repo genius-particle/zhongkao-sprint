@@ -27,10 +27,11 @@ article .read-only p { margin-bottom: 16px }
 .picture-choice { display: flex; gap: 8px; margin-block: 6px; align-items: center }
 .picture-choice label { margin: 0; min-height: 48px }
 .picture-choice .zoom { width: 48px; flex-shrink: 0 }
-.picture-choice .zoom svg { height: 38px }
+.picture-choice .zoom > button svg { height: 38px }
+.zoom > button .bank-graph { max-width: min(100%, 300px); height: auto }
 .zoom dialog { width: min(92vw, 760px); border: 0; border-radius: 16px; padding: 20px; text-align: center; color: #174436 }
 .zoom dialog::backdrop { background: #0a2326ad }
-.zoom dialog svg { max-width: 100% !important; max-height: 65vh; margin: 12px auto; height: 52vh !important }
+.zoom dialog svg { max-width: 100%; max-height: 65vh; margin: 12px auto; height: 52vh }
 .graph-question .zoom { grid-column: 1; grid-row: 3 }
 .graph-question .zoom > button { background: transparent }
 .graph-question .zoom > button svg { max-height: 215px; margin-top: 0 }

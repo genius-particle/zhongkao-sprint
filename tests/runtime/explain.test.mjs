@@ -99,7 +99,10 @@ test('限额用尽即拒绝生成，用量钩子只随真实调用记录', async
 test('provider 随可信请求传给生成器，超时同样计入限额', { timeout: 2000 }, async () => {
   const seen = [];
   const explain = createExplainer({ enabled: true, provider: 'local-fixture', limit: 2,
-    generate: input => (seen.push(input), new Promise(() => {})), timeoutMs: 5 });
+    generate: input => {
+      seen.push(input);
+      return new Promise(() => {});
+    }, timeoutMs: 5 });
   assert.deepEqual(await explain(hint), first);
   assert.deepEqual(await explain(step), standard);
   assert.deepEqual(await explain(hint), first);

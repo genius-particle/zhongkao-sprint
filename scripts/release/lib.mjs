@@ -188,7 +188,7 @@ export function scanStem(stem) {
 function serializeShard(value) {
   const formulas = new Map();
   JSON.stringify(value, (_, text) => {
-    if (typeof text === 'string' && /\$|\\[(\[]/.test(text)) {
+    if (typeof text === 'string' && /\$|\\[([]/.test(text)) {
       for (const part of notation(text)) {
         if (part.html) formulas.set(JSON.stringify([part.text, part.block]), part);
       }
@@ -325,7 +325,7 @@ export function validateManifestPath(path) {
   const slash = path.indexOf('/');
   const dir = slash < 0 ? '' : path.slice(0, slash);
   const rule = PATH_RULES.find(([name]) => name === dir);
-  if (!rule || !rule[1].test(path.slice(slash + 1))) {
+  if (!rule?.[1].test(path.slice(slash + 1))) {
     fail('E_WHITELIST', '清单路径不在白名单：' + path);
   }
   return path;

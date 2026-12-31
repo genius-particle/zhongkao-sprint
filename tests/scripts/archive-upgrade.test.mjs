@@ -707,12 +707,12 @@ test('A07 快照仅有效 v1 按 created_at 真时序投影且不改写原文；
     ],
   }, s);
   assert.equal(s.get('profile/__proto__').payload, pB); // 时序取 B 且原文不改写
-  assert.equal(Object.getPrototypeOf(s.get('states/__proto__').points), Object.prototype);
-  assert.equal(Object.hasOwn(s.get('states/__proto__').points, '__proto__'), true);
-  assert.equal(s.get('states/__proto__').points.__proto__.state, 'learning');
+  const points = s.get('states/__proto__').points;
+  assert.equal(Object.getPrototypeOf(points), Object.prototype);
+  assert.equal(Object.getOwnPropertyDescriptor(points, '__proto__').value.state, 'learning');
   assert.equal(summary.imported.attemptTopics, 3);
   assert.equal(summary.totals.attemptTopics, 3);
-  assert.equal(summary.perUser.__proto__.attemptTopics, 3);
+  assert.equal(Object.getOwnPropertyDescriptor(summary.perUser, '__proto__').value.attemptTopics, 3);
 });
 
 test('A07 meta 随失败回滚、回滚失败显式报错、主键冲突整批拒写、SQLite SAVEPOINT 原子回滚', () => {
