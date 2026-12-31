@@ -1,6 +1,6 @@
 // 旧 Item v2 解析的共享装载核心：纯数据接口，不读文件系统、不默认读旧库路径、不访问网络。
-// 调用方须显式离线传入原始字节与逐件可信期望 SHA-256；原件不进 bank/content-v2/drills，
-// 不进入公开发布收集与导出，不按题号迁移任何历史成绩，客户端在服务端判解锁前拿不到答案与步骤。
+// 调用方传入原始字节和逐件核准的 SHA-256。已登记的真题包及 PDF 随仓库分发。
+// 运行时课片记录不并入原创题库（bank/content-v2/drills），不按题号迁移历史成绩。答案与步骤由服务端解锁后下发。
 import { createHash } from 'node:crypto';
 import { handlesOf } from '../board.mjs';
 import { needsBoard, rendererOf } from '../model.mjs';
