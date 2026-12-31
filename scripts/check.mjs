@@ -83,6 +83,7 @@ export const files = new Set([
   'shared/notation.mjs', 'tests/shared/notation.test.mjs',
   'shared/runtime/item-assets.mjs', 'shared/lessons/legacy-lessons.mjs', 'tests/lessons/legacy-lessons.test.mjs', 'shared/lessons/lesson-wiring.mjs',
   'shared/lessons/legacy-math.mjs', 'shared/lessons/legacy-grade.mjs', 'shared/lessons/legacy-units.mjs',
+  'shared/lessons/original-exam.mjs', 'scripts/import-exams.mjs', 'tests/lessons/original-exam.test.mjs',
   'shared/lessons/legacy-question.mjs', 'shared/lessons/legacy-boards.mjs',
   'scripts/legacy-quality.mjs', 'tests/lessons/legacy-quality.test.mjs',
   'scripts/lib/legacy-quality-item.mjs', 'scripts/lib/legacy-quality-rules.mjs',

@@ -52,6 +52,13 @@ for (const s of activeList) {
   assert.equal(r.status, 200, '活跃件锁定视图非 200：' + s.id);
   assert.match(r.headers.get('cache-control') || '', /no-store/);
   assert.equal(r.data.parts.some(p => 'steps' in p || p.stepsUnlocked || 'referenceAnswer' in p), false, '初始锁定件泄步骤：' + s.id);
+  assert.equal(s.originalExam, r.data.originalExam ? true : undefined, '清单与单题原卷标记不一致');
+  if (s.originalExam) {
+    const { images } = r.data.originalExam;
+    assert(images.length >= 1 && images.length <= 12);
+    assert(images.every(image => /^ra-[0-9a-f]{24}$/.test(image.assetRef) && image.width > 0 && image.height > 0));
+    assert(!JSON.stringify(r.data.originalExam).includes('paperSha256'));
+  }
   views.set(s.id, r.data);
 }
 
@@ -130,15 +137,17 @@ async function enterViaRealPaper(page, spec) {
     if (label === 'math') {
     const link = page.locator(`.mp-slots a[href="${itemHrefPrefix}${year}/${num}"]`);
     await link.first().waitFor();
-    const listText = await page.locator('body').innerText();
-    assert(listText.includes('旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 年卷列表来源文案应为“旧版题面与解析”');
+    const listText = await link.innerText();
+    assert(listText.includes(sample.originalExam ? '真题 · 配套解析' : '旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 题位标记与来源不一致');
+    if (sample.originalExam) assert.doesNotMatch(listText, /样例|已答|未作答/);
     await link.first().click();
   } else {
     await page.locator('.science-slots a').first().waitFor();
     const link = page.locator(`.science-slots a[href="${itemHrefPrefix}${year}-${num}"]`);
     assert.equal(await link.count(), 1, label + ' 卷面上该题位链接必须存在且唯一');
-    const listText = await page.locator('body').innerText();
-    assert(listText.includes('旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 年卷列表来源文案应为“旧版题面与解析”');
+    const listText = await link.innerText();
+    assert(listText.includes(sample.originalExam ? '真题 · 配套解析' : '旧版题面与解析') && !listText.includes('原题与旧解析'), label + ' 题位标记与来源不一致');
+    if (sample.originalExam) assert.doesNotMatch(listText, /样例|已答|未作答/);
     await link.click();
   }
 
@@ -402,6 +411,19 @@ async function checkLessons(context) {
     const root = page.locator('[data-testid="legacy-lesson"]');
     assert.equal((await root.locator('.ll-badge').first().innerText()).trim(), '真题研习', spec.label + ' 原解析来源短标应为统一“真题研习”');
     assert.equal(await root.locator('[data-current-ask]').count(), 1);
+    if (spec.sample.originalExam) {
+      const sheets = root.locator('.ll-exam-sheet');
+      assert.equal(await sheets.count(), spec.sample.originalExam.images.length);
+      await sheets.first().locator('.zoom > button img').waitFor();
+      await sheets.first().locator('.zoom > button').click();
+      const dialog = sheets.first().locator('dialog[open]');
+      await dialog.locator('img').evaluate(img => img.decode());
+      assert(await dialog.evaluate(el => el.scrollWidth > el.clientWidth));
+      await dialog.getByRole('button', { name: '关闭大图' }).click();
+      assert.equal(await root.locator('.ll-practice-stem[open]').count(), 0);
+      await root.getByRole('button', { name: /去做分问/ }).click();
+      assert.equal(await root.locator('.ll-practice-title:focus').count(), 1);
+    } else assert.equal(await root.locator('.ll-exam').count(), 0);
     // 原解析页不得同时宣称“原卷题面未收录/练习与讲解均为自编/本卷使用原创练习”
     const pageText = await page.locator('body').innerText();
     assert(!pageText.includes('原卷题面未收录'), spec.label + ' 原解析页仍出现“原卷题面未收录”矛盾提示');
@@ -433,7 +455,7 @@ async function checkLessons(context) {
       const legacyNote = page.locator('.mp-paper > [data-lesson-source-note="legacy"]');
       assert.equal(await legacyNote.count(), 1, '数学原解析页应显示来源说明');
       assert.equal(await legacyNote.isVisible(), true, '数学原解析页来源说明不可见');
-      assert.equal((await legacyNote.innerText()).trim(), '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '数学原解析页来源说明文案不精确');
+      assert.equal((await legacyNote.innerText()).trim(), spec.sample.originalExam ? '先看原卷题面，再做配套练习。自编样例另行记录。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '数学原解析页来源说明文案不精确');
       assert.equal(await legacyNote.evaluate(el => el.nextElementSibling?.matches('[data-testid="legacy-lesson"]') === true), true, '来源说明应为 legacy-lesson 的兄弟节点');
       assert.equal(await root.locator('[data-lesson-source-note]').count(), 0, '来源说明不应嵌套在 legacy-lesson 内');
     }
@@ -755,12 +777,14 @@ async function checkLessons(context) {
   for (const s of activeList) {
     const badge = yearBadgeBySlot.get(s.slot);
     assert(badge, '年卷索引缺该题位徽标：' + s.slot);
+    assert.equal(badge.originalExam, s.originalExam, '年卷标记与清单不一致');
     assert.equal(badge.id, s.id, '年卷索引徽标标识与清单不一致：' + s.slot);
     assert.equal(badge.sourceShort, s.sourceShort, '年卷索引徽标来源与清单不一致：' + s.slot);
     assert.equal(badge.exactTranscript, s.exactTranscript, '年卷索引徽标照录状态与清单不一致：' + s.slot);
     assert.deepEqual(badge.flagLabels, s.flagLabels, '年卷索引徽标溯源标记与清单不一致：' + s.slot);
     const slotRes = await api(userA, 'GET', '/me/lessons/slot/' + s.slot);
     assert.equal(slotRes.status, 200, '单题徽标查询非 200：' + s.slot);
+    assert.equal(slotRes.data.originalExam, s.originalExam, '单题原卷标记与清单不一致');
     assert.equal(slotRes.data.id, s.id, '单题徽标标识与清单不一致：' + s.slot);
     assert.equal(slotRes.data.sourceShort, s.sourceShort, '单题徽标来源与清单不一致：' + s.slot);
     assert.equal(slotRes.data.exactTranscript, s.exactTranscript, '单题徽标照录状态与清单不一致：' + s.slot);
@@ -815,12 +839,12 @@ async function checkLessons(context) {
     const s8Link = page.locator('.mp-slots li#q8[data-has-legacy="1"] a[href="/solve/2024/8"]');
     await s8Link.first().waitFor();
     assert.equal(await s8Link.count(), 1, '183 模式第 8 题位应带原解析徽标且链接唯一');
-    assert((await s8Link.first().innerText()).includes('旧版题面与解析'), '183 模式第 8 题列表应标注旧版题面与解析');
+    assert((await s8Link.first().innerText()).includes(m8Badge.originalExam ? '真题 · 配套解析' : '旧版题面与解析'), '183 模式第 8 题列表应标注旧版题面与解析');
     await s8Link.first().click();
     await page.waitForURL(u => u.pathname === '/solve/2024/8');
     const legacyNote8 = page.locator('.mp-paper > [data-lesson-source-note="legacy"]');
     await legacyNote8.waitFor();
-    assert.equal((await legacyNote8.innerText()).trim(), '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '恢复后第 8 题来源说明文案不精确');
+    assert.equal((await legacyNote8.innerText()).trim(), m8Badge.originalExam ? '先看原卷题面，再做配套练习。自编样例另行记录。' : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。', '恢复后第 8 题来源说明文案不精确');
     const legacyRoot8 = page.locator('[data-testid="legacy-lesson"]');
     await legacyRoot8.waitFor();
     assert.equal(await legacyRoot8.getAttribute('data-lesson-id'), m8Id, '恢复后第 8 题旧解析标识与清单不一致');
@@ -875,7 +899,7 @@ async function checkLessons(context) {
   await page.locator('.exam-doc').waitFor();
   const chemSlotSec = page.locator('.exam-slot', { has: page.locator('b', { hasText: /^第 1 题$/ }) });
   assert.equal(await chemSlotSec.count(), 1, '化学 2026 卷面第 1 题 section 唯一');
-  assert.equal((await chemSlotSec.locator('> button > span').innerText()).trim(), '含原解析',
+  assert.equal((await chemSlotSec.locator('> button > span').innerText()).trim(), chemLesson.originalExam ? '真题 · 配套解析' : '含原解析',
     '有原解析无样例题位按钮应中性标注“含原解析”，不得把样例名当原题标题');
   await assertDrawerButtonsFit(page);
   await chemSlotSec.locator('> button').click();
@@ -947,7 +971,7 @@ async function checkLessons(context) {
   } else {
     assert(m8Slot.legacyLesson?.id, '183 模式驾驶舱第 8 题位应带原解析徽标');
     assert(m8Slot.sample, '183 模式数学 2024/8 应有自编样例');
-    assert.equal(m8BtnText, '含原解析 · 可切换样例', '全档题位按钮应中性标注原解析可切换样例，不得显示样例名');
+    assert.equal(m8BtnText, m8Badge.originalExam ? '真题 · 配套解析' : '含原解析 · 可切换样例', '全档题位按钮应中性标注原解析可切换样例，不得显示样例名');
   }
   await assertDrawerButtonsFit(page);
   if (mountedMode === '182') {
@@ -996,7 +1020,9 @@ async function checkLessons(context) {
 
   // 7) 资产图鉴权渲染：naturalWidth > 0 且页面零 401
   await openLessonById(page, assetSample.id);
-  await page.locator('.ll-img[data-asset-status="ready"]').first().waitFor();
+  await page.locator('.ll-figure .ll-img[data-asset-status="ready"]').first().waitFor();
+  await page.waitForFunction(() => !document.querySelector('[data-asset-status="loading"]'));
+  await page.locator('.ll-img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   const imgOk = await page.evaluate(() => [...document.querySelectorAll('.ll-img')].every(img => img.complete && img.naturalWidth > 0));
   assert(imgOk, '题图 naturalWidth 未大于 0（裂图）');
   assert.equal(await page.locator('[data-asset-status="unauthorized"]').count(), 0);

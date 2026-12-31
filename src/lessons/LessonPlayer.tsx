@@ -2,7 +2,7 @@ import { subjectNames } from '../subject'
 import { keyed } from '../keyed'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Formula } from '../Formula'
-import { FigureBlock } from './LessonMedia'
+import { AuthAssetImg, FigureBlock } from './LessonMedia'
 import { InteractiveBoard } from './InteractiveBoard'
 import { StepBoard } from './StepBoard'
 import { hasSuggestion } from './suggestion'
@@ -141,6 +141,8 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
   const localSteps = useRef<Record<string, number>>(
     Object.fromEntries(Object.entries(view.positions ?? {}).map(([k, v]) => [k, v.step])))
   const groupMemory = useRef<Record<string, string>>({})
+  const examRef = useRef<HTMLDivElement>(null)
+  const practiceRef = useRef<HTMLHeadingElement>(null)
   const stemRef = useRef<HTMLDivElement>(null)
   const answerRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLElement>(null)
@@ -233,6 +235,8 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
   const slotTitle = slotInfo
     ? `${slotInfo[2]} 年${SUBJECT_NAME[slotInfo[1]]} · 第 ${Number(slotInfo[3])} 题`
     : (view.source.exam || view.title)
+  const exam = view.originalExam
+  const points = score ?? view.score
   const sourceShort = '真题研习'
   const stepList = cur.steps ?? []
   const hasSteps = cur.totalSteps > 0
@@ -355,9 +359,24 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
       <span className="ll-badge">{sourceShort}</span>
       {view.flagLabels.map(f => <span key={f} className="ll-badge ll-badge-flag">{f}</span>)}
       <span className="ll-slot-name">{slotTitle}</span>
-      {score && <span> · {score} 分</span>}
+      {points && <span> · {points} 分</span>}
       <span className="ll-cur"> · 当前：{cur.unitLabel}{view.isSingle ? '' : `（${cur.stepLabel}）`}</span>
     </div>
+    {exam ? <>
+      <div className="ll-exam" ref={examRef}>
+        <div className="ll-exam-bar">
+          <strong>原卷题面</strong>
+          <span>点图放大{exam.images.length > 1 && ' · 共 ' + exam.images.length + ' 张'}</span>
+          <button type="button" className="ll-btn" onClick={() => practiceRef.current?.focus()}>去做分问 ↓</button>
+        </div>
+        {exam.images.map(image => <div className="ll-exam-sheet" key={image.assetRef}
+          style={{ aspectRatio: image.width + ' / ' + image.height }}>
+          <AuthAssetImg assetRef={image.assetRef} alt={image.alt} userId={userId}/>
+        </div>)}
+      </div>
+      <h3 className="ll-practice-title" tabIndex={-1} ref={practiceRef}>配套练习与解析</h3>
+      <p className="ll-meta">下方练习可能拆问或改写，请按各分问的条件作答。答案与讲解对应配套练习。</p>
+    </> : <p className="ll-meta">仅有配套解析，未挂载原卷题面。以下练习可能拆问或改写。</p>}
     <p className="ll-statusline" data-testid="lesson-statusline">
       {view.requiredCount > 0 && <>已答对 {view.doneCount}/{view.requiredCount} · </>}
       {Boolean(view.manualReviewCount) && <>开放作答 {view.pendingCount}/{view.manualReviewCount} 待核</>}
@@ -373,16 +392,19 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
           : ''} · 修订 {view.sourceSha256.slice(0, 8)}
         {view.exactTranscript === false && <span className="ll-flag-note"> · 非精确照录（{view.flagLabels.join('、')}）</span>}
       </p>
-      <p className="ll-meta" data-source-detail="1">本页为本地旧解析，题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
+      <p className="ll-meta" data-source-detail="1">本地配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
     </details>
 
     <div className="ll-source-actions">
-      <button type="button" className="ll-btn" onClick={() => stemRef.current?.scrollIntoView({ block: 'start' })}>看题干</button>
+      <button type="button" className="ll-btn" onClick={() => (examRef.current ?? stemRef.current)?.scrollIntoView({ block: 'start' })}>{exam ? '看原题' : '看题干'}</button>
       {allowSample && <button type="button" className="ll-btn" onClick={() => onShowSample?.()}>查看本机自编样例（单独入口）</button>}
     </div>
 
     <div className="ll-stem" ref={stemRef}>
-      <div className="ll-stem-text"><Formula text={view.stem.text}/></div>
+      {exam ? <details className="ll-practice-stem">
+        <summary>查看配套练习题干</summary>
+        <div className="ll-stem-text"><Formula text={view.stem.text}/></div>
+      </details> : <div className="ll-stem-text"><Formula text={view.stem.text}/></div>}
       {stemFigures.length > 0 && <div className="ll-figs">
         {stemFigures.map(f => <FigureBlock key={f.id} fig={f} userId={userId}/>)}
       </div>}
@@ -526,7 +548,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     {explaining && curState && <section className="ll-explain" aria-label="当前分问讲解">
       <div className="ll-row ll-explain-bar">
         <b>本单元讲解（已解锁 {curState.unlockedSteps}/{cur.totalSteps} 步）</b>
-        <button type="button" className="ll-btn" onClick={() => stemRef.current?.scrollIntoView({ block: 'start' })}>看题干</button>
+        <button type="button" className="ll-btn" onClick={() => (examRef.current ?? stemRef.current)?.scrollIntoView({ block: 'start' })}>{exam ? '看原题' : '看题干'}</button>
         <button type="button" className="ll-btn" disabled={busy} onClick={() => {
           const y = window.scrollY
           setShowExplain(false)

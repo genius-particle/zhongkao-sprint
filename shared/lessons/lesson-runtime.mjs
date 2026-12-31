@@ -272,7 +272,7 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
     slotBadge(slot) {
       const s = this.slotSummary(slot);
       if (!s) return null;
-      return { id: s.id, sourceShort: s.sourceShort, exactTranscript: s.exactTranscript, flagLabels: s.flagLabels };
+      return { id: s.id, ...(s.originalExam ? { originalExam: true } : {}), sourceShort: s.sourceShort, exactTranscript: s.exactTranscript, flagLabels: s.flagLabels };
     },
     listSummaries() {
       return enabled ? lessons.listActiveSummaries() : [];

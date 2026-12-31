@@ -307,7 +307,7 @@ function chunk(type, payload) {
   const b = Buffer.concat([Buffer.from(type), payload])
   return Buffer.concat([int(payload.length), b, int(crc32(b))])
 }
-function png(c) {
+export function png(c) {
   const head = Buffer.concat([int(288), int(298), Buffer.from([8, 0, 0, 0, 0])])
   const rows = Array.from({ length: 298 }, (_, i) =>
     Buffer.concat([Buffer.from([0]), Buffer.alloc(288, i % 60 < 4 ? c : 246)]),

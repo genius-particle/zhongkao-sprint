@@ -92,6 +92,7 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
     return view;
   });
   return {
+    ...(r.originalExam ? { originalExam: clone(r.originalExam), score: r.score } : {}),
     v: 2, id: r.id, subject: r.subject, title: r.title, slot: r.slot, progressKey: r.progressKey,
     scope: PRIVATE_LESSON_SCOPE, exportable: false, isSingle: parts.length === 1,
     groups: groupUnits(units),

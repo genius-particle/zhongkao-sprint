@@ -118,7 +118,7 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
     <p>该题的旧解析暂时未能读取。</p>
     <button type="button" className="ll-btn" onClick={() => window.location.reload()}>重新加载</button>
   </section>
-  if (!view) return <p role="status">正在读取原题解析…</p>
+  if (!view) return <p role="status">正在读取题目与解析…</p>
 
   async function openBuiltInSample() {
     if (onShowSample) { onShowSample(); return }

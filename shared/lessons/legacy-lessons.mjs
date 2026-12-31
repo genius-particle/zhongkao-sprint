@@ -4,6 +4,7 @@
 import { createHash } from 'node:crypto';
 import { handlesOf } from '../board.mjs';
 import { needsBoard, rendererOf } from '../model.mjs';
+import { originalExamIndex } from './original-exam.mjs';
 import { validWiring } from './lesson-wiring.mjs';
 import { PRIVATE_LESSON_SCOPE, clone, isPlainObject, unitsOf, answerSpecOf, effectiveModel, stepsOf, groupUnits } from './legacy-units.mjs';
 import { exactRationalTargetParts } from './legacy-math.mjs';
@@ -274,7 +275,7 @@ function attachSupplementalFigures(item, units, entries, assetRefsByKey, assetsB
   return { figures, progressKey: sha256Hex(progressKey + '|supplementalFigures|' + JSON.stringify(metadata)) };
 }
 
-export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, supplementalFiguresById = {}, assets = {}, attributionById = {}, policy = {} } = {}) {
+export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, supplementalFiguresById = {}, originalExamById = {}, assets = {}, attributionById = {}, policy = {} } = {}) {
   if (!isPlainObject(expectedSha256)) throw new LessonImportError('E_SHA_MISSING', '缺少期望 SHA 映射');
   if (!isPlainObject(supplementalFiguresById) || Object.keys(supplementalFiguresById).some(id => !Object.hasOwn(rawById, id))) {
     throw new LessonImportError('E_SUPPLEMENTAL_FIGURE', '补图映射或目标题目无效');
@@ -308,8 +309,12 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
     return info;
   }
 
+  const fail = () => { throw new LessonImportError('E_ORIGINAL_EXAM', '原卷题面、图片或题位绑定无效'); };
+  if (!isPlainObject(originalExamById)) fail();
+  const exams = originalExamIndex({ originals: originalExamById, assets: assets ?? {}, assetsByRef, fail });
   for (const [rawKey, rawBytes] of Object.entries(assets || {})) {
     const cleanKey = rawKey.replace(/^\.\//, '');
+    if (cleanKey.startsWith('content/assets/exam-')) continue;
     const buf = toBytes(rawBytes);
     registerAsset(cleanKey, buf, rawKey);
   }
@@ -338,6 +343,7 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
       throw new LessonImportError('E_SCHEMA', '分问或整题缺少有效 model/answer：' + id);
     }
     const slot = slotOf(slotById, id);
+    if (item.stem.figures?.some?.(fig => typeof fig?.src === 'string' && fig.src.startsWith('content/assets/exam-'))) fail();
     // 独立署名登记：声明在场的条目逐字绑定校验；仅在原件缺作者时补充署名并带标记，
     // 错配或损坏的显式值在此拒绝，错误信息为固定文案不回显未信任内容。
     let attributionAuthor;
@@ -352,6 +358,8 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
     }
     const history = isPlainObject(historyById?.[id]) ? deepFreeze(clone(historyById[id])) : null;
     const supplements = Object.hasOwn(supplementalFiguresById, id) ? supplementalFiguresById[id] : [];
+    if (Object.hasOwn(originalExamById, id) && (typeof item.source.exam !== 'string'
+        || !item.source.exam.trim() || /^(原创|构造样例|自编样例)$/.test(item.source.exam.trim()))) fail();
     const excludedMeta = Object.hasOwn(pol.excluded, id) ? pol.excluded[id] : null;
     if ((!Array.isArray(supplements) || supplements.length) &&
         (excludedMeta || item.source.exam === '构造样例' || Object.hasOwn(pol.historyOnly, id))) {
@@ -414,7 +422,8 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
     }
     const record = Object.freeze({
       wiring,
-      id, sha256, progressKey: supplemental.progressKey, condByPart: extra.byPart, supplementalFigures: supplemental.figures,
+      id, sha256, ...exams.attach(id, slot, lessonSubjectSlotOf(item.subject), supplemental.progressKey, history?.originalId),
+      condByPart: extra.byPart, supplementalFigures: supplemental.figures,
       status: 'active', slot, subject: item.subject, title: item.title,
       flags: Object.freeze(flag ? [flag.code] : []),
       flagLabels: Object.freeze(flag ? [flag.label] : []),
@@ -429,12 +438,14 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
       slotIndex.get(slot).push(id);
     }
   }
+  exams.finish(lessons, slotIndex);
   for (const ids of slotIndex.values()) ids.sort();
 
   function summaryOf(r) {
     return {
       id: r.id, title: r.title, subject: r.subject, slot: r.slot, status: 'active',
       flags: [...r.flags], flagLabels: [...r.flagLabels], exactTranscript: r.exactTranscript,
+      ...(r.originalExam ? { originalExam: true } : {}),
       sourceSha256: r.sha256,
       sourceShort: r.flags.includes('cross-item-adapted') ? '真题改编' : '真题',
       scope: PRIVATE_LESSON_SCOPE, exportable: false,

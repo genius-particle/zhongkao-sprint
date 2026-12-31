@@ -21,6 +21,7 @@ export function createStagedLessonStore(manifest) {
     throw new LessonImportError('E_STAGE', '暂存材料清单格式不符');
   }
   const rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, attributionById = {}, assets = {};
+  const originalExamById = Object.create(null);
   const supplementalFiguresById = Object.create(null);
   const seenEntryIds = new Set();
   const attributionSeenIds = new Set();
@@ -34,6 +35,10 @@ export function createStagedLessonStore(manifest) {
         (entry.attribution !== undefined || attributionSeenIds.has(entry.id))) {
       throw new LessonImportError('E_STAGE', '暂存条目 id 重复且涉及署名登记');
     }
+    if (seenEntryIds.has(entry.id) && (entry.originalExam !== undefined || Object.hasOwn(originalExamById, entry.id))) {
+      throw new LessonImportError('E_ORIGINAL_EXAM', '原卷题目重复');
+    }
+    if (entry.originalExam !== undefined) originalExamById[entry.id] = entry.originalExam;
     seenEntryIds.add(entry.id);
     if (entry.attribution !== undefined) attributionSeenIds.add(entry.id);
     rawById[entry.id] = entry.raw;
@@ -48,5 +53,5 @@ export function createStagedLessonStore(manifest) {
   for (const [key, b64] of Object.entries(manifest.assets ?? {})) {
     assets[key] = base64ToBytes(b64);
   }
-  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, attributionById, assets });
+  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, originalExamById, attributionById, assets });
 }

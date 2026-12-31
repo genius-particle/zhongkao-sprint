@@ -62,7 +62,7 @@ export function Bank({ data, focus, onFocus, onOpen, onReturn, onLab, busy }: Pr
       <Link className="ck-light" to="/solve/chem">化学年卷 ›</Link>
     </nav>
     {mathPapers.length > 0 && <div className="bank-years">
-      <b>数学年卷 · 原创练习</b>
+      <b>数学年卷 · 逐题练习</b>
       {mathPapers.map(({ year, count }) => <Link key={year} to="/solve/$year" params={{ year: String(year) }}>
         {year} 年 · {count} 题 ›</Link>)}
     </div>}

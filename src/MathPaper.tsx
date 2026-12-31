@@ -17,7 +17,7 @@ const LegacyLessonView = lazyView(() => import('./LegacyLessonView').then(m => m
 
 type Request = <T>(path: string, input?: object) => Promise<T>
 type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
-type LegacyBadge = { id: string, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
+type LegacyBadge = { id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
 type SlotRow = { number: number, score: string | null, hasFig: boolean, title: string | null, last: string | null, legacyLesson?: LegacyBadge }
 type PaperView = { year: number, count: number, slots: SlotRow[] }
 type Part = { n: number, ask: string, self: boolean | null, answer?: string, explain?: string }
@@ -271,7 +271,9 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   const meta = [scoreText(q.score), kindText].filter(Boolean).join(' · ')
   if (q.legacyLesson && !showSample) {
     return <div className="mp-paper">
-      <p className="paper-note" data-lesson-source-note="legacy">当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。</p>
+      <p className="paper-note" data-lesson-source-note="legacy">{q.legacyLesson.originalExam
+        ? '先看原卷题面，再做配套练习。自编样例另行记录。'
+        : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。'}</p>
       <LegacyLessonView key={q.legacyLesson.id} lessonId={q.legacyLesson.id} request={request}
         score={q.score} onShowSample={() => setShowSample(true)}/>
       <nav className="mp-nav" aria-label="题内导航">
@@ -350,16 +352,16 @@ function YearView({ year, request }: { year: number, request: Request }) {
     <p>{paper.count} 题{score.text && ' · ' + score.text}</p>
     {score.note && <small>{score.note}</small>}
     <small>{paper.slots.some(s => s.legacyLesson)
-      ? '含原解析徽标的题位优先展示旧解析，可在题内单独切换本机自编样例。'
+      ? '标有真题的题位先看原卷，其余题位仅有配套解析或自编题。样例进度单独记录。'
       : '保留原卷题号和分值。原卷图文未收录，练习与讲解均为自编。'}</small>
     <ol className="mp-slots">
       {paper.slots.map(slot => <li key={slot.number} ref={String(slot.number) === focus ? ref : null}
         className={String(slot.number) === focus ? 'mp-focus' : ''} id={'q' + slot.number} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
         <Link to="/solve/$year/$q" params={{ year: String(year), q: String(slot.number) }} state={{ paperList: true }}>
           <b>第 {slot.number} 题</b>
-          <span>{slot.legacyLesson ? '旧版题面与解析' : (slot.title ?? '题面整理中')}{slot.legacyLesson ? ' · 含原解析' : (slot.hasFig && ' · 原题有图')}</span>
+          <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.title ?? '题面整理中') + (slot.hasFig ? ' · 原题有图' : '')}</span>
           <small>{scoreText(slot.score)}</small>
-          <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>
+          {slot.legacyLesson?.originalExam ? <em>进入本题 ›</em> : <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>}
         </Link>
       </li>)}
     </ol>
