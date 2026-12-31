@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import approvedBindings from './exam-bindings.json' with { type: 'json' };
 import contents from '../../catalog/contents.json' with { type: 'json' };
 
@@ -17,7 +16,6 @@ export const paperHashes = Object.freeze({
 Object.freeze(approvedBindings);
 const slots = new Map(contents.map(row => [row.slot, row]));
 const referenceSlots = new Map(contents.flatMap(row => row.items.map(id => [id, row.slot])));
-const hash = data => createHash('sha256').update(data).digest('hex');
 const exact = (obj, keys) => obj && typeof obj === 'object' && !Array.isArray(obj)
   && Object.keys(obj).length === keys.length && keys.every(key => Object.hasOwn(obj, key));
 
@@ -54,7 +52,7 @@ function pngSize(bytes) {
 }
 
 // 仅允许调用方显式传入独立的测试登记，绝不从待验清单读取。
-export function originalExamIndex({ originals, assets, assetsByRef, fail }, bindings = approvedBindings) {
+export function originalExamIndex({ originals, assets, assetsByRef, sha256Hex, fail }, bindings = approvedBindings) {
   const pending = new Map();
   const seen = new Set();
   for (const [key, bytes] of Object.entries(assets)) {
@@ -81,7 +79,7 @@ export function originalExamIndex({ originals, assets, assetsByRef, fail }, bind
             || typeof alt !== 'string' || !alt.trim() || alt.length > 120
             || /[\p{Cc}\p{Cf}<>\u2028\u2029]|\]\(|content\/assets\/|:\/\//u.test(alt)) fail();
         const bytes = pending.get(src);
-        if (!bytes || hash(bytes) !== sha256 || seen.has(sha256)) fail();
+        if (!bytes || sha256Hex(bytes) !== sha256 || seen.has(sha256)) fail();
         const size = pngSize(bytes);
         if (!size) fail();
         pending.delete(src);
@@ -93,9 +91,9 @@ export function originalExamIndex({ originals, assets, assetsByRef, fail }, bind
         binding.push([src, sha256, alt]);
       }
       // 此处课片与每张裁片均已逐字节验过摘要。登记还固定了题位、配对关系和阅读顺序。
-      const digest = hash([slot, rawSha256, ...exam.images.map(image => image.sha256)].join('|'));
+      const digest = sha256Hex([slot, rawSha256, ...exam.images.map(image => image.sha256)].join('|'));
       if (!bindings || !Object.hasOwn(bindings, slot) || bindings[slot] !== digest) fail();
-      return { originalExam: { images }, score: row.score, progressKey: hash(progressKey + '|originalExam|' + JSON.stringify(binding)) };
+      return { originalExam: { images }, score: row.score, progressKey: sha256Hex(progressKey + '|originalExam|' + JSON.stringify(binding)) };
     },
     finish(lessons, slotIndex) {
       if (pending.size) fail();

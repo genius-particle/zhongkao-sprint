@@ -311,7 +311,7 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
 
   const fail = () => { throw new LessonImportError('E_ORIGINAL_EXAM', '原卷题面、图片或题位绑定无效'); };
   if (!isPlainObject(originalExamById)) fail();
-  const exams = originalExamIndex({ originals: originalExamById, assets: assets ?? {}, assetsByRef, fail }, examBindings);
+  const exams = originalExamIndex({ originals: originalExamById, assets: assets ?? {}, assetsByRef, sha256Hex, fail }, examBindings);
   for (const [rawKey, rawBytes] of Object.entries(assets || {})) {
     const cleanKey = rawKey.replace(/^\.\//, '');
     if (cleanKey.startsWith('content/assets/exam-')) continue;
