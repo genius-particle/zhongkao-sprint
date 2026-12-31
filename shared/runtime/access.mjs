@@ -8,7 +8,8 @@ export function accessVerifier(load = fetch) {
   async function keyFor(issuer, kid, now) {
     if (!cache || cache.issuer !== issuer || cache.until <= now) {
       const response = await load(issuer + '/cdn-cgi/access/certs', {
-        redirect: 'error', signal: AbortSignal.timeout(5000),
+        // 当前 Workers 兼容配置支持 manual。跳转响应由下方的 ok 检查拒绝。
+        redirect: 'manual', signal: AbortSignal.timeout(5000),
       })
       if (!response.ok) throw new Error('无法获取站点公钥')
       const { keys } = await response.json()

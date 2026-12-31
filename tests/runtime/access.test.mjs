@@ -11,8 +11,9 @@ test('私有站点仅接受已签名、本应用且未过期的邮箱身份，�
   const env = { SITE_ORIGIN: 'https:' + '//demo.invalid', ACCESS_TEAM: 'demo', ACCESS_AUD: 'demo-app' }
   const iss = 'https:' + '//demo.cloudflareaccess.com'
   let loads = 0
-  const verify = accessVerifier(async url => {
+  const verify = accessVerifier(async (url, options) => {
     assert.equal(url, iss + '/cdn-cgi/access/certs')
+    assert.equal(options.redirect, 'manual')
     loads++
     return Response.json({ keys: [{ ...jwk, kid: 'test' }] })
   })
@@ -38,4 +39,6 @@ test('私有站点仅接受已签名、本应用且未过期的邮箱身份，�
   assert.equal(loads, 1)
   const offline = accessVerifier(async () => { throw new Error('offline') })
   assert.equal(await offline(request, env), false)
+  const redirected = accessVerifier(async () => Response.redirect(env.SITE_ORIGIN))
+  assert.equal(await redirected(request, env), false)
 })
