@@ -1,0 +1,3 @@
+papers/originals/*.pdf binary
+papers/originals/*.gz binary
+papers/originals/index.json text eol=lf
