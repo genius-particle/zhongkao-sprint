@@ -19,7 +19,7 @@ export function target(config) {
     '只接受小写自定义域名，不含协议、路径或端口')
   ensure(Array.isArray(emails) && emails.length > 0 && emails.length < 50
     && emails.every(s => typeof s === 'string' && /^[^\s@*]+@[^\s@*]+$/.test(s)), '请配置家庭邮箱白名单')
-  ensure(freePlanConfirmed === true, '请先在控制台确认 Workers 和 Zero Trust 均为 Free')
+  ensure(freePlanConfirmed === true, '请先核实 Workers 免费计划和 Access 无付费订阅')
   return { account, worker, host, accessApp, emails, team, audience, origin: 'https:' + '//' + host }
 }
 
@@ -36,7 +36,11 @@ export function checkBuild(output, { worker, origin, team, audience }, version) 
   }), '仅允许已登记的 SQLite 学档、版本和邀请绑定')
 }
 
-export function checkAccess(site, app, policies) {
+export function checkAccess(site, app, policies, organization, providers) {
+  ensure(organization?.auth_domain === site.team + '.cloudflareaccess.com', 'Access 组织与本机配置不符')
+  const otp = providers.filter(provider => provider.type === 'onetimepin' && provider.id)
+  ensure(otp.length === 1 && app?.allowed_idps?.length === 1 && app.allowed_idps[0] === otp[0].id,
+    'Access 应用须只启用本组织的邮箱验证码')
   ensure(app?.type === 'self_hosted' && app.id === site.accessApp && app.domain === site.host && app.aud === site.audience,
     'Access 应用必须覆盖整个自定义域名')
   const approved = new Set(site.emails.map(email => email.toLowerCase()))
@@ -46,11 +50,37 @@ export function checkAccess(site, app, policies) {
   'Access 仅允许指定家庭邮箱，请检查放行规则')
 }
 
-export function checkPlan(subscriptions) {
-  // 免费账户可能没有订阅记录。拒绝付费、计量和无法识别的套餐。
-  ensure(subscriptions.every(row => row.price === 0 && /(^|[-_])free($|[-_])/i.test(row.rate_plan?.id ?? '')
-    && (row.component_values ?? []).every(component => component.price === 0)),
-  '存在付费或无法确认免费的订阅，停止操作')
+function planName(value) {
+  return typeof value === 'string'
+    ? value.trim().toLowerCase().replace(/[-_\s]+/g, ' ').replace(/^cloudflare /, '').replace(/ plan$/, '')
+    : ''
+}
+
+export function checkPlan(subscriptions, warn = console.warn) {
+  ensure(Array.isArray(subscriptions), '无法读取账户订阅')
+  const required = new Set(['Workers', 'Zero Trust'])
+  for (const row of subscriptions) {
+    const names = [row?.rate_plan?.id, row?.rate_plan?.public_name].map(planName).filter(Boolean)
+    const workers = names.some(name => /\bworkers?\b/.test(name))
+    const access = names.some(name => /\b(zero trust|zerotrust|teams|access)\b/.test(name))
+    // 域名免费计划不能证明 Workers 或 Access 套餐。旧 R2 由 checkBuild 禁止绑定。
+    if (row?.rate_plan?.scope === 'zone' && names.length && names.every(name => name === 'free')
+      && row.price === 0 && (row.component_values ?? []).every(c => c.price === undefined || c.price === 0)) continue
+    if (names.length && names.every(name => /^r2 (paid|free)$/.test(name))) {
+      warn('账户另有 R2 订阅，其用量可能产生费用。本项目禁止绑定 R2。')
+      continue
+    }
+    const free = workers ? /^workers free$/ : /^(zero trust|zerotrust|teams|access) free$/
+    ensure(workers !== access && names.some(name => free.test(name))
+      && !names.some(name => /\b(paid|standard|trial|enterprise|pro|premium)\b/.test(name))
+      && row.price === 0 && (row.component_values ?? []).every(c => c.price === undefined || c.price === 0)
+      // API 的 Paid 是结算状态，套餐仍须同时满足 Free 名称和零价格。
+      && (row.state === undefined || ['Provisioned', 'Paid', 'active'].includes(row.state)),
+    '存在付费、未生效或无法确认的套餐，停止操作')
+    required.delete(workers ? 'Workers' : 'Zero Trust')
+  }
+  // 免费权益可能不单列。target 仍要求人工核费，inspect 还要核对真实组织和目标应用。
+  if (required.size) warn('订阅未单列 ' + [...required].join('、') + '，请核对本机免费确认和账户用量。')
 }
 
 export function activeVersion(result) {

@@ -114,7 +114,8 @@ export function cloud(site, credential, send = fetch, wait = delay) {
     checkPlan(await request('subscriptions'))
     stage = '核对 Access 白名单'
     const app = 'access/apps/' + site.accessApp
-    checkAccess(site, await request(app), await request(app + '/policies'))
+    checkAccess(site, await request(app), await request(app + '/policies'),
+      await request('access/organizations'), await request('access/identity_providers'))
     stage = '核对 Worker 和域名'
     const domains = await request('workers/domains')
     const assigned = domains.filter(d => d.service === site.worker)

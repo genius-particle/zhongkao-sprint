@@ -7,6 +7,13 @@ import {
 } from '../../scripts/deployment.mjs'
 
 const email = ['student', 'example.invalid'].join('@')
+const workers = { price: 0, state: 'Provisioned', rate_plan: { id: 'workers_free' } }
+const access = { price: 0, state: 'Paid', rate_plan: { id: 'teams_free', public_name: 'Cloudflare Zero Trust Free' } }
+const zone = { price: 0, state: 'Paid', rate_plan: { id: 'free', scope: 'zone', public_name: 'Cloudflare Free Plan' },
+  component_values: [{ value: 1 }] }
+const r2 = { price: 0, rate_plan: { id: 'r2_paid', scope: 'account', public_name: 'R2 Paid' } }
+const organization = { auth_domain: 'demo.cloudflareaccess.com' }
+const providers = [{ type: 'onetimepin', id: 'otp' }]
 const site = target({
   account: 'a'.repeat(32), accessApp: crypto.randomUUID(), worker: 'demo-study',
   team: 'demo', audience: 'a'.repeat(64),
@@ -38,8 +45,10 @@ test('模拟控制面核对首次预检、更新和回退，不向站点发送�
       active = previous
       return result({})
     }
-    if (path === 'subscriptions') return result([])
-    if (path === app) return result({ type: 'self_hosted', domain: site.host, id: site.accessApp, aud: site.audience })
+    if (path === 'subscriptions') return result([workers, access])
+    if (path === 'access/organizations') return result(organization)
+    if (path === 'access/identity_providers') return result(providers)
+    if (path === app) return result({ type: 'self_hosted', domain: site.host, id: site.accessApp, aud: site.audience, allowed_idps: ['otp'] })
     if (path === app + '/policies') return result([{ decision: 'allow', include: [{ email: { email } }] }])
     if (path === 'workers/scripts') return result(scripts)
     if (path === 'workers/domains') return result(active
@@ -71,22 +80,41 @@ test('独立名称、自定义主机和免费计划是发布前提', () => {
   }
   assert.throws(() => target({ ...site, freePlanConfirmed: true, worker: 'zhongkao-sprint' }))
   assert.throws(() => target({ ...site, freePlanConfirmed: false }))
-  checkPlan([])
-  checkPlan([{ price: 0, rate_plan: { id: 'workers_free' } }])
-  for (const row of [{ price: 5 }, { price: 0, rate_plan: { id: 'workers_paid' } }, {}]) {
-    assert.throws(() => checkPlan([row]))
+  checkPlan([workers, access])
+  for (const rows of [[], [workers], [access], [zone, r2]]) {
+    const warnings = []
+    checkPlan(rows, message => warnings.push(message))
+    assert.match(warnings.at(-1), /订阅未单列/)
+  }
+})
+
+test('独立 R2 只告警，拦截付费、试用或冲突套餐', () => {
+  const warnings = []
+  checkPlan([workers, access, r2], warning => warnings.push(warning))
+  assert.equal(warnings.length, 1)
+  assert.match(warnings[0], /R2/)
+  assert.throws(() => checkPlan(null))
+  for (const row of [{ ...zone, price: 1 }, { ...workers, price: 5 }, { ...access, state: 'Cancelled' }, { ...access, state: 'Trial' },
+    { ...access, component_values: [{ price: 1 }] },
+    { price: 0, rate_plan: { id: 'workers_paid', public_name: 'R2 Paid' } },
+    { price: 0, rate_plan: { id: 'teams_trial', public_name: 'Zero Trust Free' } },
+    { price: 0, rate_plan: { id: 'unknown' } }, {}]) {
+    assert.throws(() => checkPlan([workers, access, row]))
   }
 })
 
 test('Access 禁止目录级应用、放行所有人和白名单外邮箱', () => {
-  const app = { type: 'self_hosted', id: site.accessApp, domain: site.host, aud: site.audience }
+  const app = { type: 'self_hosted', id: site.accessApp, domain: site.host, aud: site.audience, allowed_idps: ['otp'] }
   const allow = { decision: 'allow', include: [{ email: { email } }] }
-  checkAccess(site, app, [allow])
-  assert.throws(() => checkAccess(site, { ...app, domain: site.host + '/api' }, [allow]))
+  checkAccess(site, app, [allow], organization, providers)
+  assert.throws(() => checkAccess(site, app, [allow], {}, providers), /组织/)
+  assert.throws(() => checkAccess(site, app, [allow], organization, []), /验证码/)
+  assert.throws(() => checkAccess(site, { ...app, allowed_idps: ['otp', 'extra'] }, [allow], organization, providers))
+  assert.throws(() => checkAccess(site, { ...app, domain: site.host + '/api' }, [allow], organization, providers))
   for (const policies of [[], [allow, { ...allow, decision: 'bypass' }],
     [allow, { ...allow, include: [{ everyone: {} }] }],
     [{ ...allow, include: [{ email: { email: 'other' + email } }] }]]) {
-    assert.throws(() => checkAccess(site, app, policies))
+    assert.throws(() => checkAccess(site, app, policies, organization, providers), /家庭邮箱/)
   }
   const redirect = host => Response.redirect('https:' + '//' + host + '/cdn-cgi/access/login/site')
   assert.ok(edgeRedirect(redirect('demo.cloudflareaccess.com'), site.team))
