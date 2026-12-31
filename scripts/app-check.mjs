@@ -70,7 +70,8 @@ export function checkBrand(read) {
           if (values.name === 'theme-color' && content && ts.isPropertyAccessExpression(content) &&
               content.expression.getText() === 'product' && content.name.text === 'themeColor') checks.delete('主题色')
         }
-        if (node.name.getText() === 'links' && values.rel === 'manifest' && values.href === '/manifest.webmanifest') checks.delete('清单链接')
+        if (node.name.getText() === 'links' && values.rel === 'manifest' && values.href === '/manifest.webmanifest'
+          && values.crossOrigin === 'use-credentials') checks.delete('清单链接')
       }
     }
     ts.forEachChild(node, visit)

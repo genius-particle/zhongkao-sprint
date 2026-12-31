@@ -35,6 +35,7 @@ export async function checkPwa(browser, origin, viewport) {
       progress(label, width)
     }
     await p.goto(origin + '/today')
+    assert.equal(await p.locator('link[rel="manifest"]').first().getAttribute('crossorigin'), 'use-credentials')
     const manifest = await p
       .locator('link[rel="manifest"]')
       .first()
@@ -139,6 +140,22 @@ export async function checkPwa(browser, origin, viewport) {
     assert.deepEqual((await inventory()).unsafe, [])
     assert.deepEqual(errors, [])
     await checkWidth('online')
+    // 模拟站点门禁中断，浏览器必须保留演示学档，在原页面恢复读取。
+    const study = origin + '/api/study'
+    await p.route(study, route => route.fulfill({
+      status: 302, headers: { location: origin + '/login?synthetic=1' },
+    }))
+    await p.reload()
+    const notice = p.getByRole('complementary', { name: '站点验证' })
+    await notice.waitFor()
+    assert.equal(await p.evaluate(() => localStorage.getItem('zhongkao.demo.v2')), id)
+    assert.equal(new URL(p.url()).pathname, '/today')
+    await p.unroute(study)
+    await notice.getByRole('button', { name: '继续学习' }).click()
+    await notice.waitFor({ state: 'hidden' })
+    await p.getByText('今天能学多久？', { exact: true }).waitFor()
+    assert.deepEqual((await inventory()).unsafe, [])
+    assert.deepEqual(errors, [])
   } finally {
     await ctx.close()
   }

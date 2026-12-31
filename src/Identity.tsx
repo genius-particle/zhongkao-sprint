@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 import { clearMarks } from './offline'
+import { studyFetch } from './studyFetch'
 
 export type Student = { id: string, slot: string, nickname?: string }
 export const selectedKey = 'zhongkao.active'
@@ -49,7 +50,7 @@ export async function api(id: string, path: string, data?: object, revision = 0,
     headers['X-Lesson-Progress-Key'] = __lessonProgressKey
     body = input
   }
-  const response = await fetch('/api/' + path, {
+  const response = await studyFetch('/api/' + path, {
     method: data ? 'POST' : 'GET',
     headers,
     keepalive: path === 'time',
@@ -92,7 +93,7 @@ export async function identity(slot: string, isCurrent?: () => boolean): Promise
 
 async function logout() {
   const id = localStorage.getItem(selectedKey)
-  const response = await fetch('/api/identity/logout', {
+  const response = await studyFetch('/api/identity/logout', {
     method: 'POST', headers: id && invited(id) ? { 'X-Study': id } : {},
   })
   if (!response.ok) throw response
@@ -137,7 +138,7 @@ export function Login() {
     try {
       if (event) {
         const form = new FormData(event.currentTarget)
-        const response = await fetch('/api/identity/login', {
+        const response = await studyFetch('/api/identity/login', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ nickname: form.get('nickname'), invite_code: form.get('invite_code') }),
         })

@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { AccessNotice } from '../AccessNotice'
 import style from '../base.css?url'
 import product from '../../product.config.json'
 import { productTitle } from '../../shared/product-title.mjs'
@@ -29,11 +30,11 @@ export const Route = createRootRoute({
     links: [
       { rel: 'stylesheet', href: style },
       { rel: 'icon', type: 'image/svg+xml', href: icon },
-      { rel: 'manifest', href: '/manifest.webmanifest' },
+      { rel: 'manifest', href: '/manifest.webmanifest', crossOrigin: 'use-credentials' },
       { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
     ],
   }),
-  component: () => <><PwaRegister /><Outlet /></>,
+  component: () => <><PwaRegister /><AccessNotice /><Outlet /></>,
   notFoundComponent: () => <section className="recovery">
     <h1>找不到这个页面</h1>
     <p>请检查链接，或回到今日计划继续学习。</p>
@@ -53,7 +54,7 @@ export const Route = createRootRoute({
           <span>数学 <b> / </b> 物理 <b> / </b> 化学</span>
         </div></header>
         <main className="wrap">{children}</main>
-        <footer className="wrap">学习记录由本地服务保存 · 题目来源以各题页内标注为准</footer>
+        <footer className="wrap">{import.meta.env.VITE_PRIVATE_BUILD === '1' ? '学习记录由私有站点保存' : '学习记录由本地服务保存'} · 题目来源以各题页内标注为准</footer>
         <Scripts />
       </body>
     </html>

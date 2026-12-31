@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { selectedKey } from '../Identity'
+import { studyFetch } from '../studyFetch'
 import { Zoom } from '../QuestionMedia'
 import { FrameSvg } from './FrameSvg'
 import type { FigureView } from './types'
@@ -32,7 +33,7 @@ export function AuthAssetImg({ assetRef, alt, userId, backdrop }: { assetRef: st
     setSrc(undefined)
     setStatus('loading')
     const headers = activeDemoOrUserHeader(userId)
-    fetch('/api/me/lessons/asset/' + encodeURIComponent(assetRef), {
+    studyFetch('/api/me/lessons/asset/' + encodeURIComponent(assetRef), {
       method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: ctrl.signal, headers,
     }).then(async res => {
       if (cancelled) return

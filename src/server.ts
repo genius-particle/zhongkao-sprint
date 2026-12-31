@@ -1,4 +1,5 @@
 import handler from '@tanstack/react-start/server-entry'
+import { accessVerifier } from '../shared/runtime/access.mjs'
 import { handleRequest, isApiPath } from '../shared/runtime/http.mjs'
 import { createIdentity, sessionValue } from '../shared/runtime/identity.mjs'
 import { assemblePractice, createPractice } from '../shared/runtime/practice.mjs'
@@ -27,7 +28,11 @@ type Storage = { kv: {
 } }
 
 type Namespace = { getByName(id: string): { fetch(request: Request): Promise<Response> } }
-type Env = { STUDY: Namespace, PART_REPORTS: Namespace, STUDY_INVITES?: string, APP_VERSION?: string }
+type Env = {
+  STUDY: Namespace, PART_REPORTS: Namespace, STUDY_INVITES?: string, APP_VERSION?: string,
+  SITE_ORIGIN?: string, ACCESS_TEAM?: string, ACCESS_AUD?: string,
+}
+const verifyAccess = accessVerifier()
 
 export class PartReports {
   private reports
@@ -71,6 +76,10 @@ export class Study {
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
+    // 站点准入不替代学档鉴权。私有构建即使缺失绑定也必须拒绝访问。
+    if ((import.meta.env.VITE_PRIVATE_BUILD === '1' || env.SITE_ORIGIN) && !await verifyAccess(request, env)) {
+      return new Response(null, { status: 403, headers: { 'Cache-Control': 'no-store' } })
+    }
     if (url.pathname === '/health') {
       return handleRequest(request, preview, catalog, undefined, undefined, env.APP_VERSION)
     }
