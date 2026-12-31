@@ -120,14 +120,14 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart, init
   const picture = detail.figure && <Diagram label={detail.title} figure={detail.figure}/>
   return <div className="science-paper science-question">
     {detail.legacyLesson && showSample && <p className="science-meta" role="status">
-      <b>本机自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
     </p>}
     <OriginBack from={from}/>
     <Link className="back" to={yearRoute(subject)} params={{ year: String(year) }} search={{ fromCockpit: from }} hash={'q=' + number}>‹ 返回{year} 年卷面</Link>
     <h1>{year} 年{subjectNames[subject]} · 第 {number} 题</h1>
     <p className="science-meta">
       <b>{paperMode ? '做卷 · 自评' : '讲解 · 提交判分'}</b>
-      {detail.legacyLesson ? ' · 本机自编题' : ' · 自编题'}
+       · 自编题
       {!detail.legacyLesson?.originalExam && ' · 原卷题面未收录'}
       {detail.score ? ' · ' + detail.score + ' 分' : ' · 分值未单列'}
       <span>已答 {detail.done} / {detail.required} 问

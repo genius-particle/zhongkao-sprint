@@ -377,7 +377,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
       </div>
       <h3 className="ll-practice-title" tabIndex={-1} ref={practiceRef}>配套练习与解析</h3>
       <p className="ll-meta">下方练习可能拆问或改写，请按各分问的条件作答。答案与讲解对应配套练习。</p>
-    </> : <p className="ll-meta">仅有配套解析，未挂载原卷题面。以下练习可能拆问或改写。</p>}
+    </> : <p className="ll-meta">仅有配套解析，原卷题面缺失。以下练习可能拆问或改写。</p>}
     <p className="ll-statusline" data-testid="lesson-statusline">
       {view.requiredCount > 0 && <>已答对 {view.doneCount}/{view.requiredCount} · </>}
       {Boolean(view.manualReviewCount) && <>开放作答 {view.pendingCount}/{view.manualReviewCount} 待核</>}
@@ -393,12 +393,12 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
           : ''} · 修订 {view.sourceSha256.slice(0, 8)}
         {view.exactTranscript === false && <span className="ll-flag-note"> · {transcriptNote}（{view.flagLabels.join('、')}）</span>}
       </p>
-      <p className="ll-meta" data-source-detail="1">本地配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
+      <p className="ll-meta" data-source-detail="1">配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
     </details>
 
     <div className="ll-source-actions">
       <button type="button" className="ll-btn" onClick={() => (examRef.current ?? stemRef.current)?.scrollIntoView({ block: 'start' })}>{exam ? '看原题' : '看题干'}</button>
-      {allowSample && <button type="button" className="ll-btn" onClick={() => onShowSample?.()}>查看本机自编样例（单独入口）</button>}
+      {allowSample && <button type="button" className="ll-btn" onClick={() => onShowSample?.()}>查看自编样例（单独入口）</button>}
     </div>
 
     <div className="ll-stem" ref={stemRef}>
@@ -529,7 +529,16 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
           {canRequestReference && !explaining && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('answer')}>查看参考答案</button>}
         </div>}
       </form> : <div className="ll-explain-only">
-        <p className="ll-meta">{hasSteps ? '本单元为推导/讲解参考，无需提交作答，可按步查看原解析。' : '本单元无需提交作答。'}</p>
+        {exam && cur.mode === 'explain-only' ? <div className="ll-manual">
+          <label className="ll-input-label">我的推导（选填）
+            <textarea key={cur.id} className="ll-input" rows={4} autoComplete="off"
+              value={manualDrafts[cur.id] ?? ''} onChange={event => {
+                const value = event.currentTarget.value
+                setManualDrafts(previous => ({ ...previous, [cur.id]: value }))
+              }}/>
+          </label>
+          <p className="ll-meta">草稿仅在本题页面保留，不自动判分，不计入掌握。写完可查看原解析，自行对照。</p>
+        </div> : <p className="ll-meta">{hasSteps ? '本单元为推导/讲解参考，无需提交作答，可按步查看原解析。' : '本单元无需提交作答。'}</p>}
         {hasSteps ? <div className="ll-row">
           <button type="button" className="ll-primary" disabled={busy}
             onClick={() => void doHelp('step')}>{curState?.unlockedSteps ? '看下一步解析' : '逐步看解析'}</button>

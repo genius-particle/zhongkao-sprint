@@ -60,7 +60,8 @@ export function embedExamPack(chunks, load) {
     throw Error('Worker 真题装载点必须唯一')
   }
   const text = load()
-  matches[0].code = matches[0].code.replace(symbol, () => text === null ? 'null' : start + text + end)
+  matches[0].code = matches[0].code.replace(symbol, () => text === null ? 'null' :
+    typeof text === 'string' ? start + text + end : 'JSON.parse(' + JSON.stringify(text.local) + ')')
 }
 
 // 仅剥离实际字节与审定数据完全一致的一段。两侧标记和其他代码照常计费。

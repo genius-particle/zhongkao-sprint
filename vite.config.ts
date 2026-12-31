@@ -23,13 +23,16 @@ export default defineConfig({
           embedExamPack(Object.values(bundle), () => {
             if (process.env.SPRINT_EMPTY_EXAMS === '1') return null
             const local = resolve(root, '.local/lessons/manifest.json')
-            if (existsSync(local)) return JSON.stringify(JSON.parse(readFileSync(local, 'utf8')))
+            if (existsSync(local)) return { local: JSON.stringify(JSON.parse(readFileSync(local, 'utf8'))) }
             return examText(root)
           })
         },
       },
     },
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
+    cloudflare({
+      viteEnvironment: { name: 'ssr' },
+      ...(process.env.SPRINT_NODE_PREVIEW === '1' ? { persistState: false } : {}),
+    }),
     tanstackStart(),
     react(),
   ],

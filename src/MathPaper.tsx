@@ -273,7 +273,7 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
     return <div className="mp-paper">
       <p className={q.legacyLesson.originalExam ? 'paper-note mp-original-note' : 'paper-note'} data-lesson-source-note="legacy">{q.legacyLesson.originalExam
         ? '原卷题面 · 配套分问与解析来自原课件。'
-        : '当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。'}</p>
+        : '当前展示配套解析，题面可能经过改写，可切换自编样例。'}</p>
       <LegacyLessonView key={q.legacyLesson.id} lessonId={q.legacyLesson.id} request={request}
         score={q.score} onShowSample={() => setShowSample(true)}/>
       <nav className="mp-nav" aria-label="题内导航">
@@ -289,12 +289,12 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   }
   return <div className="mp-paper">
     <p className="paper-note" data-lesson-source-note={q.legacyLesson ? 'sample' : 'selfmade'}>
-      {q.legacyLesson ? '当前为本机自编题（样例，非原题题面）。'
+      {q.legacyLesson ? '当前为自编题（样例，非原题题面）。'
         : q.input === 'display' ? '该题位仅有题面展示，暂无作答与解析。'
         : '原卷题面未收录，练习与讲解均为自编。'}
     </p>
     {q.legacyLesson && showSample && <p className="mp-meta" role="status">
-      <b>本机自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={() => setShowSample(false)}>返回原解析</button>
     </p>}
     {focusPart !== undefined && (!Number.isInteger(focusN) || focusN < 1 || !q.parts?.some(part => part.n === focusN)) &&
       <p className="mp-meta" role="status">指定分问已不在本题当前版本中，保留整题作答页，未跳转到其他题。</p>}

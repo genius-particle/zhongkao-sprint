@@ -1,3 +1,4 @@
+import { examDir, examFiles, examIndex, readExamFile } from './lib/exam-pack.mjs';
 import { repoRoot } from './paths.mjs';
 import { isUtf8 } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -14,7 +15,9 @@ import {
 export const generated = new Set(['.local', '.tanstack', '.cloudflare', 'node_modules']);
 
 export const files = new Set([
-  'AGENTS.md', 'CLAUDE.md',
+  '.gitattributes', 'AGENTS.md', 'CLAUDE.md',
+  'scripts/lib/exam-pack.mjs', 'tests/scripts/exam-pack.test.mjs',
+  examDir + 'index.json', ...examFiles.map(name => examDir + name),
   'DEPLOYMENT.md', 'scripts/deploy.mjs', 'scripts/deployment.mjs', 'tests/scripts/deployment.test.mjs',
   'src/studyFetch.ts', 'src/AccessNotice.tsx', 'tests/browser/access.test.mjs',
   'shared/runtime/access.mjs', 'tests/runtime/access.test.mjs',
@@ -311,6 +314,7 @@ function validateManagedDocs(root) {
 export function check(root, allowGit = false) {
   validateManagedDocs(root);
   const missing = new Set(files);
+  let index;
   const expectedIcons = new Map(Object.entries(buildIcons()).map(([name, bytes]) => ['public/icons/' + name, bytes]));
   function visit(prefix) {
     for (const entry of readdirSync(join(root, prefix), { withFileTypes: true })) {
@@ -331,7 +335,10 @@ export function check(root, allowGit = false) {
       if (entry.isDirectory() && [...files].some(name => name.startsWith(path + '/'))) {
         visit(path + '/');
       } else if (entry.isFile() && missing.delete(path)) {
-        if (expectedIcons.has(path)) {
+        if (path.startsWith(examDir)) {
+          index ??= examIndex(root);
+          if (path !== examDir + 'index.json') readExamFile(root, path.slice(examDir.length), index);
+        } else if (expectedIcons.has(path)) {
           const bytes = readFileSync(join(root, path));
           if (!bytes.equals(expectedIcons.get(path))) throw new Error(path + ' 与生成脚本确定的图标字节不一致');
         } else {
