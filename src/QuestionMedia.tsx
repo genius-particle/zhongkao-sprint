@@ -68,18 +68,25 @@ export function Figure({ material, label }: { material?: Material, label?: strin
 }
 
 function Track({ picture }: { picture: Picture }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return <>
-    <small role="status">原图暂不可用，已显示路线示意图。</small>
-    <Figure material={picture}/>
-  </>
-  return <Zoom label={picture.alt}>
-    <svg role="img" aria-label={picture.alt} viewBox="0 0 300 115">
-      <image href="/api/me/assets/phys-motion-basic/v2/track.png" width="300" height="115" onError={() => setFailed(true)}/>
-      <text x="72" y="64">直道 60 m</text>
-      <text x="109" y="98">弯道 12 m</text>
-    </svg>
-  </Zoom>
+  const [state, setState] = useState<'original' | 'fallback' | 'retrying'>('original')
+  const retrying = state === 'retrying'
+  return <div>
+    {state !== 'original' && <>
+      <small role="status">{retrying ? '正在加载原图…' : '原图暂不可用，已显示路线示意图。'}</small>
+      <button type="button" disabled={retrying} onClick={() => setState('retrying')}>重试原图</button>
+      <Figure material={picture}/>
+    </>}
+    {state !== 'fallback' && <div hidden={retrying}>
+      <Zoom label={picture.alt}>
+        <svg role="img" aria-label={picture.alt} viewBox="0 0 300 115">
+          <image href="/api/me/assets/phys-motion-basic/v2/track.png" width="300" height="115"
+            onLoad={() => setState('original')} onError={() => setState('fallback')}/>
+          <text x="72" y="64">直道 60 m</text>
+          <text x="109" y="98">弯道 12 m</text>
+        </svg>
+      </Zoom>
+    </div>}
+  </div>
 }
 
 export function Materials({ items, options, memberItem }: {

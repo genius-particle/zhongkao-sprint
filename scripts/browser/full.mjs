@@ -30,7 +30,7 @@ export function launch(scenario, port, invite, notify, {
   const env = { ...process.env, CHECK_BANK: '1' }
   delete env.STUDY_INVITES
   delete env.STUDY_TEST_INVITES
-  if (scenario === 'http' && invite) env.STUDY_TEST_INVITES = JSON.stringify([invite])
+  if (invite && (scenario === 'http' || scenario === 'player')) env.STUDY_TEST_INVITES = JSON.stringify([invite])
   const shots = evidence()
   for (const key of ['MATH', 'SCIENCE', 'EXAM', 'ARCHIVE', 'ACTIVITY', 'COCKPIT', 'NAV', 'PLAYER', 'SKILL', 'TODAY', 'FIRST']) {
     env[key + '_EVIDENCE'] = shots.path
