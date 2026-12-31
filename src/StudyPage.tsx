@@ -3,6 +3,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { Fragment, type KeyboardEvent, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { Account, api, identity, selectedKey, StudyConnectionError, watchAccount, type Student } from './Identity'
+import { accessRestored } from './studyFetch'
 import { clearMarks, syncMarks } from './offline'
 import { useStudyTime } from './useStudyTime'
 import { lazyView, LoadFailure } from './lazyView'
@@ -81,10 +82,19 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
   useEffect(() => { setError('') }, [q, view, part])
 
   const selectInitial = useEffectEvent(select)
+  const retryInitial = useEffectEvent(() => {
+    if (!student && !busy) void select(localStorage.getItem(selectedKey) ?? '1')
+  })
   useEffect(() => {
     try {
       void selectInitial(localStorage.getItem(selectedKey) ?? '1')
-      return watchAccount()
+      const stop = watchAccount()
+      const retry = () => retryInitial()
+      window.addEventListener(accessRestored, retry)
+      return () => {
+        stop()
+        window.removeEventListener(accessRestored, retry)
+      }
     } catch {
       setError('请允许浏览器保存本机学档标识。')
     }
@@ -113,12 +123,14 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     window.addEventListener('pageshow', refresh)
     window.addEventListener('popstate', refresh)
     window.addEventListener('online', sync)
+    window.addEventListener(accessRestored, sync)
     return () => {
       active = false
       document.removeEventListener('visibilitychange', refresh)
       window.removeEventListener('pageshow', refresh)
       window.removeEventListener('popstate', refresh)
       window.removeEventListener('online', sync)
+      window.removeEventListener(accessRestored, sync)
     }
   }, [student, busy, revision])
 

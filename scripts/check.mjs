@@ -15,6 +15,9 @@ export const generated = new Set(['.local', '.tanstack', '.cloudflare', 'node_mo
 
 export const files = new Set([
   'AGENTS.md', 'CLAUDE.md',
+  'DEPLOYMENT.md', 'scripts/deploy.mjs', 'scripts/deployment.mjs', 'tests/scripts/deployment.test.mjs',
+  'src/studyFetch.ts', 'src/AccessNotice.tsx', 'tests/browser/access.test.mjs',
+  'shared/runtime/access.mjs', 'tests/runtime/access.test.mjs',
   'LICENSE', 'CONTENT-LICENSE.md', 'STUDY.md', 'CONTRIBUTING.md', 'SECURITY.md', '.github/workflows/ci.yml',
   'scripts/check-node.mjs', 'scripts/lib/route-tree.mjs',
   'scripts/lib/onboarding-docs.mjs', 'tests/scripts/onboarding.test.mjs',
@@ -189,8 +192,8 @@ const licenseSha256 = new Map([
 // 受管指令文件防本机同名替换：按 BOM 与换行归一后的 SHA-256 锁定内容，清单检查与导出前强制核对。
 // 改动 AGENTS.md 或 CLAUDE.md 后必须重读全文并更新摘要（先例同 THIRD_PARTY_NOTICES.txt）。
 const managedDocSha256 = new Map([
-  ['AGENTS.md', '779d9d8e60b01449c0a12daf9be4b1e7e17765cceb0216f67a2d201849723261'],
-  ['CLAUDE.md', 'a8c2a6b804397d54ad427e1377917119f82014b9add9cdf30d39a5c8a77fa0b3'],
+  ['AGENTS.md', 'a80d95305251e0b0c1bf548d764a8e7fa20f2c503230b3e72a2d02ed845f8403'],
+  ['CLAUDE.md', '1b101f3a5b52ec49b029220fc0c2ea65f7978514b482c517fd3d383caff4516f'],
 ]);
 
 // .claude/skills/<name>/SKILL.md 与 .agents/skills/<name>/SKILL.md 的共通形状。

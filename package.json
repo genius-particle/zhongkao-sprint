@@ -6,6 +6,11 @@
     "node": ">=24.13.0"
   },
   "scripts": {
+    "deploy:check": "node scripts/deploy.mjs check",
+    "deploy:preflight": "node scripts/deploy.mjs preflight",
+    "deploy": "node scripts/deploy.mjs publish",
+    "deploy:verify": "node scripts/deploy.mjs verify",
+    "deploy:rollback": "node scripts/deploy.mjs rollback",
     "release:build": "node scripts/release/cli.mjs build",
     "release:verify": "node scripts/release/cli.mjs verify",
     "release:switch": "node scripts/release/cli.mjs switch",
