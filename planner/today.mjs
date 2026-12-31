@@ -66,10 +66,8 @@ function candidates(tasks, events, date, pace) {
         add('retest', '复测到期，独立试一道新题');
       } else if (wrong) {
         add('correction', done ? '今天已订正' : '上次答错了，再试一次');
-      } else if (stage && !seenBefore && active) {
-        add(done ? 'retest' : 'practice', done ? '今天已完成复测题' : '已看提示或答案，继续跟练');
       } else if (stage && !seenBefore) {
-        continue;
+        if (active) add(done ? 'retest' : 'practice', done ? '今天已完成复测题' : '已看提示或答案，继续跟练');
       } else if (index === 0 && !seenBefore) {
         add('new', done ? '今天已完成首次练习' : '先试一道基础题');
       } else {

@@ -14,7 +14,7 @@ export const isPlainObject = v => !!v && typeof v === 'object' && !Array.isArray
 const GAMING_RULE = /滑块|主读数|副读数|画布|本课件|用户|待机|关卡|闯关|通关|一关一问|可动量|总览|第\s*[一二三四五六七八九十百\d]+\s*关|(?<![开有相把])关\s*\d|[一二三四五六七八九十两几]\s*关/;
 const DOT_RULE = /•|(?<![a-zA-Z0-9)²³])·|·(?![a-zA-Z0-9(])/;
 const MULT_RULE = /[a-zA-Z0-9²³]　[a-zA-Z0-9]/;
-const DOC_RULE = /[\u4e00-\u9fffA-Za-z0-9·_\-]{2,60}\.md/;
+const DOC_RULE = /[\u4e00-\u9fffA-Za-z0-9·_-]{2,60}\.md/;
 const METAPHOR_RULE = /收出|收口|送到|接力|带出|登场|口诀命中|对接|落定|基本盘|用足|预防针|先认动作|先认全|路线全通|得解|一条主线|收笔|白捡|漏送|各拿一份|先认出/;
 const INVITATION_RULE = /先猜|先试|先自己想|先别算|先估|猜一猜|试一试/;
 const SAY_PATH_RULE = /(^|\.)steps\[\d+\]\.say$/;

@@ -34,7 +34,7 @@ function prose(value, path, warnings) {
   // 「用户」命中报错固定建议、不回显原词；内部文档名按原文查，书名号不豁免；过程与教师结论词覆盖全部学生可见字段。
   requireField(!/滑块|主读数|副读数|画布|本课件|用户|待机|关卡|闯关|通关|一关一问|可动量|总览|第\s*[一二三四五六七八九十百\d]+\s*关|(?<![开有相把])关\s*\d|[一二三四五六七八九十两几]\s*关/.test(language),
     path, /用户/.test(language) ? '请去掉界面或游戏术语，水电费情境可写住户或每户' : '请去掉界面或游戏术语');
-  requireField(!/[\u4e00-\u9fffA-Za-z0-9·_\-]{2,60}\.md/.test(value), path, '请去掉内部文档名');
+  requireField(!/[\u4e00-\u9fffA-Za-z0-9·_-]{2,60}\.md/.test(value), path, '请去掉内部文档名');
   // 标题与题干按语境放行接力赛、接力运送与完成接力，讲解、结论及孤立接力仍拦。
   const conclusions = path === 'title' || path === 'stem.text' ? plain.replace(/接力[赛运搬传棒完]|(?<=完成)接力/g, ' ') : plain;
   requireField(!/收出|收口|送到|接力|带出|登场|口诀命中|对接|落定|基本盘|用足|预防针|先认动作|先认全|路线全通|得解|一条主线|收笔|白捡|漏送|各拿一份|先认出/.test(conclusions),

@@ -27,7 +27,7 @@ export const SYM_EPS = (v) => 1e-9 * Math.max(1, Math.abs(v));
 
 /** 模型声明的答案 → 具体数值 + 容差（value 直接算，extremum 扫区间）。 */
 export function expectedOf(model) {
-  const a = model && model.answer;
+  const a = model?.answer;
   if (!a) throw new Error('缺 answer：没有可判的答案');
   const tol = a.tol ?? 1e-6;
   if (a.kind === 'choice') {
@@ -45,7 +45,7 @@ export function expectedOf(model) {
     // 多变量（#工匠-027 q11）：式子含两个未知数（如 x²−xy）时用 answer.vars 声明全体，
     // var 仍是主变量。采样环境按索引错位取点（步长 3 轮转 SAMPLES），避免落在 x=y 的
     // 退化线上把差值抹平；等价比对永远两边同环境，恒等式逐点仍相等、非等价式被错位点分开。
-    const names = a.vars && a.vars.length ? a.vars : [a.var];
+    const names = a.vars?.length ? a.vars : [a.var];
     if (!names.includes(a.var)) {
       throw new Error(`symbolic vars 必须包含主变量 var（${a.var}）`);
     }
@@ -131,7 +131,7 @@ export function fromMathField(raw) {
 // 小写折半。只做字符层规整，**不剥词内空格、不剥标点**——「电磁 波」与「电磁波」
 // 是不同的词，词表的职责边界在作者（收词清单里列变体），归一不越权猜。
 export function normText(raw) {
-  let s = String(raw ?? '')
+  const s = String(raw ?? '')
     .replace(/　/g, ' ')
     .replace(/[！-～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
     .trim();
@@ -207,8 +207,8 @@ function distToSegment(p, a, b) {
   const dy = b.y - a.y;
   const len2 = dx * dx + dy * dy;
   if (!(len2 > 1e-12)) return Math.hypot(p.x - a.x, p.y - a.y);
-  let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2;
-  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  const projection = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2;
+  const t = Math.max(0, Math.min(1, projection));
   return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
 }
 
@@ -304,7 +304,7 @@ function gradeDraw(model, raw) {
 export function grade(model, raw, options = {}) {
   // draw 作图题：拖出来的笔点位置本身就是作答（总仲裁 A 案批 2026-12-03，唯一例外）。
   // 入参是画板序列化的 JSON 串，不是算式；判定口径见 gradeDraw 头注。
-  if (model && model.answer && model.answer.kind === 'draw') return gradeDraw(model, raw);
+  if (model?.answer?.kind === 'draw') return gradeDraw(model, raw);
   const exp = expectedOf(model);
   // 选择题：学生输入归一后（trim + 大写 + 去序）与正确字母集合比对，无容差、无单位。
   // 空输入 = empty（读不出，不记学档）；非 1–3 个不重复 A–D 的输入落 mismatch，不单列 unparsed。
@@ -327,7 +327,7 @@ export function grade(model, raw, options = {}) {
   // M1 只保证 reason 五值（empty/unparsed/approx/structure/mismatch+ok）与失配点数据
   // 出口齐全；学生可见的反馈文案约束记在 M2 验收面，本函数不产文案。
   if (exp.kind === 'symbolic') {
-    const input = (model.answer && model.answer.input) || {};
+    const input = model.answer?.input || {};
     const expr = fromMathField(raw);
     if (!expr) return { ok: false, reason: 'empty', expr };
     let f;
@@ -370,7 +370,7 @@ export function grade(model, raw, options = {}) {
     // 归一去空白也去括号：MathLive 会给分式分子分母补冗余括号（((x^2-x))/((x^2-1))），
     // 不去掉就永远匹配不上作者写的裸形态。走到这里的学生式已采样等价（代数恒等），
     // 去括号比对不会把别的恒等形误配进清单——standard 去括号串与清单项不同。
-    if (exp.rejects && exp.rejects.length) {
+    if (exp.rejects?.length) {
       const norm = (s) => s.replace(/\s+/g, '').replace(/[()]/g, '').toLowerCase();
       const ne = norm(expr);
       if (exp.rejects.some((rs) => norm(rs) === ne)) {
@@ -395,7 +395,7 @@ export function grade(model, raw, options = {}) {
     if (matched) return { ok: true, reason: 'ok', expr };
     return { ok: false, reason: 'mismatch', expr };
   }
-  const input = (model.answer && model.answer.input) || {};
+  const input = model.answer?.input || {};
   // 练习口径下的精确分数分问：启用条件收窄在 gradeExactFraction 内（value +
   // input.exact 严格为 true + 目标是普通整数字面量分子分母的分数）；其余 exact
   // 非分数目标返回 undefined，落回下方容差口径保持原状。识别只看结构标记，
@@ -574,7 +574,7 @@ function gradeExactFraction(model, raw, exp, input) {
 /** 判定结果 → 界面相位。读不出来（空白/解析失败）不是答错，单列一相。 */
 export function phaseOf(r) {
   // draw 分支自带相位（ok/wrong/unreadable 三态与 value 口径一致），不再按 reason 反推。
-  if (r && r.phase) return r.phase;
+  if (r?.phase) return r.phase;
   if (r.ok) return 'ok';
   return r.reason === 'empty' || r.reason === 'unparsed' ? 'unreadable' : 'wrong';
 }
@@ -597,18 +597,18 @@ export function fmt(v) {
  * 精确式本身由末步的 answer.text 显示，回显只说「对了」。
  */
 export function echoOf(model, r) {
-  const input = (model.answer && model.answer.input) || {};
+  const kind = model.answer?.kind;
   // symbolic：答对不回显「算出的数」——没有单一数值可回显，精确式由末步 answer.text 显示。
-  if ((model.answer && model.answer.kind) === 'symbolic') return '';
+  if (kind === 'symbolic') return '';
   // choice：答案是字母不是数，回显交给选项区，这里不念数。
-  if ((model.answer && model.answer.kind) === 'choice') return '';
+  if (kind === 'choice') return '';
   // draw：作答是画板上的笔点位置，回显交给画板本体，不给文字。
-  if ((model.answer && model.answer.kind) === 'draw') return '';
+  if (kind === 'draw') return '';
   // text：回显官方锚（accept[0]）。学生写了变体也念官方词——教的是规范术语。
-  if ((model.answer && model.answer.kind) === 'text') {
+  if (kind === 'text') {
     return (model.answer.accept || [])[0] || '';
   }
-  return input.exact ? '' : fmt(r.got);
+  return model.answer?.input?.exact ? '' : fmt(r.got);
 }
 
 /**

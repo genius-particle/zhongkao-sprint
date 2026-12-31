@@ -262,7 +262,7 @@ function acceptLocalOverride(root, entry, allowGit) {
   if (!isRealGitWorktree(root)) throw new Error('AGENTS.override.md 只接受于真实 Git 工作树根目录');
   const source = join(root, entry.name);
   const stat = lstatSync(source, { throwIfNoEntry: false });
-  if (!stat || !stat.isFile() || stat.nlink !== 1 || realpathSync(source) !== source) {
+  if (!stat?.isFile() || stat.nlink !== 1 || realpathSync(source) !== source) {
     throw new Error('AGENTS.override.md 必须是根目录的普通单链接文件');
   }
   const tracked = execFileSync('git', ['ls-files', '--', entry.name], {
@@ -295,7 +295,7 @@ function isRealGitWorktree(root) {
 function validateManagedDocs(root) {
   for (const name of managedDocSha256.keys()) {
     const stat = lstatSync(join(root, name), { throwIfNoEntry: false });
-    if (!stat || !stat.isFile()) throw new Error('缺少受管文件或非普通文件 ' + name);
+    if (!stat?.isFile()) throw new Error('缺少受管文件或非普通文件 ' + name);
     const raw = readFileSync(join(root, name));
     if (!isPinnedManagedDoc(name, raw)) throw new Error(name + ' 与受管摘要不一致，疑似本机同名替换');
     const text = normalizeDocText(raw);

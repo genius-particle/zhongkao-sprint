@@ -273,7 +273,7 @@ export async function smokeEnvironment(env, { binding: expected, faults = {} } =
       await runStep('site-health', async () => {
         const res = await siteFetch(new Request(BASE_URL + '/health'));
         const data = res.status === 200 ? await res.json() : null;
-        if (!data || data.status !== 'ok' || data.version !== binding.appVersion ||
+        if (data?.status !== 'ok' || data.version !== binding.appVersion ||
             !/no-store/i.test(res.headers.get('cache-control') || '')) {
           throw new RehearsalError('E_SITE_HEALTH', '站点健康检查未通过');
         }

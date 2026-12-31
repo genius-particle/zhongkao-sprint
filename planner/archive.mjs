@@ -211,7 +211,7 @@ export function buildArchive({ tasks, drills = [], events, date,
         ...(row.from !== undefined && { from: row.from }) };
     });
 
-  const states = points && points.points && typeof points.points === 'object' && !Array.isArray(points.points)
+  const states = points?.points && typeof points.points === 'object' && !Array.isArray(points.points)
     ? Object.entries(points.points)
       .filter(([, row]) => row && ['none', 'learning', 'lit', 'weak'].includes(row.state))
       .map(([pid, row]) => ({ pid, state: row.state, at: typeof row.updated_at === 'string' ? row.updated_at : '' }))

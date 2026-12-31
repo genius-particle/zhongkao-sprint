@@ -21,7 +21,7 @@ function buildStage() {
 
 function harness({ withStaged = true, catalog: customCatalog, stage } = {}) {
   const mem = new Map();
-  let clockNow = Date.UTC(2027, 2, 1, 8, 0, 0);
+  const clockNow = Date.UTC(2027, 2, 1, 8, 0, 0);
   const clock = () => new Date(clockNow);
   const staged = stage ?? (withStaged ? buildStage().store : null);
   const mkPractice = (stagedLessons = staged) => assemblePractice({

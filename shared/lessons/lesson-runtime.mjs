@@ -232,7 +232,7 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
   function stepFrame(user, id, partKey, stepIndex) {
     if (!enabled || !user) return null;
     const view = viewFor(user, id);
-    if (!view || !view.parts.some(p => p.id === partKey)) return null;
+    if (!view?.parts.some(p => p.id === partKey)) return null;
     const pState = view.state[partKey];
     return lessons.clientStepFrame(id, partKey, stepIndex, {
       unlocked: pState.unlockedSteps > 0 ? [partKey] : [],
@@ -254,7 +254,7 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
       // 无分数、进度与 revision 副作用，纯只读预览。
       if (opts.step !== undefined) {
         const base = this.stepFrame(user, id, partKey, opts.step);
-        if (!base || !base.interactive) return null;
+        if (!base?.interactive) return null;
         return lessons.clientStepBoardPreview(id, partKey, opts.step, { changes: opts.changes ?? {} });
       }
       return lessons.clientBoardPreview(id, partKey, {

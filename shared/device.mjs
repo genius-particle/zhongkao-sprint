@@ -516,7 +516,7 @@ function scenePhotoNodes(s) {
     }
     key = keys[0];
   }
-  if (!Object.prototype.hasOwnProperty.call(assets, key)) {
+  if (!Object.hasOwn(assets, key)) {
     throw new Error(`scenePhoto ${s.id} 引用了未知 assets 键 ${JSON.stringify(key)}（不静默出空图）`);
   }
   return [

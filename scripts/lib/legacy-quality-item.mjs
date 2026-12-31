@@ -167,7 +167,7 @@ export function qualityItem(item, context) {
           proseFindings(entry.alt, path + '.alt', emit);
         }
         const asset = assets.get(entry.src);
-        if (!asset || !asset.canonical || asset.sha256 !== entry.sha256 || !asset.length ||
+        if (!asset?.canonical || asset.sha256 !== entry.sha256 || !asset.length ||
             asset.head !== PNG_HEX_HEAD) {
           emit('E-SUPPLEMENT-ASSET', path, 'fatal');
         } else if (seenSha.has(asset.sha256)) {

@@ -57,7 +57,7 @@ export function compile(src) {
       ws();
       if (s[i] !== '^') return base;
       i++;
-      return Math.pow(base, unary());
+      return base ** unary();
     }
 
     function unary() {
