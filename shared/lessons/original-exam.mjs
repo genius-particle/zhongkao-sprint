@@ -1,7 +1,7 @@
 import approvedBindings from './exam-bindings.json' with { type: 'json' };
 import contents from '../../catalog/contents.json' with { type: 'json' };
 
-// 只登记九卷文件摘要。原卷、裁片和课片均由本机单独提供。
+// 九卷原件见 papers/originals，课片须绑定对应卷的文件摘要。
 export const paperHashes = Object.freeze({
   'chemistry/2024': 'd3de749fae5cfe8b8ccd336ab300454465af7093b41040c3a35d1af8b14258ba',
   'chemistry/2025': 'f24073868f6facd5df46db851230ae3c47a33151ca64e03c65771b68996ffb58',

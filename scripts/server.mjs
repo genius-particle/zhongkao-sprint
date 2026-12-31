@@ -74,6 +74,8 @@ export const server = createServer(async (request, response) => {
 });
 
 if (local) {
+  // Node 学档使用自己的 SQLite，页面预览不与独立 Worker 争用持久状态。
+  process.env.SPRINT_NODE_PREVIEW = '1';
   const { preview } = await import('vite');
   const app = await preview({
     root: repoRoot,

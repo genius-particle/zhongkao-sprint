@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { pathToFileURL } from 'node:url'
 import { splitExamBytes } from './lib/exam-pack.mjs'
@@ -72,7 +72,8 @@ export function measure(read, bundleFiles) {
   return { worker, initial, client, offline, ...(examGzip ? { examGzip } : {}) }
 }
 
-export function checkBudget(sizes) {
+export function checkBudget(sizes, requireExam = false) {
+  if (requireExam && !sizes.examGzip) throw new Error('Worker 缺少核准的真题包')
   for (const [name, limit] of Object.entries(limits)) {
     if (!(sizes[name] > 0 && sizes[name] <= limit)) throw new Error(name + ' gzip 超出预算或缺失 ' + sizes[name] + '/' + limit)
   }
@@ -84,5 +85,5 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const sizes = measure(path => readFileSync(repoPath(root, path)), files)
   console.table(Object.keys(limits).map(name => ({ name, gzipBytes: sizes[name], limit: limits[name] })))
   if (sizes.examGzip) console.log('已核验的真题清单 gzip 字节', sizes.examGzip)
-  checkBudget(sizes)
+  checkBudget(sizes, process.env.SPRINT_EMPTY_EXAMS !== '1' && !existsSync(repoPath('.local/lessons/manifest.json')))
 }

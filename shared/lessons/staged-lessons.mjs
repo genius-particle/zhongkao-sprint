@@ -1,5 +1,5 @@
-// 显式离线暂存输入的纯装载器：只认调用方传入的清单对象（Node fs 或 Worker 专用 import.meta.glob），
-// 本模块不读文件系统、不含旧库路径、不联网；清单缺省返回 null（默认无旧解析材料）。
+// 纯装载器只认宿主传入的清单对象（内置真题或显式覆盖），
+// 本模块不读文件系统、不含旧库路径、不联网；清单缺省返回 null（空包调试模式）。
 import { importLegacyLessons, LessonImportError } from './legacy-lessons.mjs';
 
 export const LESSON_STAGE_SCHEMA = 'private-lessons-stage/1';

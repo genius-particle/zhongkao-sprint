@@ -198,12 +198,12 @@ function SlotBody({ info, paper, slot, origin }: { info: CockpitData, paper: Pap
   return <div className="paper-body">
     {legacyId && showSample && <div data-source-kind="sample">
       <p className="paper-note" role="status">
-        <b>本机自编练习样例（单独入口）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
+        <b>自编练习样例（单独入口）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
       </p>
       <PaperPractice key={path} path={path} eager={slot.figDefaultOpen}/>
     </div>}
     {!legacyId && hasSample && <div data-source-kind="selfmade">
-      <p className="paper-note">本机自编题（该题位未挂载本地原解析）。</p>
+      <p className="paper-note">自编题（该题位缺少原解析）。</p>
       <PaperPractice key={path} path={path} eager={slot.figDefaultOpen}/>
     </div>}
     {!legacyId && !hasSample && <p className="paper-note" data-source-kind="empty">原卷题面未收录，答案整理中。暂无配套讲解，可先看本卷其他自编题。</p>}
