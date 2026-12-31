@@ -21,12 +21,38 @@
 .ll-wiring .ll-btn, .ll-wiring summary, .ll-wiring input { min-height: 44px; }
 .ll-wiring input[type=number] { width: 5em; }
 .ll-root {
+  min-width: 0;
   background: #fff;
   color: #162c28;
   padding: 8px 12px 10px;
   font-size: 16px;
   line-height: 1.65;
 }
+.ll-exam { margin: 8px 0 18px; scroll-margin-top: 12px; }
+.ll-exam-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+  color: var(--color-brand); margin-bottom: 6px;
+}
+.ll-exam-bar span { font-size: 14px; }
+.ll-exam-bar button { margin-inline-start: auto; }
+.ll-exam-sheet { width: min(100%, 880px); margin-inline: auto; min-height: 44px; }
+.ll-exam-sheet + .ll-exam-sheet { margin-top: 8px; }
+.ll-exam-sheet .zoom > button { min-height: 44px; padding: 0; background: white; }
+.ll-exam-sheet .ll-img { display: block; width: 100%; height: auto; }
+.ll-exam-sheet .zoom dialog {
+  width: 96vw; max-width: 96vw; max-height: 94dvh; overflow: auto; padding: 12px;
+  box-sizing: border-box; overscroll-behavior: contain;
+}
+.ll-exam-sheet .zoom dialog .ll-img { width: max(100%, 130vw, 980px); max-width: none; }
+.ll-exam-sheet .zoom dialog button {
+  position: sticky; top: 0; left: 0; display: block; min-height: 44px;
+  background: var(--color-primary); color: white; margin-bottom: 8px;
+}
+.ll-practice-title {
+  font-size: 18px; margin: 0 0 4px; padding-top: 12px;
+  color: var(--color-brand); border-top: 2px solid var(--color-primary); scroll-margin-top: 12px;
+}
+.ll-practice-stem summary { cursor: pointer; min-height: 44px; line-height: 44px; color: var(--color-brand); }
 .ll-topline {
   display: flex;
   flex-wrap: wrap;

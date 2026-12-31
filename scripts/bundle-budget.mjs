@@ -1,17 +1,24 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { pathToFileURL } from 'node:url'
+import { splitExamBytes } from './lib/exam-pack.mjs'
 import { repoPath } from './paths.mjs'
 
 const limits = { worker: 800000, initial: 330000, client: 350000, offline: 5000 }
 
 export function measure(read, bundleFiles) {
   const sizes = new Map()
+  let examGzip = 0
   function size(path) {
     if (!sizes.has(path)) {
       const data = read(path)
       if (!data.length) throw new Error('空产物 ' + path)
-      sizes.set(path, gzipSync(data).length)
+      const split = path.startsWith('bundle/') ? splitExamBytes(data) : null
+      if (split) {
+        if (examGzip) throw new Error('Worker 重复嵌入真题')
+        examGzip = gzipSync(split.content).length
+      }
+      sizes.set(path, gzipSync(split?.code ?? data).length)
     }
     return sizes.get(path)
   }
@@ -62,10 +69,11 @@ export function measure(read, bundleFiles) {
   Object.keys(vite).forEach(include)
   const client = total(files)
   const offline = total(['assets/offline.html', 'assets/sw.js', 'assets/manifest.webmanifest'])
-  return { worker, initial, client, offline }
+  return { worker, initial, client, offline, ...(examGzip ? { examGzip } : {}) }
 }
 
-export function checkBudget(sizes) {
+export function checkBudget(sizes, requireExam = false) {
+  if (requireExam && !sizes.examGzip) throw new Error('Worker 缺少核准的真题包')
   for (const [name, limit] of Object.entries(limits)) {
     if (!(sizes[name] > 0 && sizes[name] <= limit)) throw new Error(name + ' gzip 超出预算或缺失 ' + sizes[name] + '/' + limit)
   }
@@ -76,5 +84,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const files = readdirSync(repoPath(root, 'bundle'), { recursive: true }).map(path => path.replaceAll('\\', '/'))
   const sizes = measure(path => readFileSync(repoPath(root, path)), files)
   console.table(Object.keys(limits).map(name => ({ name, gzipBytes: sizes[name], limit: limits[name] })))
-  checkBudget(sizes)
+  if (sizes.examGzip) console.log('已核验的真题清单 gzip 字节', sizes.examGzip)
+  checkBudget(sizes, process.env.SPRINT_EMPTY_EXAMS !== '1' && !existsSync(repoPath('.local/lessons/manifest.json')))
 }

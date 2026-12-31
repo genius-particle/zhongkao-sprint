@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { repoPath, repoRoot } from '../paths.mjs'
+import { repoPath } from '../paths.mjs'
 import { createStagedLessonStore } from '../../shared/lessons/staged-lessons.mjs'
 import { localOrigin } from './common.mjs'
-import { isolated, mounted, requireEmpty, vite, withHost } from './managed-hosts.mjs'
+import { buildForChecks, isolated, mounted, requireEmpty, withHost } from './managed-hosts.mjs'
 import { checkLesson } from './fixture-check.mjs'
 import { browserStage } from './synthetic-lessons.mjs'
 
@@ -18,10 +17,7 @@ export function checkBundle(entries, bundles, present) {
 
 function build(entries, present) {
   if (!present) requireEmpty(repoPath('.local/lessons'))
-  const result = spawnSync(process.execPath, [vite, 'build'], {
-    cwd: repoRoot, windowsHide: true, stdio: 'ignore', timeout: 600000,
-  })
-  assert.equal(result.status, 0)
+  buildForChecks(!present)
   const dir = repoPath('.cloudflare/output/v1/workers/default/bundle')
   const bundles = readdirSync(dir, { recursive: true })
     .filter(name => name.endsWith('.js')).map(name => readFileSync(join(dir, name), 'utf8'))
@@ -53,7 +49,7 @@ export async function rehearse(report, {
           throw error
         }
         phase('关闭宿主')
-      }, phase)
+      }, phase, stage === 'empty')
       report(stage, host, '全部', '通过')
     }
   }
@@ -81,8 +77,16 @@ export async function rehearse(report, {
     throw error
   } finally {
     report('还原空构建')
-    await compile(first.entries, false)
-    await both('empty')
+    try {
+      await compile(first.entries, false)
+      await both('empty')
+    } finally {
+      if (compile === build) {
+        report('还原公开真题构建')
+        requireEmpty(repoPath('.local/lessons'))
+        buildForChecks(false)
+      }
+    }
   }
 }
 

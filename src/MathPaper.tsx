@@ -17,7 +17,7 @@ const LegacyLessonView = lazyView(() => import('./LegacyLessonView').then(m => m
 
 type Request = <T>(path: string, input?: object) => Promise<T>
 type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
-type LegacyBadge = { id: string, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
+type LegacyBadge = { id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
 type SlotRow = { number: number, score: string | null, hasFig: boolean, title: string | null, last: string | null, legacyLesson?: LegacyBadge }
 type PaperView = { year: number, count: number, slots: SlotRow[] }
 type Part = { n: number, ask: string, self: boolean | null, answer?: string, explain?: string }
@@ -271,7 +271,9 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   const meta = [scoreText(q.score), kindText].filter(Boolean).join(' · ')
   if (q.legacyLesson && !showSample) {
     return <div className="mp-paper">
-      <p className="paper-note" data-lesson-source-note="legacy">当前展示本地旧解析，题面可能经过改写，可切换本机自编样例。</p>
+      <p className={q.legacyLesson.originalExam ? 'paper-note mp-original-note' : 'paper-note'} data-lesson-source-note="legacy">{q.legacyLesson.originalExam
+        ? '原卷题面 · 配套分问与解析来自原课件。'
+        : '当前展示配套解析，题面可能经过改写，可切换自编样例。'}</p>
       <LegacyLessonView key={q.legacyLesson.id} lessonId={q.legacyLesson.id} request={request}
         score={q.score} onShowSample={() => setShowSample(true)}/>
       <nav className="mp-nav" aria-label="题内导航">
@@ -287,12 +289,12 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   }
   return <div className="mp-paper">
     <p className="paper-note" data-lesson-source-note={q.legacyLesson ? 'sample' : 'selfmade'}>
-      {q.legacyLesson ? '当前为本机自编题（样例，非原题题面）。'
+      {q.legacyLesson ? '当前为自编题（样例，非原题题面）。'
         : q.input === 'display' ? '该题位仅有题面展示，暂无作答与解析。'
         : '原卷题面未收录，练习与讲解均为自编。'}
     </p>
     {q.legacyLesson && showSample && <p className="mp-meta" role="status">
-      <b>本机自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={() => setShowSample(false)}>返回原解析</button>
     </p>}
     {focusPart !== undefined && (!Number.isInteger(focusN) || focusN < 1 || !q.parts?.some(part => part.n === focusN)) &&
       <p className="mp-meta" role="status">指定分问已不在本题当前版本中，保留整题作答页，未跳转到其他题。</p>}
@@ -350,16 +352,16 @@ function YearView({ year, request }: { year: number, request: Request }) {
     <p>{paper.count} 题{score.text && ' · ' + score.text}</p>
     {score.note && <small>{score.note}</small>}
     <small>{paper.slots.some(s => s.legacyLesson)
-      ? '含原解析徽标的题位优先展示旧解析，可在题内单独切换本机自编样例。'
+      ? '标有真题的题位先看原卷，其余题位仅有配套解析或自编题。样例进度单独记录。'
       : '保留原卷题号和分值。原卷图文未收录，练习与讲解均为自编。'}</small>
     <ol className="mp-slots">
       {paper.slots.map(slot => <li key={slot.number} ref={String(slot.number) === focus ? ref : null}
         className={String(slot.number) === focus ? 'mp-focus' : ''} id={'q' + slot.number} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
         <Link to="/solve/$year/$q" params={{ year: String(year), q: String(slot.number) }} state={{ paperList: true }}>
           <b>第 {slot.number} 题</b>
-          <span>{slot.legacyLesson ? '旧版题面与解析' : (slot.title ?? '题面整理中')}{slot.legacyLesson ? ' · 含原解析' : (slot.hasFig && ' · 原题有图')}</span>
-          <small>{scoreText(slot.score)}</small>
-          <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>
+          <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.title ?? '题面整理中') + (slot.hasFig ? ' · 原题有图' : '')}</span>
+          <small>{scoreText(slot.score)}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
+          {slot.legacyLesson?.originalExam ? <em>进入本题 ›</em> : <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>}
         </Link>
       </li>)}
     </ol>

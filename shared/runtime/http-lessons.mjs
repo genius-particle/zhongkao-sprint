@@ -11,6 +11,7 @@ export function lessonRoute(request, url, svc, user) {
   if (request.method === 'GET' && url.pathname === '/api/me/lessons') {
     return lessonReply(200, { items: svc.listSummaries().map(s => ({
       id: s.id, slot: s.slot, subject: s.subject, sourceShort: s.sourceShort,
+      ...(s.originalExam ? { originalExam: true } : {}),
       flagLabels: s.flagLabels, exactTranscript: s.exactTranscript,
     })) });
   }

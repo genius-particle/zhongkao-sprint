@@ -43,6 +43,7 @@ export type PreviewData = {
 export type LessonView = {
   id: string, subject: string, title: string, slot: string | null, isSingle: boolean,
   groups: Group[], parts: PartView[],
+  originalExam?: { images: { assetRef: string, alt: string, width: number, height: number }[] }, score?: string | null,
   stem: { text: string, figures: FigureView[] },
   source: { exam?: string, author?: string, license?: string, attributionAuthor?: boolean }, sourceSha256: string,
   flags: string[], flagLabels: string[], exactTranscript: boolean | null,

@@ -15,7 +15,7 @@ export type { LessonPlayerActions }
 
 type Request = <T>(path: string, input?: object, lessonRevision?: number) => Promise<T>
 
-// 私有旧解析 HTTP 容器：连接 /api/me/lessons 接口与通用 LessonPlayer。
+// 课片 HTTP 容器：连接 /api/me/lessons 接口与通用 LessonPlayer。
 type SamplePrompt = {
   title?: string, stem?: string, options?: string[], figure?: { path: string, labels: { x: number, y: number, text: string }[] }
 }
@@ -118,24 +118,24 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
     <p>该题的旧解析暂时未能读取。</p>
     <button type="button" className="ll-btn" onClick={() => window.location.reload()}>重新加载</button>
   </section>
-  if (!view) return <p role="status">正在读取原题解析…</p>
+  if (!view) return <p role="status">正在读取题目与解析…</p>
 
   async function openBuiltInSample() {
     if (onShowSample) { onShowSample(); return }
     setSampleOpen(true)
     setSamplePaper(null)
     const m = /^(math|chemistry|physics)\/(\d{4})\/(\d+)$/.exec(view?.slot ?? '')
-    if (!m) { setSamplePaper({ title: '本机自编样例', stem: '该题位未关联本机自编样例题面。' }); return }
+    if (!m) { setSamplePaper({ title: '自编样例', stem: '该题位未关联自编样例题面。' }); return }
     try {
       const p = await request<SamplePrompt & { legacyLesson?: unknown }>('me/papers/' + [m[1], m[2], m[3]].join('/'))
       if (typeof p?.stem === 'string' && p.stem.trim()) setSamplePaper(p)
-      else setSamplePaper({ title: p?.title || '本机自编样例', stem: '该题位暂无本机自编样例内容。' })
-    } catch { setSamplePaper({ title: '本机自编样例', stem: '该题位暂无本机自编样例内容。' }) }
+      else setSamplePaper({ title: p?.title || '自编样例', stem: '该题位暂无自编样例内容。' })
+    } catch { setSamplePaper({ title: '自编样例', stem: '该题位暂无自编样例内容。' }) }
   }
 
   if (sampleOpen) {
     return <div className="ll-root ll-sample-panel" data-testid="lesson-sample-panel">
-      <p className="ll-meta" role="status"><b>本机自编练习样例（单独入口，非原题旧解析）</b>　
+      <p className="ll-meta" role="status"><b>自编练习样例（单独入口，非原题旧解析）</b>　
         <button type="button" className="ll-btn" onClick={() => setSampleOpen(false)}>返回原解析</button>
       </p>
       {samplePaper ? <>
@@ -143,7 +143,7 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
         {samplePaper.stem && <div><Formula text={samplePaper.stem}/></div>}
         {samplePaper.figure && <Diagram label={samplePaper.title || '样例题图'} figure={samplePaper.figure}/>}
         {samplePaper.options && <ol type="A">{keyed(samplePaper.options).map(({ item: s, key }) => <li key={key}><Formula text={s}/></li>)}</ol>}
-      </> : <p role="status">正在读取本机样例…</p>}
+      </> : <p role="status">正在读取样例…</p>}
     </div>
   }
   const sampleAllowed = allowSample ?? (onShowSample ? true : view.paperSample !== false)

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { repoPath, repoRoot } from '../paths.mjs'
 import { isValidPort } from './common.mjs'
-import { checkRoot, isolated, newEvidence, requireEmpty, withHost } from './managed-hosts.mjs'
+import { buildForChecks, checkRoot, isolated, newEvidence, requireEmpty, withHost } from './managed-hosts.mjs'
 import { validStage } from './progress.mjs'
 
 export const scenarios = [
@@ -93,7 +93,7 @@ export async function runSuite({ ports, retry, invite }, report, run = launch, h
     if (ports) await batch(ports[host])
     else {
       try {
-        await hostRunner(host, batch)
+        await hostRunner(host, batch, undefined, true)
       } catch {
         clean = false
         report({ host, scenario: 'full', viewport: '无', stage: '宿主启停', round: '首跑', status: '失败' })
@@ -122,8 +122,16 @@ async function main() {
   } else {
     const invite = { nickname: '合成验收', invite_code: crypto.randomUUID() }
     await isolated(async () => {
-      await run(invite)
-      setup = '清理'
+      try {
+        setup = '构建空包'
+        buildForChecks(true)
+        await run(invite)
+      } finally {
+        setup = '还原公开真题构建'
+        requireEmpty(repoPath('.local/lessons'))
+        buildForChecks(false)
+        setup = '清理'
+      }
     }, invite, name => { setup = '清理/' + name })
   }
 }

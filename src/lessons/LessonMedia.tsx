@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { selectedKey } from '../Identity'
+import { useRefresh } from '../useRefresh'
 import { studyFetch } from '../studyFetch'
 import { Zoom } from '../QuestionMedia'
 import { FrameSvg } from './FrameSvg'
@@ -24,6 +25,7 @@ function activeDemoOrUserHeader(explicitUser?: string): Record<string, string> {
 }
 
 export function AuthAssetImg({ assetRef, alt, userId, backdrop }: { assetRef: string, alt: string, userId?: string, backdrop?: boolean }) {
+  const [query, reload] = useRefresh(assetRef)
   const [src, setSrc] = useState<string>()
   const [status, setStatus] = useState<'loading' | 'ready' | 'unauthorized' | 'error'>('loading')
   useEffect(() => {
@@ -33,7 +35,7 @@ export function AuthAssetImg({ assetRef, alt, userId, backdrop }: { assetRef: st
     setSrc(undefined)
     setStatus('loading')
     const headers = activeDemoOrUserHeader(userId)
-    studyFetch('/api/me/lessons/asset/' + encodeURIComponent(assetRef), {
+    studyFetch('/api/me/lessons/asset/' + encodeURIComponent(query.value), {
       method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: ctrl.signal, headers,
     }).then(async res => {
       if (cancelled) return
@@ -54,16 +56,18 @@ export function AuthAssetImg({ assetRef, alt, userId, backdrop }: { assetRef: st
       ctrl.abort()
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [assetRef, userId])
+  }, [query, userId])
+
+  const retry = !backdrop && <button type="button" className="ll-btn" onClick={reload}>重试加载</button>
 
   if (status === 'unauthorized') {
-    return <p className="ll-missing" data-asset-status="unauthorized" role="status">原题图鉴权未通过（401），请确认当前学档身份后重试。</p>
+    return <p className="ll-missing" data-asset-status="unauthorized" role="status">原题图鉴权未通过（401），请确认当前学档身份后重试。{retry}</p>
   }
-  if (status === 'error') return <p className="ll-missing" data-asset-status="error" role="status">原题图读取失败。</p>
+  if (status === 'error') return <p className="ll-missing" data-asset-status="error" role="status">原题图读取失败。{retry}</p>
   if (status !== 'ready' || !src) return <p className="ll-meta" data-asset-status="loading">正在读取原题图…</p>
   if (backdrop) return <img className="ll-wire-layer" src={src} alt={alt} data-asset-ref={assetRef} data-asset-status="ready"/>
   return <Zoom label={alt || '原题图'}>
-    <img className="ll-img" src={src} alt={alt || '原题图'} data-asset-ref={assetRef} data-asset-status="ready"/>
+    <img className="ll-img" onError={() => setStatus('error')} src={src} alt={alt || '原题图'} data-asset-ref={assetRef} data-asset-status="ready"/>
   </Zoom>
 }
 

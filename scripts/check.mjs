@@ -1,3 +1,4 @@
+import { examDir, examFiles, examIndex, readExamFile } from './lib/exam-pack.mjs';
 import { repoRoot } from './paths.mjs';
 import { isUtf8 } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -14,7 +15,9 @@ import {
 export const generated = new Set(['.local', '.tanstack', '.cloudflare', 'node_modules']);
 
 export const files = new Set([
-  'AGENTS.md', 'CLAUDE.md',
+  '.gitattributes', 'AGENTS.md', 'CLAUDE.md',
+  'scripts/lib/exam-pack.mjs', 'tests/scripts/exam-pack.test.mjs',
+  examDir + 'index.json', ...examFiles.map(name => examDir + name),
   'DEPLOYMENT.md', 'scripts/deploy.mjs', 'scripts/deployment.mjs', 'tests/scripts/deployment.test.mjs',
   'src/studyFetch.ts', 'src/AccessNotice.tsx', 'tests/browser/access.test.mjs',
   'shared/runtime/access.mjs', 'tests/runtime/access.test.mjs',
@@ -83,6 +86,7 @@ export const files = new Set([
   'shared/notation.mjs', 'tests/shared/notation.test.mjs',
   'shared/runtime/item-assets.mjs', 'shared/lessons/legacy-lessons.mjs', 'tests/lessons/legacy-lessons.test.mjs', 'shared/lessons/lesson-wiring.mjs',
   'shared/lessons/legacy-math.mjs', 'shared/lessons/legacy-grade.mjs', 'shared/lessons/legacy-units.mjs',
+  'shared/lessons/exam-bindings.json', 'shared/lessons/original-exam.mjs', 'scripts/import-exams.mjs', 'tests/lessons/original-exam.test.mjs',
   'shared/lessons/legacy-question.mjs', 'shared/lessons/legacy-boards.mjs',
   'scripts/legacy-quality.mjs', 'tests/lessons/legacy-quality.test.mjs',
   'scripts/lib/legacy-quality-item.mjs', 'scripts/lib/legacy-quality-rules.mjs',
@@ -185,14 +189,14 @@ const rules = new Map([
 
 const licenseSha256 = new Map([
   ['LICENSE', '861f428bb853345a14488ca9cc02dce56d1a3bbe3bd828e45b7a3a30940905eb'],
-  ['CONTENT-LICENSE.md', '4315ef2c70d19393285ea9b0319b5c10a7f9cb599641c14b4261b6f6a68305d2'],
+  ['CONTENT-LICENSE.md', 'd5929dc75855e2c58e80a9757749bc748d0ed713aea674d50d65232dc3210f70'],
   ['THIRD_PARTY_NOTICES.txt', '8a2ed6b9e23e1b5568b6c09465395580d84dd8fc259a4683cabb383d89ced3f8'],
 ]);
 
 // 受管指令文件防本机同名替换：按 BOM 与换行归一后的 SHA-256 锁定内容，清单检查与导出前强制核对。
 // 改动 AGENTS.md 或 CLAUDE.md 后必须重读全文并更新摘要（先例同 THIRD_PARTY_NOTICES.txt）。
 const managedDocSha256 = new Map([
-  ['AGENTS.md', 'a80d95305251e0b0c1bf548d764a8e7fa20f2c503230b3e72a2d02ed845f8403'],
+  ['AGENTS.md', 'a1bc02a2fb6c3485a2be6f04a88381e9a3dc6444ddc8dabf27e50339d718033a'],
   ['CLAUDE.md', '1b101f3a5b52ec49b029220fc0c2ea65f7978514b482c517fd3d383caff4516f'],
 ]);
 
@@ -310,6 +314,7 @@ function validateManagedDocs(root) {
 export function check(root, allowGit = false) {
   validateManagedDocs(root);
   const missing = new Set(files);
+  let index;
   const expectedIcons = new Map(Object.entries(buildIcons()).map(([name, bytes]) => ['public/icons/' + name, bytes]));
   function visit(prefix) {
     for (const entry of readdirSync(join(root, prefix), { withFileTypes: true })) {
@@ -330,7 +335,10 @@ export function check(root, allowGit = false) {
       if (entry.isDirectory() && [...files].some(name => name.startsWith(path + '/'))) {
         visit(path + '/');
       } else if (entry.isFile() && missing.delete(path)) {
-        if (expectedIcons.has(path)) {
+        if (path.startsWith(examDir)) {
+          index ??= examIndex(root);
+          if (path !== examDir + 'index.json') readExamFile(root, path.slice(examDir.length), index);
+        } else if (expectedIcons.has(path)) {
           const bytes = readFileSync(join(root, path));
           if (!bytes.equals(expectedIcons.get(path))) throw new Error(path + ' 与生成脚本确定的图标字节不一致');
         } else {

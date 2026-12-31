@@ -9,10 +9,9 @@ import { reportTable } from '../planner/parts.mjs'
 import { kvStore, upgradePersistence } from '../planner/archive-upgrade.mjs'
 import { createStagedLessonStore } from '../shared/lessons/staged-lessons.mjs'
 
-// 仅服务端入口使用 import.meta.glob：本地隔离测试副本显式放置 .local/lessons/manifest.json 时才注入，
-// 默认构建 glob 为空对象 -> 装载器收到 undefined 返回 null；绝不进入浏览器包或 public。
-const stagedLessonModules = import.meta.glob<unknown>('../.local/lessons/manifest.json', { eager: true, import: 'default' })
-const stagedLessons = createStagedLessonStore(Object.values(stagedLessonModules)[0] ?? null)
+// Vite 仅在 Worker 输出中填充已验真题、显式覆盖课片或调试用空值。
+declare const __SPRINT_EXAM_PACK_2024_2026__: unknown
+const stagedLessons = createStagedLessonStore(__SPRINT_EXAM_PACK_2024_2026__)
 
 const { catalog, items, drills, bank } = publish({
   bank: Object.values(import.meta.glob<object>('../bank/*.json', { eager: true, import: 'default' })),

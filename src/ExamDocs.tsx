@@ -24,7 +24,7 @@ type Point = CockpitData['points'][string]
 type OpenDoc = (hash: string) => void
 type Slot = {
   number: number, score: string | null, hasFig: boolean, topics: string[], selfTests: string[],
-  figDefaultOpen: boolean, sample?: string, legacyLesson?: { id: string }
+  figDefaultOpen: boolean, sample?: string, legacyLesson?: { id: string, originalExam?: true }
 }
 export type Paper = { year: number, slots: Slot[] }
 
@@ -74,7 +74,7 @@ export function ExamHits({ info, point, openDoc, origin, expand }: {
   const group = tags[info.subject].groups.includes(point.domain) ? point.domain : 'all'
   const rows = hits.map(q => {
     const key = q.year + '/' + q.number
-    const label = <span key={key}><b>{q.year} 年 · 第 {q.number} 题</b><small>{scoreText(q)}</small></span>
+    const label = <span key={key}><b>{q.year} 年 · 第 {q.number} 题</b><small>{scoreText(q)} · {q.legacyLesson?.originalExam ? '真题' : q.legacyLesson ? '仅配套解析' : '未收录原题'}</small></span>
     return info.subject === 'math' ?
       <Link key={key} className="exam-hit" to="/solve/$year/$q" params={{ year: String(q.year), q: String(q.number) }}
         search={{ fromCockpit: origin }}>{label}去做题 ›</Link> :
@@ -88,7 +88,7 @@ export function ExamHits({ info, point, openDoc, origin, expand }: {
       <p>近三年相关真题 {hits.length} 道{summary.score && ' · 已知合计 ' + summary.score + ' 分'}</p>
       {summary.unknown > 0 && <small>{summary.unknown} 题未单列分值，未计入合计。</small>}
       <small>{point.domain === '概率' ? '按真题课件关联，专项练习单独记录。' : '按章节关键词关联，分值为整题分值。'}</small>
-      <small>原题未收录，可用自编题练习部分知识点。</small>
+      <small>{hits.some(q => q.legacyLesson) ? '标有真题的题位可查看原卷题面，配套练习单独记录。' : '原题未收录，可用自编题练习部分知识点。'}</small>
       {rows.slice(0, 3)}
       {rows.length > 3 && <details open={origin.more} onToggle={e => expand(e.currentTarget.open)}>
         <summary>其余 {rows.length - 3} 道真题</summary>{rows.slice(3)}
@@ -169,7 +169,7 @@ function SlotBody({ info, paper, slot, origin }: { info: CockpitData, paper: Pap
     let on = true
     setSlotState({ forPath: path, status: 'loading', legacyId: null })
     setShowSample(false)
-    read<{ legacyLesson?: { id: string } }>(query.value)
+    read<{ legacyLesson?: { id: string, originalExam?: true } }>(query.value)
       .then(d => { if (on) setSlotState({ forPath: path, status: 'ready', legacyId: d.legacyLesson?.id ?? null }) })
       .catch(() => { if (on) setSlotState({ forPath: path, status: 'error', legacyId: null }) })
     return () => { on = false }
@@ -191,19 +191,19 @@ function SlotBody({ info, paper, slot, origin }: { info: CockpitData, paper: Pap
   }
   if (legacyId && !showSample) {
     return <div className="paper-body">
-      <LegacyLessonView key={legacyId} lessonId={legacyId} request={read}
+      <LegacyLessonView key={legacyId} lessonId={legacyId} request={read} score={slot.score}
         allowSample={hasSample} onShowSample={hasSample ? () => setShowSample(true) : undefined}/>
     </div>
   }
   return <div className="paper-body">
     {legacyId && showSample && <div data-source-kind="sample">
       <p className="paper-note" role="status">
-        <b>本机自编练习样例（单独入口）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
+        <b>自编练习样例（单独入口）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
       </p>
       <PaperPractice key={path} path={path} eager={slot.figDefaultOpen}/>
     </div>}
     {!legacyId && hasSample && <div data-source-kind="selfmade">
-      <p className="paper-note">本机自编题（该题位未挂载本地原解析）。</p>
+      <p className="paper-note">自编题（该题位缺少原解析）。</p>
       <PaperPractice key={path} path={path} eager={slot.figDefaultOpen}/>
     </div>}
     {!legacyId && !hasSample && <p className="paper-note" data-source-kind="empty">原卷题面未收录，答案整理中。暂无配套讲解，可先看本卷其他自编题。</p>}
@@ -242,8 +242,8 @@ export function ExamDoc({ info, paper, focus, origin, openDoc }: {
         <button ref={active ? current : null} type="button" aria-expanded={active}
           onClick={() => setSelected(active ? undefined : q.number)}>
           <b>第 {q.number} 题</b>
-          <span>{q.legacyLesson?.id ? q.sample ? '含原解析 · 可切换样例' : '含原解析' : q.sample ?? '原卷题位'}</span>
-          <small>{scoreText(q)}{q.hasFig && ' · 原题有图'}</small>
+          <span>{q.legacyLesson?.originalExam ? '真题 · 配套解析' : q.legacyLesson?.id ? q.sample ? '含原解析 · 可切换样例' : '含原解析' : q.sample ?? '原卷题位'}</span>
+          <small>{scoreText(q)}{!q.legacyLesson?.originalExam && (q.legacyLesson ? ' · 仅配套解析' : ' · 缺原题')}{q.hasFig && ' · 原题有图'}</small>
         </button>
         {active && <SlotBody info={info} paper={paper} slot={q} origin={origin}/>}
       </section>

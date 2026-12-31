@@ -1,5 +1,6 @@
 /* 数学年卷与逐题：沿用 exams.css 的卡片风格，横竖屏与触控均不溢出 */
 
+.paper-note.mp-original-note { background: var(--color-success); color: var(--color-brand) }
 .mp-meta { color: #4b6b62; margin: 0 }
 .mp-stem { background: white; border-radius: 18px; padding: 18px }
 .mp-title { font-size: 18px; margin: 0 0 8px }
