@@ -1,4 +1,4 @@
-// 私有旧解析的服务端多用户运行态：所有解锁由服务端作答/求助记录决定，绝不采信客户端解锁列表。
+// 课片的服务端多用户运行态：所有解锁由服务端作答/求助记录决定，绝不采信客户端解锁列表。
 // 记录按 user + 原ID + 原字节 SHA 摘要 + 分问隔离，不与样例成绩或原创掌握合并；reset 一并清除。
 import paperPractice from '../../catalog/paper-practice.json' with { type: 'json' };
 const USER_KEY_PREFIX = 'lessonRuntime/';

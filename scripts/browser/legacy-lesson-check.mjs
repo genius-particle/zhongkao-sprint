@@ -1,4 +1,4 @@
-// 私有旧解析 Chromium 端到端检查（仅 MagicPad 3 横屏 1220×814；在已构建并启动的隔离副本宿主上运行）。
+// 真题与配套解析 Chromium 端到端检查（仅 MagicPad 3 横屏 1220×814；在已构建并启动的隔离副本宿主上运行）。
 // 用法：node scripts/browser/legacy-lesson-check.mjs [port] [--port 4317] [--host 127.0.0.1] [--screenshots <目录>]
 // 默认不写截图；只有显式传 --screenshots/--out 或 LEGACY_LESSON_EVIDENCE 时才落截图文件。
 import assert from 'node:assert/strict';
@@ -42,7 +42,7 @@ async function snap(page, name, list) {
 }
 
 const pre = await api(userA, 'GET', '/me/lessons');
-assert.equal(pre.status, 200, '未检测到已显式装载的旧解析材料');
+assert.equal(pre.status, 200, '未检测到已装载的课片');
 const activeList = pre.data?.items ?? [];
 assert.ok(activeList.length >= 3, '活跃旧解析清单不足');
 
@@ -64,7 +64,7 @@ for (const s of activeList) {
 
 function bySlot(slot) {
   const s = activeList.find(x => x.slot === slot);
-  assert(s, '暂存材料缺少必需题位：' + slot);
+  assert(s, '课片清单缺少必需题位：' + slot);
   return s.id;
 }
 function pickForSubject(subjFull) {
@@ -86,11 +86,11 @@ const c13Id = bySlot('chemistry/2026/13');
 const phys21Id = bySlot('physics/2026/21');
 const phys22Id = bySlot('physics/2026/22');
 const drawSample = [...views.values()].find(v => v.parts.some(p => p.mode === 'draw'));
-assert(drawSample, '暂存材料缺少作图样本');
+assert(drawSample, '课片清单缺少作图样本');
 const explainSample = [...views.values()].find(v => v.parts.some(p => !p.answerable));
-assert(explainSample, '暂存材料缺少非提交讲解单元样本');
+assert(explainSample, '课片清单缺少非提交讲解单元样本');
 const assetSample = [...views.values()].find(v => v.stem.figures.some(f => f.kind === 'asset' && f.assetRef));
-assert(assetSample, '暂存材料缺少可显示的原始题图样本');
+assert(assetSample, '课片清单缺少可显示的原始题图样本');
 
 // 图像资产 HTTP 无身份 401 / 有身份 200
 const firstAssetRef = assetSample.stem.figures.find(f => f.kind === 'asset' && f.assetRef).assetRef;
@@ -877,7 +877,7 @@ async function checkLessons(context) {
 
   // 独立页：无样例的化学 2026/1 不应出现空白样例入口；有样例的原解析保留单独入口功能。
   const chemLesson = activeList.find(x => x.slot === 'chemistry/2026/1');
-  assert(chemLesson, '暂存材料应包含化学 2026 第 1 题原解析');
+  assert(chemLesson, '课片清单应包含化学 2026 第 1 题原解析');
   const chemView = await api(userA, 'GET', '/me/lessons/item/' + chemLesson.id);
   assert.equal(chemView.status, 200);
   assert.equal(chemView.data.paperSample, false, '化学 2026 第 1 题应无驾驶舱样例');

@@ -15,7 +15,7 @@ export type { LessonPlayerActions }
 
 type Request = <T>(path: string, input?: object, lessonRevision?: number) => Promise<T>
 
-// 私有旧解析 HTTP 容器：连接 /api/me/lessons 接口与通用 LessonPlayer。
+// 课片 HTTP 容器：连接 /api/me/lessons 接口与通用 LessonPlayer。
 type SamplePrompt = {
   title?: string, stem?: string, options?: string[], figure?: { path: string, labels: { x: number, y: number, text: string }[] }
 }
