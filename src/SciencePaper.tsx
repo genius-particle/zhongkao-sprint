@@ -14,7 +14,7 @@ type Status = 'none' | 'partial' | 'fix' | 'done'
 type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
 type Part = { given: string | null, id: string, prompt: string, state: 'none' | 'right' | 'wrong', refAnswer: string | null }
 
-type LegacyBadge = { id: string, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
+type LegacyBadge = { id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
 type SlotSummary = {
   number: number, title: string, sample: boolean, score: string | null,
   mode: 'explain' | 'paper', done: number, required: number, status: Status, legacyLesson?: LegacyBadge,
@@ -63,7 +63,7 @@ function YearButtons({ subject, years, current, from }: {
   return <fieldset className="science-years" aria-label="切换年份">
     {years.map(paper => <Link key={paper.year} className="ck-light" aria-pressed={paper.year === current}
       to={yearRoute(subject)} params={{ year: String(paper.year) }} search={{ fromCockpit: from }}>
-      {paper.year} 年 · {paper.slots.some(slot => slot.legacyLesson) && '样例 · '}{STATUS_TEXT[paper.status]} ›
+      {paper.year} 年 · {paper.slots.some(slot => slot.legacyLesson?.originalExam) ? '含真题' : (paper.slots.some(slot => slot.legacyLesson) ? '样例 · ' : '') + STATUS_TEXT[paper.status]} ›
     </Link>)}
   </fieldset>
 }
@@ -120,14 +120,15 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart, init
   const picture = detail.figure && <Diagram label={detail.title} figure={detail.figure}/>
   return <div className="science-paper science-question">
     {detail.legacyLesson && showSample && <p className="science-meta" role="status">
-      <b>本机自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
     </p>}
     <OriginBack from={from}/>
     <Link className="back" to={yearRoute(subject)} params={{ year: String(year) }} search={{ fromCockpit: from }} hash={'q=' + number}>‹ 返回{year} 年卷面</Link>
     <h1>{year} 年{subjectNames[subject]} · 第 {number} 题</h1>
     <p className="science-meta">
       <b>{paperMode ? '做卷 · 自评' : '讲解 · 提交判分'}</b>
-      {detail.legacyLesson ? ' · 本机自编题' : ' · 自编题'}
+       · 自编题
+      {!detail.legacyLesson?.originalExam && ' · 原卷题面未收录'}
       {detail.score ? ' · ' + detail.score + ' 分' : ' · 分值未单列'}
       <span>已答 {detail.done} / {detail.required} 问
         {detail.status !== 'none' && ' · ' + STATUS_TEXT[detail.status]}</span>
@@ -226,6 +227,7 @@ function SciencePaperView({ subject, year, request, from }: {
   }, [paper])
   if (failed) return <div className="science-paper"><Failed onRetry={reload}/></div>
   if (!years || !paper) return <p role="status">正在读取卷面…</p>
+  const originals = paper.slots.filter(s => s.legacyLesson?.originalExam).length
   const hasLegacy = paper.slots.some(s => s.legacyLesson)
 
   return <div className="science-paper science-list">
@@ -233,17 +235,17 @@ function SciencePaperView({ subject, year, request, from }: {
     <OriginBack from={from}/>
     <YearButtons subject={subject} years={years.years} current={paper.year} from={from}/>
     <h1>{paper.year} 年{subjectNames[subject]}卷</h1>
-    <p className="science-meta">{paper.slots.length} 题 · {hasLegacy ? '仅样例进度 · ' : '整卷'}{STATUS_TEXT[paper.status]}
+    <p className="science-meta">{paper.slots.length} 题 · {originals ? '真题 ' + originals + ' 道' : (hasLegacy ? '仅样例进度 · ' : '整卷') + STATUS_TEXT[paper.status]}
       <small>{hasLegacy
-        ? '含原解析的题位显示旧版题面与解析，其余题位为本机自编练习或空题位，成绩分开记录。'
+        ? '标有真题的题位先看原卷，其余题位仅有配套解析或自编题。样例进度单独记录。'
         : '本卷使用原创练习。自评题对照答案再标记，判分题提交后计入进度。'}</small></p>
     <ol className="science-slots">
-      {paper.slots.map(slot => <li key={slot.number} className="science-slot" id={'q=' + slot.number} data-status={slot.status} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
+      {paper.slots.map(slot => <li key={slot.number} className="science-slot" id={'q=' + slot.number} data-status={slot.legacyLesson?.originalExam ? undefined : slot.status} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
         <Link to="/item/$id" params={{ id: itemId(subject, paper.year, slot.number) }} search={{ fromCockpit: from }}>
           <b>第 {slot.number} 题</b>
-          <span>{slot.legacyLesson ? '含原解析 · 旧版题面与解析' : (slot.mode === 'paper' ? '做卷 · 自评' : '讲解 · 判分') + (slot.sample ? ' · 自编题' : '')}</span>
-          <small>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问
-            {slot.score ? ' · ' + slot.score + ' 分' : ' · 分值未单列'}</small>
+          <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.mode === 'paper' ? '做卷 · 自评' : '讲解 · 判分') + (slot.sample ? ' · 自编题' : '')}</span>
+          <small>{!slot.legacyLesson?.originalExam && <>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问 · </>}
+            {slot.score ? slot.score + ' 分' : '分值未单列'}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
           <em>进入本题 ›</em>
         </Link>
       </li>)}

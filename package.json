@@ -16,6 +16,7 @@
     "release:switch": "node scripts/release/cli.mjs switch",
     "release:rollback": "node scripts/release/cli.mjs rollback",
     "start": "vite build && node scripts/server.mjs",
+    "exams:import": "node scripts/import-exams.mjs",
     "replay": "node scripts/replay.mjs",
     "test": "node --test",
     "dev": "vite build && vite preview",

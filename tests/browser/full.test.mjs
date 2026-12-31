@@ -60,6 +60,19 @@ test('首跑两端各 15 组，显式重试只跑失败项，重试通过仍保�
   ])
 })
 
+test('自动完整回归在两端显式使用空包以覆盖缺题与自编样例', async () => {
+  const hosts = []
+  const ok = await runSuite(options([]), () => {}, async (name, _, __, notify) => {
+    if (name === 'first') notify({ stage: '跨日重启' })
+    return true
+  }, async (host, batch, _, empty) => {
+    hosts.push([host, empty])
+    await batch(host === 'Node' ? 4317 : 4328)
+  })
+  assert.equal(ok, true)
+  assert.deepEqual(hosts, [['Node', true], ['Worker', true]])
+})
+
 test('不自动重试，首稿未实际完成跨日回放时禁止报通过', async () => {
   for (const complete of [true, false]) {
     const rows = []
@@ -303,7 +316,10 @@ test('重启复用各端虚构学档，重建失败也先卸载再还原空构�
         actions.push(present ? 'build' : 'restore')
         if (fail && actions.length > 1 && present) throw Error('构建中断')
       },
-      hostRunner: async (host, run) => run(host === 'Node' ? 4317 : 4328),
+      hostRunner: async (host, run, _, empty) => {
+        assert.equal(empty, !active)
+        await run(host === 'Node' ? 4317 : 4328)
+      },
       check: async (origin, account, stage, previous) => {
         accounts.add(account)
         actions.push(stage)

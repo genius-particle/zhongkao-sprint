@@ -1,5 +1,5 @@
-// 显式离线暂存输入的纯装载器：只认调用方传入的清单对象（Node fs 或 Worker 专用 import.meta.glob），
-// 本模块不读文件系统、不含旧库路径、不联网；清单缺省返回 null（默认无旧解析材料）。
+// 纯装载器只认宿主传入的清单对象（内置真题或显式覆盖），
+// 本模块不读文件系统、不含旧库路径、不联网；清单缺省返回 null（空包调试模式）。
 import { importLegacyLessons, LessonImportError } from './legacy-lessons.mjs';
 
 export const LESSON_STAGE_SCHEMA = 'private-lessons-stage/1';
@@ -14,13 +14,14 @@ export function base64ToBytes(b64) {
   return bytes;
 }
 
-export function createStagedLessonStore(manifest) {
+export function createStagedLessonStore(manifest, examBindings) {
   if (manifest === undefined || manifest === null) return null;
   if (typeof manifest !== 'object' || Array.isArray(manifest) || manifest.schema !== LESSON_STAGE_SCHEMA ||
       !Array.isArray(manifest.entries)) {
     throw new LessonImportError('E_STAGE', '暂存材料清单格式不符');
   }
   const rawById = {}, expectedSha256 = {}, slotById = {}, historyById = {}, extraConditionsById = {}, attributionById = {}, assets = {};
+  const originalExamById = Object.create(null);
   const supplementalFiguresById = Object.create(null);
   const seenEntryIds = new Set();
   const attributionSeenIds = new Set();
@@ -34,6 +35,10 @@ export function createStagedLessonStore(manifest) {
         (entry.attribution !== undefined || attributionSeenIds.has(entry.id))) {
       throw new LessonImportError('E_STAGE', '暂存条目 id 重复且涉及署名登记');
     }
+    if (seenEntryIds.has(entry.id) && (entry.originalExam !== undefined || Object.hasOwn(originalExamById, entry.id))) {
+      throw new LessonImportError('E_ORIGINAL_EXAM', '原卷题目重复');
+    }
+    if (entry.originalExam !== undefined) originalExamById[entry.id] = entry.originalExam;
     seenEntryIds.add(entry.id);
     if (entry.attribution !== undefined) attributionSeenIds.add(entry.id);
     rawById[entry.id] = entry.raw;
@@ -48,5 +53,5 @@ export function createStagedLessonStore(manifest) {
   for (const [key, b64] of Object.entries(manifest.assets ?? {})) {
     assets[key] = base64ToBytes(b64);
   }
-  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, attributionById, assets });
+  return importLegacyLessons({ rawById, expectedSha256, slotById, historyById, extraConditionsById, supplementalFiguresById, originalExamById, attributionById, assets }, examBindings);
 }

@@ -111,7 +111,7 @@ export async function handleRequest(request, practice, catalog, reports, identit
     if (!user) return reply(401);
     return handlePaperSample(practice, catalog, user, paper);
   }
-  // 私有本地旧解析：显式离线装载后才开放；仅活跃原 ID，历史保留件与样例隔离；所有解锁均由服务端记录决定。
+  // 课片接口使用内置真题或显式覆盖的清单；仅活跃原 ID，历史保留件与样例隔离；所有解锁均由服务端记录决定。
   if (url.pathname === '/api/me/lessons' || url.pathname.startsWith('/api/me/lessons/')) {
     if (!user) return lessonReply(401, { error: 'unauthenticated' });
     const svc = practice.lessons;

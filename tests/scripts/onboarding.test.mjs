@@ -166,6 +166,19 @@ test('教学许可列明开放材料、署名及排除范围，入口文档同�
   }
 });
 
+test('真题附件独立说明与各入口一致，明确第三方权利边界', () => {
+  const license = readText('CONTENT-LICENSE.md').split('## 真题附件独立许可说明')[1];
+  assert.match(license, /不扩大第三方权利许可范围/);
+  assert.match(license, /papers\/originals\/index\.json/);
+  for (const path of ['CONTENT-LICENSE.md', 'NOTICE.md', 'README.md', 'AGENTS.md']) {
+    const doc = readText(path);
+    for (const term of ['GitHub', '公开分发', '来源平台', '183 份原解析', '103 张', '228 张', 'papers/originals/']) {
+      assert.ok(doc.includes(term), path + ' ' + term);
+    }
+    assert.doesNotMatch(doc, /默认不含原题图文|未暂存时保持默认空内容|未收录原题图文/);
+  }
+});
+
 test('新增自有内容沿用开放许可，外来材料和来源不明的材料不能套用默认值', () => {
   for (const path of ['CONTENT-LICENSE.md', 'CONTRIBUTING.md', '.agents/skills/content-change/SKILL.md']) {
     const text = readText(path);

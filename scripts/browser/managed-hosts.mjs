@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:net'
@@ -202,7 +202,15 @@ export async function checkHealth(origin, phase) {
 }
 
 // 严格端口，必须先收到本子进程的监听通知，不能把碰巧已在运行的服务当作测试宿主。
-export async function withHost(host, run, phase = () => {}) {
+export function buildForChecks(empty) {
+  const result = spawnSync(process.execPath, [vite, 'build'], {
+    cwd: repoRoot, windowsHide: true, stdio: 'ignore', timeout: 600000,
+    env: { ...process.env, SPRINT_EMPTY_EXAMS: empty ? '1' : '0' },
+  })
+  assert.equal(result.status, 0)
+}
+
+export async function withHost(host, run, phase = () => {}, empty = false) {
   phase('分配端口')
   const port = await availablePort()
   const origin = localOrigin(port)
@@ -212,7 +220,7 @@ export async function withHost(host, run, phase = () => {}) {
   // 两个宿主都通过 Vite preview 启动。非交互管道须恢复读取才能收到 end。
   const child = spawn(process.execPath, ['--import', 'data:text/javascript,process.stdin.resume()', ...args], {
     cwd: repoRoot, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'],
-    env: { ...process.env, PORT: String(port), NO_COLOR: '1', CI: 'false' },
+    env: { ...process.env, SPRINT_EMPTY_EXAMS: empty ? '1' : '0', PORT: String(port), NO_COLOR: '1', CI: 'false' },
   })
   const ready = Promise.withResolvers()
   let tail = ''
