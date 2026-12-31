@@ -29,11 +29,21 @@ test('两个 CI 任务安装依赖前都检查 Node.js 下限，保留横屏验�
   assert.equal(scripts['browser:landscape'], scripts['first-draft:check']);
 });
 
-test('GitHub CI 固定只读检出与 Node 版本，保留两组冻结安装及检查', () => {
+const workspaceStep = '      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"';
+
+test('GitHub CI 固定只读检出与 Node 版本，仅信任当前工作区，保留两组冻结安装及检查', () => {
   const readWorkflow = host => readFileSync(repoPath('.' + host + '/workflows/ci.yml'), 'utf8').replaceAll('\r\n', '\n');
   const github = readWorkflow('github');
   const gitea = readWorkflow('gitea');
   verifyWorkflow(github, gitea);
+  const lines = github.split('\n');
+  for (const [index, line] of lines.entries()) {
+    if (line !== workspaceStep) continue;
+    for (const replacement of [[], [line, line], [line.replace('$GITHUB_WORKSPACE', '*')]]) {
+      const changed = lines.toSpliced(index, 1, ...replacement).join('\n');
+      assert.throws(() => verifyWorkflow(changed, gitea), assert.AssertionError);
+    }
+  }
   for (const [before, after] of [
     ['contents: read', 'contents: write'],
     ['persist-credentials: false', 'persist-credentials: true'],
@@ -48,19 +58,22 @@ test('GitHub CI 固定只读检出与 Node 版本，保留两组冻结安装及�
 function verifyWorkflow(github, gitea) {
   const jobs = github.split('    container: node:24.13.0-trixie\n');
   assert.equal(jobs.length, 3);
+  assert.doesNotMatch(jobs[0], /safe\.directory/i);
   assert.ok(jobs[0].includes('\non: [push, pull_request]\npermissions:\n  contents: read\njobs:\n'));
   for (const job of jobs.slice(1)) {
     const steps = job.split('    steps:\n')[1].split('\n');
-    assert.deepEqual(steps.slice(0, 4), [
+    assert.deepEqual(steps.slice(0, 5), [
       '      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2',
       '        with:',
       '          persist-credentials: false',
+      workspaceStep,
       '      - run: node scripts/check-node.mjs',
     ]);
-    assert.match(steps[4].trim(), /^- run: npx --yes pnpm@10\.34\.5 install (?:--prod )?--frozen-lockfile --ignore-scripts$/);
+    assert.equal(job.match(/safe\.directory/gi)?.length, 1);
+    assert.match(steps[5].trim(), /^- run: npx --yes pnpm@10\.34\.5 install (?:--prod )?--frozen-lockfile --ignore-scripts$/);
   }
   const commands = text => text.split('\n').filter(line => line.startsWith('      - run: '));
-  assert.deepEqual(commands(github), commands(gitea));
+  assert.deepEqual(commands(github).filter(line => line !== workspaceStep), commands(gitea));
   assert.equal(github.match(/- uses:/g)?.length, 2);
   assert.doesNotMatch(github, /write|secrets|pull_request_target|publish|deploy|run: [|>]/i);
 }

@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: node scripts/check-node.mjs
       - run: npx --yes pnpm@10.34.5 install --prod --frozen-lockfile --ignore-scripts
       - run: node scripts/check.mjs
@@ -24,6 +25,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: node scripts/check-node.mjs
       - run: npx --yes pnpm@10.34.5 install --frozen-lockfile --ignore-scripts
       - run: npx --yes pnpm@10.34.5 lint
