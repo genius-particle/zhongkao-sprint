@@ -422,13 +422,16 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
     <details className="ll-source-details">
       <summary>来源与记录说明</summary>
       <p className="ll-meta" data-source-detail="1">
-        来源 {view.source.exam}
+        来源 {view.source.exam?.replace(/(?:私有|本机)校订/g, '校订')}
         {view.source.author
           ? (view.source.attributionAuthor ? ` · 原题署名 ${view.source.author}` : ` · ${view.source.author}`)
           : ''} · 修订 {view.sourceSha256.slice(0, 8)}
         {view.exactTranscript === false && <span className="ll-flag-note"> · {transcriptNote}（{view.flagLabels.join('、')}）</span>}
       </p>
-      <p className="ll-meta" data-source-detail="1">配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与样例成绩合并。</p>
+      <p className="ll-meta" data-source-detail="1">
+        {view.flags.includes('cross-item-adapted') && '本题的配套练习为真题改编。'}
+        配套解析的题目可能拆问或改写，学习记录单独保存。求助或看讲解后的答对不计独立掌握，也不与自编样例成绩合并。
+      </p>
     </details>
 
     <div className="ll-source-actions">
