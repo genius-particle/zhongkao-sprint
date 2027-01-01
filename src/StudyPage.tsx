@@ -5,15 +5,15 @@ import { Fragment, type KeyboardEvent, useCallback, useEffect, useEffectEvent, u
 import { Account, api, identity, selectedKey, StudyConnectionError, watchAccount, type Student } from './Identity'
 import { accessRestored } from './studyFetch'
 import { clearMarks, syncMarks } from './offline'
-import { clearPersonalProfile } from './personal/store'
-import { parseQuestionRef, type QuestionRef } from '../shared/runtime/player-ref.mjs'
-import { PlayerStage } from './player/PlayerStage'
 import { useStudyTime } from './useStudyTime'
 import { lazyView, LoadFailure } from './lazyView'
 import { archiveLink, studySearch, type Search, type PaperTarget } from './routeSearch'
 import { StudyHome, type StudyData } from './StudyHome'
 import { FirstTransfer } from './TodayProgress'
 import { createAnswerSubmission } from './answerSubmission'
+import { clearPersonalProfile } from './personal/store'
+import { parseQuestionRef, type QuestionRef } from '../shared/runtime/player-ref.mjs'
+import { PlayerStage } from './player/PlayerStage'
 
 const Subjects = lazyView(() => import('./Subjects').then(m => m.Subjects))
 const SubjectOverview = lazyView(() => import('./Subjects').then(m => m.SubjectOverview))
