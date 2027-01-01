@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "chem-solution-recovery",
+  "subject": "chem",
+  "title": "盐水蒸发",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-down"
+    ],
+    "note": "围绕“计算溶质的质量分数”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9b_ch9_006",
+      "why": "根据溶质和溶液质量的变化计算溶质的质量分数。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9b_ch9_006",
+    "skill": "计算溶质的质量分数",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "100 克食盐水中含食盐 9 克，蒸发掉 25 克水，没有晶体析出，也没有液体溅出。剩余溶液中食盐的质量分数是多少？只填百分号前的数。",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "水减少了，溶质的质量保持不变。"
+      },
+      {
+        "id": "s2",
+        "say": "剩余溶液的质量为 100－25＝75 克，食盐的质量分数为 9÷75×100%＝12%。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "12",
+      "text": "剩余溶液的质量为 100－25＝75 克，食盐的质量分数为 9÷75×100%＝12%。"
+    }
+  }
+}

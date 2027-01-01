@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "chem-conservation-recovery",
+  "subject": "chem",
+  "title": "反应前已有的产物",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ],
+    "note": "围绕“用质量守恒定律推算质量”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch5_001",
+      "why": "确定称量范围，利用反应前后总质量相等推算未知量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch5_001",
+    "skill": "用质量守恒定律推算质量",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "密闭容器中原有甲 12 克、乙 7 克、丙 3 克。甲与乙反应只生成丙。反应结束后，甲剩余 2 克，乙恰好耗尽。这次反应新生成了多少克丙？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先算出实际参加反应的甲和乙各有多少克。原有的丙不计入新生成的质量。"
+      },
+      {
+        "id": "s2",
+        "say": "甲消耗了 12－2＝10 克，乙消耗了 7 克。根据质量守恒定律，新生成的丙有 10＋7＝17 克。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "17",
+      "text": "新生成的丙有 17 克，加上原有的 3 克，反应结束后共有 20 克丙。"
+    }
+  }
+}

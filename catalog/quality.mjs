@@ -79,6 +79,11 @@ function checkSource({ title, source, subject, practice, knowledge_points: point
   anchors(points, 'knowledge_points');
   requireField(points.some(p => p.id === practice?.topic), 'practice.topic');
   requireField(practice.grading === 'server', 'practice.grading');
+  if ('recovery' in practice) {
+    requireField(practice.recovery === true && practice.purpose === 'practice' &&
+      practice.difficulty === 'standard' && practice.skill && !('retest_stage' in practice),
+      'practice.recovery', '独立加练须为同技能标准练习，不得占用复测题');
+  }
   if (practice.skill !== undefined) prose(practice.skill, 'practice.skill');
   parts?.forEach((part, i) => {
     if (part.knowledge_points || points.length > 1) anchors(part.knowledge_points, 'parts[' + i + '].knowledge_points');

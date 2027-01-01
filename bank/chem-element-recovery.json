@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "chem-element-recovery",
+  "subject": "chem",
+  "title": "氧化铝中的铝",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ],
+    "note": "围绕“根据化学式求元素质量”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch4_008",
+      "why": "按化学式计算各元素的质量份数，再按比例换算样品中的元素质量。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch4_008",
+    "skill": "根据化学式求元素质量",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "一份纯氧化铝（Al₂O₃）样品的质量为 51 克。已知铝、氧的相对原子质量分别为 27、16。样品中铝元素的质量是多少克？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先根据化学式求铝元素在氧化铝中的质量分数。"
+      },
+      {
+        "id": "s2",
+        "say": "铝占 27×2＝54 份，氧占 16×3＝48 份。样品中铝元素的质量为 51×54÷（54＋48）＝27 克。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "27",
+      "text": "铝占 27×2＝54 份，氧占 16×3＝48 份。样品中铝元素的质量为 51×54÷（54＋48）＝27 克。"
+    }
+  }
+}

@@ -33,12 +33,40 @@ const cases = {
 };
 
 const stages = ['basic', 'retest', 'next', 'transfer'];
-test('物理四项技能均有常规、即时、隔日和迁移题', () => {
+const recovery = {
+  motion: [/18 秒.*90 米.*12 秒.*72 米.*全程平均速度是多少米每秒/, (90 + 72) / (18 + 12), 5.5],
+  circuit: [/3\.6 伏.*150 毫安.*阻值是多少欧/, 3.6 * 1000 / 150, 0.024],
+  density: [/81 克.*40 毫升.*70 毫升.*密度是多少克每立方厘米/, 81 / (70 - 40), 81 / 70],
+  power: [/半分钟.*900 牛.*6 米.*平均功率是多少瓦/, 900 * 6 / 30, 5400],
+};
+
+test('物理四项技能均有常规、即时、隔日和迁移题，另有一道可选独立加练', () => {
   const ids = Object.keys(topics).flatMap(name => stages.map(stage => name + '-' + stage));
   assert.deepEqual(Object.keys(cases).sort(), ids.sort());
+  assert.deepEqual(Object.keys(recovery).sort(), Object.keys(topics).sort());
+  const all = ids.concat(Object.keys(topics).map(name => name + '-recovery'));
   assert.deepEqual(readdirSync(bank).filter(f => f.startsWith('phys-') && f.endsWith('.json')).sort(),
-    ids.map(id => 'phys-' + id + '.json').sort());
+    all.map(id => 'phys-' + id + '.json').sort());
 });
+
+for (const [group, [condition, correct, wrong]] of Object.entries(recovery)) {
+  test('物理 ' + group + '-recovery', () => {
+    const [topic, book, skill] = topics[group];
+    const id = 'phys-' + group + '-recovery';
+    const item = JSON.parse(readFileSync(new URL(id + '.json', bank), 'utf8'));
+    assert.deepEqual([item.v, item.id, item.subject], [2, id, 'phys']);
+    assert.deepEqual(item.source.books, [book]);
+    assert.equal(item.knowledge_points[0].id, topic);
+    assert.deepEqual(item.practice, {
+      topic, skill, difficulty: 'standard', purpose: 'practice', order: 5, grading: 'server', recovery: true,
+    });
+    assert.match(item.stem.text, condition);
+    assert.equal(item.model.answer.kind, 'value');
+    assert.equal(gradeItemAnswer(item.model, String(correct)).result, 'ok');
+    assert.equal(gradeItemAnswer(item.model, String(wrong)).result, 'wrong');
+    assert.equal(gradeItemAnswer(item.model, ' ').reason, 'empty');
+  });
+}
 
 for (const [slug, [numbers, ...checks]] of Object.entries(cases)) {
   test('物理 ' + slug, () => {

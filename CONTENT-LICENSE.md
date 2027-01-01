@@ -4,7 +4,7 @@
 
 下列项目自有教学内容、原创选择与编排、图稿适用 [知识共享署名—相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/)，标识为 `CC-BY-SA-4.0`。具体权利与条件以协议原文为准。
 
-- 本版在 `scripts/check.mjs` 的 `files` 中逐件登记、`source.exam` 为“原创”且 `source.license` 明示该标识的 223 道 JSON 练习（`bank/` 198 道、`drills/` 17 道、`content-v2/` 8 道），包括题件内的原创解析与自制示意图。作者、取材依据以各题 `source` 记录为准。
+- 本版在 `scripts/check.mjs` 的 `files` 中逐件登记、`source.exam` 为“原创”且 `source.license` 明示该标识的 231 道 JSON 练习（`bank/` 206 道、`drills/` 17 道、`content-v2/` 8 道），包括题件内的原创解析与自制示意图。作者、取材依据以各题 `source` 记录为准。
 - 原创教学文档仅含 [错题订正指南](STUDY.md)，作者为 Zhongkao Sprint contributors。
 - 九张历年卷共 183 个题位所配的自编样例，包括原创题干、选项、答案、讲解和配图。按学科、年份和题号去重后，`catalog/paper-practice.json` 有 104 道（数学 69、物理 24、化学 11），`papers/physics-samples.json` 补充 48 道，`papers/chemistry-samples.json` 补充 31 道。题位仅用于定位，本条许可涵盖项目自编题，原卷图文按下方独立说明处理。
 - 上述数学样例附带的 `papers/math-steps.json` 中 24 个题位的原创分步解析，以及 `papers/math.mjs` 中 `optionFigs` 的自制选项图（2024 年第 7 题，共 4 幅）。
@@ -36,8 +36,8 @@
 | --- | --- | --- |
 | `catalog/subjects.json` | 3 科、11 册 | 项目按学科、分册整理领域和卷面分值块 |
 | `catalog/topics.json` | 387 个考点 | 项目按章节、领域编排考点，记录先修关系 369 条、后续关系 369 条，另有 2 条辅助关联 |
-| `catalog/mounts.json` | 191 个考点，其中 25 个挂载了 223 个本地 ID | 项目将本地练习挂到考点，参考关联另见下表 |
-| `catalog/manifest.json` | 223 个上架 ID、0 对替换、0 个未挂载 | 项目维护的本地上架清单 |
+| `catalog/mounts.json` | 191 个考点，其中 25 个挂载了 231 个本地 ID | 项目将本地练习挂到考点，参考关联另见下表 |
+| `catalog/manifest.json` | 231 个上架 ID、0 对替换、0 个未挂载 | 项目维护的本地上架清单 |
 | `catalog/exam-tags.json` | 3 科、40 条自测映射、84 个标注题位、33 个默认展开题图的题位 | 项目根据卷面与考点整理的章节关键词、显示设置及资料索引 |
 | `catalog/news.json` | 3 个资讯标题 | 前两条为项目自拟指南《读懂数学卷面中的合计分值》《按领域梳理物理和化学考点》，第三条为项目整理的标题《2026-09-09-辽宁中考-2027 年考试政策与备考压力讨论》 |
 

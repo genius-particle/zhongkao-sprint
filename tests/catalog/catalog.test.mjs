@@ -151,7 +151,7 @@ test('地图仅列可见题，不发复测、答案、历史素材或学情，�
   assert.ok(Object.keys(catalog.parts).length);
   assert.ok(Object.keys(catalog.figures).length);
   assert.ok(catalog.news.groups.every(group => group.count === group.titles.length));
-  assert.equal(items.length + bank.length + drills.length, 223);
+  assert.equal(items.length + bank.length + drills.length, 231);
   const call = (key, user = randomUUID(), method = 'GET') => handleRequest(
     new Request('http://localhost/api/me/subjects/' + key + '/map',
       { method, headers: user ? { 'X-Study': user } : {} }), null, catalog);

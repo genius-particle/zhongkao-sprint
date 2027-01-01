@@ -157,7 +157,7 @@ test('教学许可列明开放材料、署名及排除范围，入口文档同�
       assert.ok(text.includes(term), path + ' ' + term);
     }
     if (path !== 'catalog/README.md') {
-      for (const term of ['223 道', '错题订正指南', '10 个动手实验', '3 道自测']) {
+      for (const term of ['231 道', '错题订正指南', '10 个动手实验', '3 道自测']) {
         assert.ok(text.includes(term), path + ' ' + term);
       }
     }

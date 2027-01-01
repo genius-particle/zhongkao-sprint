@@ -99,10 +99,10 @@ export const files = new Set([
   'tests/content/phys.test.mjs', 'tests/content/chem.test.mjs', 'tests/content/math.test.mjs', 'tests/content/integrated.test.mjs', 'tests/content/multipart.test.mjs',
   'shared/runtime/bank-graphs.mjs', 'tests/content/bank-graphs.test.mjs', 'src/BankGraph.tsx', 'src/Formula.tsx', 'src/keyed.ts', 'src/useRefresh.ts', 'src/formula.css',
   'src/Bank.tsx', 'src/bank.css',
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-classification-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-conservation-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-element-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-solution-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-classification-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-conservation-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-element-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-solution-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-linear-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-probability-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-quadratic-' + s + '.json'),
@@ -138,10 +138,10 @@ export const files = new Set([
   ...['basic', 'next', 'retest', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-002-replace-' + s + '.json'),
   ...['basic', 'next', 'retest', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-002-space-' + s + '.json'),
   ...['archery', 'basic', 'next', 'retest', 'sprout', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-003-frequency-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-circuit-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-density-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-motion-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-power-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-circuit-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-density-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-motion-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-power-' + s + '.json'),
   'shared/runtime/practice.mjs', 'tests/runtime/practice.test.mjs', 'tests/content/retained.test.mjs', 'shared/runtime/http.mjs',
   'shared/runtime/practice-tasks.mjs', 'shared/runtime/study-snapshot.mjs',
   'shared/runtime/http-reply.mjs', 'shared/runtime/http-lessons.mjs',
@@ -189,7 +189,7 @@ const rules = new Map([
 
 const licenseSha256 = new Map([
   ['LICENSE', '861f428bb853345a14488ca9cc02dce56d1a3bbe3bd828e45b7a3a30940905eb'],
-  ['CONTENT-LICENSE.md', '2093219900c2a304e6ed05cd8eefe8711be81da70aa63e8c330b34656275dfe6'],
+  ['CONTENT-LICENSE.md', 'e95c1b485227d4845b619ae13e60c119e65fa73db7951acdb2c829ee1d686ead'],
   ['THIRD_PARTY_NOTICES.txt', '8a2ed6b9e23e1b5568b6c09465395580d84dd8fc259a4683cabb383d89ced3f8'],
 ]);
 

@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "phys-circuit-recovery",
+  "subject": "phys",
+  "title": "辨认电阻阻值",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-9-full"
+    ],
+    "note": "围绕“运用欧姆定律”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_9_ch17_002",
+      "why": "用定值电阻两端的电压和通过它的电流建立数量关系。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_9_ch17_002",
+    "skill": "运用欧姆定律",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "定值电阻的标记磨损了。测得它两端的电压为 3.6 伏，通过它的电流为 150 毫安。它的阻值是多少欧？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "用电压除以电流，注意电流的单位。"
+      },
+      {
+        "id": "s2",
+        "say": "150 毫安等于 0.15 安，电阻为 3.6÷0.15＝24 欧。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "24",
+      "text": "150 毫安等于 0.15 安，电阻为 3.6÷0.15＝24 欧。"
+    }
+  }
+}
