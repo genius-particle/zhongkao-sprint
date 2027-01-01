@@ -109,7 +109,7 @@ test('学习日按北京日切、昨日仍连学，浏览标记与纯计时不�
   assert.equal(buildArchive({ tasks, events: [wrongRow, okRow], date: '2027-01-04' }).streak, 0);
 });
 
-test('学习记录倒序取最近 50 条，先修提示、加练来源与返回事件不入动态', () => {
+test('学习记录倒序取最近 20 条，纳入专项与先修判分，过滤无效事件', () => {
   const base = Date.UTC(2027, 0, 1, 0, 0, 0);
   const row = (id, extra = {}) => ({ id, item_id: 'a', topic: task.topic, skill: task.name,
     created_at: new Date(base + id * 1000).toISOString(), source: 'practice',
@@ -119,15 +119,16 @@ test('学习记录倒序取最近 50 条，先修提示、加练来源与返回�
     row(92, { kind: 'start' }), row(93, { kind: 'hint', source: 'prerequisite' }),
     row(94, { result: 'ok', grading: 'self' }), row(95, { created_at: '2027-01-03T00:00:00Z' }));
   const { events: dynamic, recent } = buildArchive({ tasks, events, date });
-  assert.equal(dynamic.length, 50);
-  assert.deepEqual(dynamic.map(r => r.id), Array.from({ length: 50 }, (_, i) => 55 - i));
-  assert.ok(dynamic.every(r => r.kind === 'attempt' && !['prerequisite', 'drill'].includes(r.source)));
+  assert.equal(dynamic.length, 20);
+  assert.deepEqual(dynamic.map(r => r.id), [91, 90, ...Array.from({ length: 18 }, (_, i) => 55 - i)]);
+  assert.ok(dynamic.every(r => r.kind === 'attempt'));
+  assert.deepEqual(recent, dynamic);
   assert.equal(recent.length, 20);
   // 统计不截断：先修与加练的真实判分仍计入 attempts。
   assert.equal(buildArchive({ tasks, events, date }).attempts, 57);
 });
 
-test('考点状态倒序取最近 50 条，坏时间、未来与空考点不入', () => {
+test('考点状态倒序取最近 20 条，坏时间、未来与空考点不入', () => {
   const base = Date.UTC(2027, 0, 1, 0, 0, 0);
   const list = Array.from({ length: 51 }, (_, i) =>
     ({ ts: new Date(base + i * 1000).toISOString(), pid: 'kt' + (i + 1),
@@ -136,16 +137,16 @@ test('考点状态倒序取最近 50 条，坏时间、未来与空考点不入'
     { ts: '2027-01-03T00:00:00Z', pid: 'ky', action: 'weak' },
     { ts: new Date(base).toISOString(), pid: '', action: 'weak' });
   const { pointEvents } = buildArchive({ tasks, events: [], date, points: { points: {}, events: list } });
-  assert.equal(pointEvents.length, 50);
-  assert.deepEqual(pointEvents.map(row => row.pid), Array.from({ length: 50 }, (_, i) => 'kt' + (51 - i)));
+  assert.equal(pointEvents.length, 20);
+  assert.deepEqual(pointEvents.map(row => row.pid), Array.from({ length: 20 }, (_, i) => 'kt' + (51 - i)));
 });
 
-test('仅有旧版错问的技能退出最近 50 条动态后仍保留只读历史', () => {
+test('仅有旧版错问的技能退出最近 20 条动态后仍保留只读历史', () => {
   const second = { ...task, name: '其他技能', questions: [{ id: 'c' }] };
   const events = [event(1, 'a', 'wrong', { version: 1 }),
     ...Array.from({ length: 50 }, (_, i) => event(i + 2, 'c', 'wrong', { skill: second.name }))];
   const archive = buildArchive({ tasks: [task, second], events, date, versions: new Map([['a', 2]]) });
-  assert.equal(archive.events.length, 50);
+  assert.equal(archive.events.length, 20);
   assert.ok(archive.events.every(row => row.itemId === 'c'));
   const old = archive.mistakes.find(row => row.name === task.name);
   assert.equal(old?.staleCount, 1);

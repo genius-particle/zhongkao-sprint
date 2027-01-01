@@ -42,6 +42,34 @@ function session() {
   return { get, put, request, practice, user, store, grade, at: time => { instant = time; } };
 }
 
+test('只做专项或只做先修短题，两种学档接口与首屏动态一致且换档隔离', async () => {
+  for (const [source, id, given] of [
+    ['drill', 'math-mt8b-ch23-002-intercept-start', '-2'],
+    ['prerequisite', 'math-mt8b-ch23-001-constant-term-check', 'A'],
+  ]) {
+    const { get, practice, user } = session();
+    const { result } = practice.grade({ id, given }, user);
+    const initial = practice.study(user).archive;
+    assert.deepEqual(initial.events.map(row => [row.source, row.itemId, row.result]), [[source, id, result]]);
+    for (const path of ['me/archive', 'me/profile/archive']) {
+      const data = await (await get(path)).json();
+      assert.deepEqual(data.events, initial.events);
+      assert.deepEqual(data.recent, initial.events);
+      assert.deepEqual((await (await get(path, randomUUID())).json()).events, []);
+    }
+  }
+});
+
+test('只看课产生课件动态，不计学习日与独立成绩', async () => {
+  const { practice, get, user } = session();
+  assert.ok(practice.lesson(user, { topic: 'mt_8b_ch23_001', kind: 'start', step: 1 }));
+  const archive = await (await get('me/archive')).json();
+  assert.deepEqual(archive.events.map(row => row.kind), ['lesson']);
+  assert.deepEqual(archive.recent, archive.events);
+  assert.deepEqual([archive.attempts, archive.independent, archive.studyDays], [0, 0, 0]);
+  assert.deepEqual((await (await get('me/archive', randomUUID())).json()).events, []);
+});
+
 test('H30/H31 空档读取不展示计划、不写轮换', async () => {
   const { get, store, user } = session();
   for (const path of ['me/archive', 'me/profile/archive']) {

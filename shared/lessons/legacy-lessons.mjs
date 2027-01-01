@@ -9,7 +9,7 @@ import { validWiring } from './lesson-wiring.mjs';
 import { PRIVATE_LESSON_SCOPE, clone, isPlainObject, unitsOf, answerSpecOf, effectiveModel, stepsOf, groupUnits } from './legacy-units.mjs';
 import { exactRationalTargetParts } from './legacy-math.mjs';
 import { grade } from './legacy-grade.mjs';
-import { clientQuestion, publicSource } from './legacy-question.mjs';
+import { clientQuestion, publicSource, unitSummary } from './legacy-question.mjs';
 import { clientStepFrame, clientStepBoardPreview, clientBoardPreview } from './legacy-boards.mjs';
 
 export { PRIVATE_LESSON_SCOPE, exactRationalTargetParts };
@@ -514,6 +514,11 @@ export function importLegacyLessons({ rawById = {}, expectedSha256 = {}, slotByI
     scoreMigrationBySlot: false,
     stats,
     summaryById: id => (lessons.has(id) ? summaryOf(lessons.get(id)) : null),
+    examShape(id) {
+      const r = lessons.get(id);
+      if (!r?.originalExam || slotIndex.get(r.slot)?.[0] !== id) return null;
+      return { slot: r.slot, progressKey: r.progressKey || r.sha256, parts: unitsOf(r.item).map(unitSummary) };
+    },
     clientQuestion: (id, options = {}) => clientQuestion(lessons.get(id), assetRefsByKey, options),
     clientStepFrame: (id, partKey, stepIndex, options = {}) => clientStepFrame(lessons.get(id), partKey, stepIndex, options),
     clientStepBoardPreview: (id, partKey, stepIndex, options = {}) => clientStepBoardPreview(lessons.get(id), partKey, stepIndex, options),

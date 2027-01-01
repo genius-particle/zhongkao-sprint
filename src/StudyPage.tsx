@@ -477,6 +477,8 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     }}
     identity={account}
   >
+    {view === 'knowledge' && from === 'archive' && search.archiveFrom === 'dynamics' &&
+      <Link className="back" {...archiveLink({ focus: 'dynamics', msub, mtopic })}>‹ 返回学档原位置</Link>}
     {report === 'news' ? <News/> : report ? <Parts from={report} user={user} data={data} api={api}/> :
     subject === 'all' ? <Subjects data={data}/> : subject ? <SubjectOverview
       key={JSON.stringify([subject, user, subject === 'math' && paper ? revision : null])}

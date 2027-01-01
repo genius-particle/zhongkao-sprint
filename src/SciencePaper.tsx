@@ -4,7 +4,7 @@ import { useRefresh } from './useRefresh'
 import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Origin } from './cockpitOrigin'
-import { Diagram, useSampleView } from './PaperPractice'
+import { Diagram, examProgressText, type LegacyBadge, useSampleView } from './PaperPractice'
 import { lazyView } from './lazyView'
 import './science-paper.css'
 
@@ -15,7 +15,6 @@ type Status = 'none' | 'partial' | 'fix' | 'done'
 type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
 type Part = { given: string | null, id: string, prompt: string, state: 'none' | 'right' | 'wrong', refAnswer: string | null }
 
-type LegacyBadge = { id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
 type SlotSummary = {
   number: number, title: string, sample: boolean, score: string | null,
   mode: 'explain' | 'paper', done: number, required: number, status: Status, legacyLesson?: LegacyBadge,
@@ -245,9 +244,10 @@ function SciencePaperView({ subject, year, request, from }: {
         <Link {...questionLink(subject, paper.year, slot.number, from)}>
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.mode === 'paper' ? '做卷 · 自评' : '讲解 · 判分') + (slot.sample ? ' · 自编题' : '')}</span>
-          <small>{!slot.legacyLesson?.originalExam && <>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问 · </>}
+          {slot.legacyLesson?.progress && <small>真题 · {examProgressText(slot.legacyLesson.progress)}</small>}
+          <small>{(!slot.legacyLesson?.originalExam || slot.status !== 'none') && <>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问 · </>}
             {slot.score ? slot.score + ' 分' : '分值未单列'}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
-          <em>进入本题 ›</em>
+          <em>{slot.legacyLesson?.progress ? '继续真题' : '进入本题'} ›</em>
         </Link>
       </li>)}
     </ol>

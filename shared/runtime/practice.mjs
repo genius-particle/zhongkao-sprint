@@ -131,6 +131,7 @@ export function createPractice(items, store = new Map(), clock = () => new Date(
       topics: knowledge.topics,
       versions: new Map(allItems.map(item => [item.id, item.v])),
       lessons: store.get('lesson-events/' + user) ?? [],
+      exams: [...lessonRuntime.examProgress(user).values()],
       legacy: user ? legacySummary(readLegacyArchive(store, user)) : null,
       time: { todaySeconds: daily.time.todaySeconds, totalSeconds: daily.time.totalSeconds } }) });
     return studySnapshot({ revision: revision(user), daily, tasks, drills, resume, knowledge, archive, events, groups, goal });

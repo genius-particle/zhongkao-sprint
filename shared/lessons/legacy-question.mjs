@@ -46,6 +46,12 @@ function unitModeOf(unit) {
   return kind === 'draw' ? 'draw' : kind === 'choice' ? 'choice' : kind === 'text' ? 'text' : 'value';
 }
 
+export function unitSummary(unit) {
+  const mode = unitModeOf(unit);
+  const answerable = mode !== 'explain-only';
+  return { id: unit.key, label: unit.label, mode, answerable, required: answerable && mode !== 'manual-review' };
+}
+
 export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = null, revealAnswers = [] } = {}) {
   if (!r) return null;
   const open = new Set(unlocked);
@@ -71,11 +77,11 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
     const limit = isPlainObject(stepLimits) && Number.isInteger(stepLimits[u.key]) ? stepLimits[u.key] : steps.length;
     const allowed = open.has(u.key) ? Math.max(0, Math.min(steps.length, limit)) : 0;
     const ans = answerSpecOf(u);
-    const mode = unitModeOf(u);
+    const summary = unitSummary(u);
+    const { mode } = summary;
     const view = {
-      id: u.key, label: u.label, unitLabel: unitDisplay.get(u.key)?.sub || u.label,
+      ...summary, unitLabel: unitDisplay.get(u.key)?.sub || u.label,
       stepLabel: unitDisplay.get(u.key)?.stepLabel || '整题作答', ask: u.ask,
-      answerable: isAnswerableUnit(u), required: isAnswerableUnit(u) && mode !== 'manual-review', mode,
       hasReferenceAnswer: typeof ans?.text === 'string' && ans.text.trim().length > 0,
       hasBoard: needsBoard(model), totalSteps: steps.length, stepsUnlocked: allowed > 0,
       ...(mode === 'wiring' ? { wiring: clone(r.wiring.get(u.key)) }

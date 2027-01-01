@@ -5,13 +5,12 @@ function counts() {
   return { attempts: 0, independent: 0, corrected: 0, helped: 0 };
 }
 
-// 动态只收真实学习动作来源；先修提示与加练来源只用于排程与推荐，不入动态。
-const dynamicSources = new Set(['practice', 'retest', 'next', 'transfer', 'weekly']);
+const recentLimit = 20;
 const byTimeDesc = (a, b) => (Date.parse(b.at ?? '') || 0) - (Date.parse(a.at ?? '') || 0);
 const later = (at, kept) => !kept || Date.parse(at) > Date.parse(kept) ? at : kept;
 
 export function buildArchive({ tasks, drills = [], events, date,
-  math, science, evidence, points, topics, versions, time, user, lessons, legacy, activityTimes = [] }) {
+  math, science, evidence, points, topics, versions, time, user, lessons, legacy, exams = [], activityTimes = [] }) {
   const visible = new Map();
   const skills = tasks.map(({ topic, name, level, due, status, stage, subject, questions }) => {
     const skill = { topic, name, level, due, status, stage, ...counts() };
@@ -31,7 +30,6 @@ export function buildArchive({ tasks, drills = [], events, date,
   const days = new Set();
   const ids = new Set();
   const requests = new Set();
-  const recent = [];
   const timeline = [];
   let todayCompleted = 0;
   let lastStudy = null;
@@ -148,12 +146,8 @@ export function buildArchive({ tasks, drills = [], events, date,
       }
     }
     ids.add(id);
-    if (dynamicSources.has(source) || historical) {
-      timeline.push({ ...row, ...(item.title && { title: item.title }),
-        ...(historical && { stale: true, ...(event.version !== undefined && { version: event.version }) }) });
-    }
-    recent.push(row);
-    if (recent.length > 20) recent.shift();
+    timeline.push({ ...row, ...(item.title && { title: item.title }),
+      ...(historical && { stale: true, ...(event.version !== undefined && { version: event.version }) }) });
   }
 
   for (const at of activityTimes) {
@@ -202,8 +196,8 @@ export function buildArchive({ tasks, drills = [], events, date,
     .filter(row => row && typeof row.pid === 'string' && row.pid && validTime(row.ts) &&
       studyDate(row.ts) <= date && ['none', 'learning', 'lit', 'weak'].includes(row.action))
     // 同时刻返回 0 保持写入时的倒序原序。
-    .sort((a, b) => (a.ts === b.ts ? 0 : a.ts < b.ts ? 1 : -1))
-    .slice(0, 50)
+    .sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts))
+    .slice(0, recentLimit)
     .map(row => {
       const topic = topicOf(row.pid);
       return { at: row.ts, pid: row.pid, action: row.action, name: topic?.name ?? row.pid,
@@ -239,13 +233,12 @@ export function buildArchive({ tasks, drills = [], events, date,
   if (streak >= 7) badges.push('streak-7');
   if (skills.some(skill => skill.level === 'mastered')) badges.push('mastered');
 
+  // 同一时刻按来源保留原有倒序。真题仅提供续做摘要，不参与样例计分和独立掌握。
+  const recent = timeline.reverse().concat(lessonRows, [...paper.rows].reverse(),
+    exams.filter(row => validTime(row.at) && studyDate(row.at) <= date))
+    .sort(byTimeDesc).slice(0, recentLimit);
   const archive = { studyDays: days.size, streak, todayCompleted, ...totals, skills,
-    recent: recent.reverse(), lastStudy, firstDay: [...days].sort()[0] ?? null, badges, mistakes,
-    // 各来源先各自倒序再归并；同时刻返回 0，保留已倒排的原序。
-    events: [...timeline].reverse()
-      .concat(lessonRows, [...paper.rows].reverse())
-      .sort((a, b) => (a.at === b.at ? 0 : a.at < b.at ? 1 : -1))
-      .slice(0, 50),
+    recent, events: recent, lastStudy, firstDay: [...days].sort()[0] ?? null, badges, mistakes,
     pointEvents, learningItems: classify('learning'), suggestedItems: classify('weak') };
   if (time && Number.isFinite(time.todaySeconds) && Number.isFinite(time.totalSeconds)) {
     archive.todaySeconds = time.todaySeconds;

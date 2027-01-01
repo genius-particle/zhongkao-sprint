@@ -70,18 +70,6 @@ type Skill = Counts & {
   status: string
   stage: string | null
 }
-type Row = {
-  id: number
-  itemId: string
-  partId?: string
-  label?: string
-  name: string
-  at: string
-  kind: 'attempt' | 'hint' | 'answer' | 'step'
-  result?: 'ok' | 'wrong'
-  given?: string
-  source: string
-}
 const subjects = [
   ['math', subjectNames.math, 120], ['physics', subjectNames.physics, 80], ['chemistry', subjectNames.chemistry, 50],
 ] as const
@@ -103,7 +91,7 @@ export type StudyData = {
   knowledge: KnowledgeData
   drills: (Question & { subject: Subject, topic: string, name: string, title: string, label: string, graph: boolean, weeklyOf?: string })[]
   plan: { minutes: number, items: PlanItem[], completedExtra: PlanItem[], additional: PlanItem[], activeExtra: PlanItem[], deferred: number }
-  archive: ArchiveInfo & Counts & { skills: Skill[], recent: Row[] }
+  archive: ArchiveInfo & Counts & { skills: Skill[] }
 }
 type Props = {
   data: StudyData

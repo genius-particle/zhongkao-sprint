@@ -78,21 +78,24 @@ test('看课、步进、求助和完成只改变本人接触证据，重置后�
   const after = practice.study(user);
   assert.deepEqual(after.tasks, before.tasks);
   // 课件动作进入学档动态：五条按写入倒序，题号与真实步号对应。
-  assert.deepEqual(after.archive.events.map(row => [row.action, row.step, row.lessonTopic]), [
-    ['complete', 3, graph], ['step', 3, graph], ['step', 2, graph],
-    ['help', 1, graph], ['start', 1, graph],
-  ]);
-  assert.ok(after.archive.events.every(row => row.kind === 'lesson' && row.name === graph));
-  // 除新增动态外整份学档不变：events 换回空数组后与 before 全等。
-  assert.deepEqual({ ...after.archive, events: [] }, before.archive);
+  const expected = [['complete', 3], ['step', 3], ['step', 2], ['help', 1], ['start', 1]]
+    .map(([action, step]) => ({ action, step, lessonTopic: graph, name: graph, kind: 'lesson',
+      at: '2027-03-03T01:00:00.000Z' }));
+  assert.deepEqual(after.archive.events, expected);
+  assert.deepEqual(after.archive.recent, expected);
+  // 除两份同源动态外，整份学档与看课前全等。
+  assert.deepEqual({ ...after.archive, events: [], recent: [] }, before.archive);
   assert.equal(after.knowledge.lessons[graph].completed, true);
   assert.equal(after.knowledge.lessons[graph].helped, true);
-  assert.deepEqual(practice.study(randomUUID()).knowledge.lessons, {});
-  assert.deepEqual(practice.study(randomUUID()).archive.events, []);
+  const other = practice.study(randomUUID());
+  assert.deepEqual(other.knowledge.lessons, {});
+  assert.deepEqual(other.archive.events, []);
+  assert.deepEqual(other.archive.recent, []);
   practice.reset(user);
   assert.equal((await record('start', 1)).status, 409);
   assert.deepEqual(practice.study(user).knowledge.lessons, {});
   assert.deepEqual(practice.study(user).archive.events, []);
+  assert.deepEqual(practice.study(user).archive.recent, []);
 });
 
 test('同考点技能分开排期，错题可定位，跨日仅返回已开放的复测', async () => {

@@ -654,6 +654,37 @@ async function checkLessons(context) {
   assert.equal(resumed.data.state[targetPart.id].helped, true, '刷新后目标分问求助记录丢失');
   assert(resumed.data.state[otherPart.id].unlockedSteps >= 1, '刷新后先前解锁记录丢失');
 
+  if (multi.originalExam) {
+    const [subject, year, number] = multi.slot.split('/');
+    const spec = subjectSamples.find(row => row.subFull === subject);
+    const href = spec.itemHrefPrefix + year + (subject === 'math' ? '/' : '-') + number;
+    await page.goto(origin + spec.yearListPrefix + year);
+    const slot = page.locator(`a[href="${href}"]`).first();
+    const text = await slot.innerText();
+    assert(text.includes(' / ' + multi.requiredCount + ' 问') && text.includes('已受助'));
+    const savedLabel = '上次保存的分问 ' + targetPart.label;
+    assert(text.includes(savedLabel));
+    await slot.click();
+    await page.locator(`[data-sub-key="${targetPart.id}"][aria-pressed="true"]`).waitFor();
+    await selectPartInPlayer(page, multi, otherPart.id);
+    const part = subject === 'math' ? String(multi.parts.findIndex(p => p.id === otherPart.id) + 1) : otherPart.id;
+    await page.waitForURL(url => url.searchParams.get('part') === part);
+    await page.reload();
+    await page.locator(`[data-current-part="${otherPart.id}"]`).waitFor();
+    const switched = await api(userA, 'GET', '/me/lessons/item/' + multi.id);
+    assert.deepEqual(switched.data.position, resumed.data.position);
+    assert.deepEqual(switched.data.state, resumed.data.state);
+    await page.goto(origin + '/archive?msub=math');
+    const resume = page.getByTestId('archive-events').locator(`a[href^="${href}?"]`);
+    assert.equal(await resume.innerText(), '继续真题');
+    assert((await resume.locator('..').innerText()).includes(savedLabel));
+    await resume.click();
+    await page.locator(`[data-sub-key="${targetPart.id}"][aria-pressed="true"]`).waitFor();
+    await page.getByRole('link', { name: /返回学档原位置/ }).click();
+    await page.waitForURL(url => url.pathname === '/archive' && url.searchParams.get('msub') === 'math'
+      && url.searchParams.get('focus') === 'dynamics');
+  }
+
   // 3) 2025 数学 20：仅 2 主问，无第 3 问
   await openLessonById(page, m20Id);
   assert.equal(await page.locator('.ll-tab').count(), 2);
