@@ -1,4 +1,5 @@
 import { summarize } from './point-progress.mjs';
+import concepts from './concepts.json' with { type: 'json' };
 import lessons from './lessons.json' with { type: 'json' };
 
 const examDate = '2027-06-21';
@@ -14,8 +15,10 @@ export function buildCockpit(map, papers, date, states, tasks) {
   for (const { id, name, vol, domain, card, pre, unlocks, courses } of Object.values(t)) {
     const mark = states[id]?.state;
     const state = ['lit', 'weak', 'learning'].includes(mark) ? mark : 'none';
+    const { concept, goal } = concepts[id];
+    const lesson = lessons[id];
     points[id] = { id, name, vol, domain, card, pre, unlocks, courses, state, source: states[id]?.source,
-      lesson: Boolean(lessons[id]?.steps.length) };
+      concept, goal, lesson: Boolean(lesson?.steps.length), example: lesson?.steps[0] };
   }
   return {
     subject, dday: countdown(date),
