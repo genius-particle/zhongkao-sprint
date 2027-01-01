@@ -120,6 +120,8 @@ label:hover, label:has(:checked) { background: #f1f8ed; border-color: var(--colo
 .player-stage-head b { color: var(--color-primary) }
 .player-stage-tools { margin-inline-start: auto; display: inline-flex; gap: 6px }
 .player-stage-tools button { min-height: 44px; min-width: 44px; padding: 6px 14px; font-size: 14px }
+/* 并入舞台条的返回链接：同一行共用来源说明与字号控制，保持原触控尺寸与字号，空间不足时换行 */
+.player-stage-head a.back { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 16px; margin: 0 }
 a.back { display: inline-block; text-decoration: none; font-weight: 600 }
 a.back:has(~ article, ~ .player-stage article) { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; margin-bottom: 4px }
 .exam-page > a.back { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; margin-bottom: 8px }
@@ -134,4 +136,7 @@ a.back:has(~ article, ~ .player-stage article) { display: inline-flex; align-ite
   article label { padding-block: 9px; margin-block: 8px }
   .feedback { padding-block: 12px; margin-bottom: 12px }
   footer { padding-block: 10px }
+  /* 返回并入舞台条后收紧条自身的纵向留白，让原创题横屏回到并入前的首屏起点 */
+  .player-stage:has(> .player-stage-head > a.back) { margin-block-start: 0 }
+  .player-stage:has(> .player-stage-head > a.back) > .player-stage-head { padding-block: 0; margin-bottom: 4px }
 }

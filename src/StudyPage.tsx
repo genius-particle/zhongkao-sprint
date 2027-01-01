@@ -427,15 +427,18 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     const stageSubmit = stageMode === 'answer' ? 'grade' as const : undefined
     const stageHelp = stageMode === 'answer' && !(!result && question.firstAttempt)
       && (!result || answer.help !== 'step')
+    const topicLink = (result === 'wrong' || (correct && !pending && view === 'bank' && task?.questions.some(q => !q.stage && q.id !== id))) && drill?.label !== '先修检查'
+      ? <Link className="back topic-link" to="/" search={recovery}>{useTopic ? '补练相关考点' : '同技能练习'} ›</Link> : null
+    // 有学档条或附加链接时返回保持原位，仅普通原创题把返回并入共用舞台条，为横屏换回首屏空间。
+    const stageBack = archiveAccount || topicLink ? undefined : backLink
     // 同题切问保留导航按钮和自然焦点，只按分问重建下方作答区。
     return <div key={JSON.stringify([user, revision, id])}>
       {archiveAccount ? <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 }}>
         {backLink}
         {archiveAccount}
-      </div> : backLink}
-      {(result === 'wrong' || (correct && !pending && view === 'bank' && task?.questions.some(q => !q.stage && q.id !== id))) && drill?.label !== '先修检查' &&
-        <Link className="back topic-link" to="/" search={recovery}>{useTopic ? '补练相关考点' : '同技能练习'} ›</Link>}
-      <PlayerStage of={stageRef} mode={stageMode} submit={stageSubmit} help={stageHelp}>
+      </div> : stageBack ? null : backLink}
+      {topicLink}
+      <PlayerStage of={stageRef} mode={stageMode} submit={stageSubmit} help={stageHelp} back={stageBack}>
       <article className={materials ? 'multiple illustrated' : hasGraph ? 'graph-question' : parts ? 'multiple' : undefined}>
         <strong>{subject && subjectNames[subject]}　/　{name}　/　{drill ? drill.label : stage ? stages[stage] : index ? '即时复测' : '练习'}
           <span className="item-title">{question.title.replace(/（原创.*?）$/, '')}</span>
