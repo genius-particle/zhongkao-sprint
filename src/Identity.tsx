@@ -41,7 +41,7 @@ export function watchAccount() {
 
 export class StudyConnectionError extends TypeError {}
 
-export async function api(id: string, path: string, data?: object, revision = 0, isCurrent?: () => boolean) {
+export async function api(id: string, path: string, data?: object, revision = 0, isCurrent?: () => boolean, signal?: AbortSignal) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-Study': id, 'X-Study-Revision': String(revision) }
   let body = data
   if (data && /^me\/lessons\/item\/[a-z0-9-]+\/(submit|help|position|preview)$/.test(path) && '__lessonProgressKey' in data) {
@@ -55,6 +55,7 @@ export async function api(id: string, path: string, data?: object, revision = 0,
     headers,
     keepalive: path === 'time',
     body: JSON.stringify(body),
+    signal,
   }).catch((cause: unknown) => {
     if (!data && (path === 'me' || path === 'study') && cause instanceof TypeError) {
       throw new StudyConnectionError(cause.message)

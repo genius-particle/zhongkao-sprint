@@ -67,6 +67,7 @@ export const files = new Set([
   'scripts/browser/ui-check.mjs', 'tests/browser/ui.test.mjs',
   'src/MathPaper.tsx', 'src/math-paper.css', 'src/paper-shell.css',
   'src/answerSubmission.ts', 'tests/browser/answer-submission.test.mjs',
+  'src/positionSave.ts', 'tests/browser/position-save.test.mjs',
   'src/ExamDocs.tsx', 'src/PaperPractice.tsx', 'src/exams.css',
   'src/routes/solve_.$year.$q.tsx', 'src/routes/solve_.chem.$year.tsx',
   'src/routes/solve_.chem.tsx', 'src/routes/solve_.physics.tsx', 'src/routes/solve_.physics.$year.tsx',
