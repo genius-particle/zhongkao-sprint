@@ -43,8 +43,14 @@ test('H19：无筛选时仅列普通题，理化年卷按 subject 和 year 成�
   assert.ok(data.items.every(i => ['none', 'partial', 'fix', 'done'].includes(i.status) && i.required >= 1));
   assert.equal((await get('/api/me/items?subject=physics')).status, 400);
   const ordinary = await (await get('/api/me/items')).json();
-  assert.equal(ordinary.items.length, 118);
-  assert.equal(new Set(ordinary.items.map(item => item.item_id)).size, 118);
+  assert.equal(ordinary.items.length, 126);
+  const ids = new Set(ordinary.items.map(item => item.item_id));
+  assert.equal(ids.size, 126);
+  for (const prefix of ['chem-classification', 'chem-conservation', 'chem-element', 'chem-solution',
+    'phys-circuit', 'phys-density', 'phys-motion', 'phys-power']) {
+    assert.ok(ids.has(prefix + '-recovery'), prefix);
+    for (const stage of ['retest', 'next', 'transfer']) assert.ok(!ids.has(prefix + '-' + stage), prefix);
+  }
   assert.ok(ordinary.items.every(item => !('answer' in item) && item.part_count >= 1));
   for (const query of ['subject=chem&year=2025&year=2026', 'subject=phys&year=2026.0', 'year=2024']) {
     assert.equal((await get('/api/me/items?' + query)).status, 400);

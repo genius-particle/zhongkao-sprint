@@ -25,7 +25,7 @@ export type PartView = {
   wiring?: Wiring,
   stepsUnlocked: boolean, steps?: StepItem[], hasReferenceAnswer: boolean, referenceAnswer?: string, multi?: boolean,
   options?: { key: string, text: string, figure?: string }[], textInput?: boolean, placeholder?: string,
-  extraConditions?: string[], literalReading?: boolean, scientificNotation?: boolean,
+  extraConditions?: string[], disputedCondition?: string, literalReading?: boolean, scientificNotation?: boolean,
 }
 type GroupItem = { partKey: string, label: string, sub: string, chip: string, stepLabel: string, paperTag?: string }
 export type Group = { main: string, examSubQuestion: boolean, items: GroupItem[] }

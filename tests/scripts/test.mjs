@@ -150,6 +150,25 @@ test('判分区分格式错误、请求过长和媒体类型错误，长度按�
   }
 });
 
+test('理化加练独立判分，刷新后保留推荐和跨日安排', async () => {
+  const headers = { 'X-Study': crypto.randomUUID(), 'Content-Type': 'application/json' };
+  const task = async () => (await (await fetch(base + '/api/study', { headers })).json())
+    .tasks.find(t => t.questions[0].id === 'phys-motion-basic');
+  for (const [partId, given, expected] of [['p1', '9', 'wrong'], ['p1', '3', 'ok'], ['p2', '2.4', 'ok']]) {
+    const response = await fetch(base + '/api/grade', {
+      method: 'POST', headers, body: JSON.stringify({ id: 'phys-motion-basic', partId, given }),
+    });
+    assert.equal((await response.json()).result, expected);
+  }
+  assert.equal((await task()).recoveryId, 'phys-motion-recovery');
+  assert.equal((await task()).questions[1].id, 'phys-motion-retest');
+  assert.equal((await (await answer('phys-motion-recovery', '5.4', headers)).json()).result, 'ok');
+  const after = await task();
+  assert.equal(after.stage, 'next');
+  assert.equal(after.level, 'independent');
+  assert.ok(!after.questions.some(q => q.stage));
+});
+
 test('本地 SQLite 接口分开保存计划设置和学习记录', async () => {
   const headers = { 'Content-Type': 'application/json', 'X-Study': crypto.randomUUID() };
   const study = async () => (await fetch(base + '/api/study', { headers })).json();

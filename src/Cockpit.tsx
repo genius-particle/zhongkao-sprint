@@ -15,6 +15,7 @@ type Card = Group & {
 type Point = Mark & {
   id: string, name: string, vol: string, domain: string, card: string,
   pre: string[], unlocks: string[], courses: string[], lesson: boolean,
+  concept: string, goal: string, example?: string,
   ready: boolean
 }
 
@@ -96,7 +97,16 @@ function PointDetail({ point, info, show, back, data, save, search, position, op
     <button type="button" className="back" onClick={back}>
       ‹ {previous ? '返回' + info.points[previous].name : search.panel ? '返回清单' : '返回驾驶舱'}
     </button>
-    <p>{groupKey(vol, domain)} · {card}</p>
+    <div className="ck-concept">
+      <p><strong>考什么</strong>{point.concept}</p>
+      <p><strong>学习目标</strong>{point.goal}</p>
+      {point.example && <p><strong>典型例子</strong>{point.example}</p>}
+      {!courses.length ? <small>{point.example
+        ? '暂无专项练习，可先看分步讲解。'
+        : '暂无专项练习和分步例子，可先对照目标自查。'}</small>
+        : !point.example && <small>暂无分步例子，可先做下方的专项练习。</small>}
+    </div>
+    <small>{groupKey(vol, domain)} · {card}</small>
     <PointState point={point} save={save} exam={examTest(info, point.id)}/>
     <div className="ck-links">
       <KnowledgeLink point={point} origin={origin}/>
@@ -119,7 +129,6 @@ function PointDetail({ point, info, show, back, data, save, search, position, op
     {!topic && courses.map(id => <Link key={id} to="/item/$id" params={{ id }} search={{ fromCockpit: origin }}>
       {data.drills.find(d => d.id === id)?.title ?? '关联练习'} ›
     </Link>)}
-    {!courses.length && <p>暂无专项练习，可先看概念与学习目标。</p>}
     <ExamHits info={info} point={point} openDoc={hash => openDoc(hash, view)} origin={origin} expand={more => update({ more })}/>
     {[{ name: '先修知识', ids: pre }, { name: '后续考点', ids: unlocks }].map(({ name, ids }) =>
       <section key={name}>

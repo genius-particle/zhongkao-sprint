@@ -33,7 +33,7 @@ function partsOf(item) {
   return item.parts ? item.parts.filter(p => p.model.answer).map(p => p.id) : [undefined];
 }
 
-// 同一考点同一技能下、非复测的普通专项（真实题库口径：本技能只有 phys-motion-basic）。
+// 同一考点同一技能下、非复测的普通专项，包含可选加练。
 const gradable = q => {
   const answers = q.parts ? q.parts.map(p => p.model?.answer) : [q.model?.answer];
   return answers.every(a => a && ['choice', 'value', 'text', 'symbolic'].includes(a.kind));
@@ -54,9 +54,9 @@ function completeAll(service, list) {
   }
 }
 
-function session({ user, store = new Map(), extraBank = [] } = {}) {
+function session({ user, store = new Map(), extraBank = [], shelf = bank } = {}) {
   let day = 1;
-  const open = () => createPractice(items, store, () => new Date(Date.UTC(2027, 0, day - 1, 16)), drills, [...bank, ...extraBank]);
+  const open = () => createPractice(items, store, () => new Date(Date.UTC(2027, 0, day - 1, 16)), drills, [...shelf, ...extraBank]);
   let service = open();
   return {
     store,
@@ -64,10 +64,98 @@ function session({ user, store = new Map(), extraBank = [] } = {}) {
     restart() { service = open(); },
     study: () => service.study(user),
     grade: (id, partId, given) => service.grade({ id, partId, given }, user),
+    hint: (id, partId) => service.help({ id, partId, kind: 'hint' }, user),
     detail: id => service.detail(user, id),
     reset: () => service.reset(user),
     taskOf: (state, ...ids) => state.tasks.find(t => t.questions.some(q => ids.includes(q.id))),
   };
+}
+
+const recoveryAnswers = {
+  'phys-motion': (90 + 72) / (18 + 12),
+  'phys-power': 900 * 6 / 30,
+  'phys-density': 81 / (70 - 40),
+  'phys-circuit': 3.6 / 0.15,
+  'chem-classification': 'D', // 只有纯铝片仅含一种物质。
+  'chem-conservation': (12 - 2) + 7,
+  'chem-element': 51 * 54 / 102,
+  'chem-solution': 900 / 75,
+};
+
+test('化学加练的题面、选项与讲解不提前给出保留题的具体判断或计算', () => {
+  const content = id => {
+    const { title, stem, model } = bank.find(q => q.id === id);
+    return JSON.stringify({ title, stem, model }).replace(/\s/g, '');
+  };
+  assert.doesNotMatch(content('chem-classification-recovery'), /臭氧|O[₃3]/);
+  assert.doesNotMatch(content('chem-conservation-recovery'), /石灰石|碳酸钙|18\.4|6\.6/);
+});
+
+for (const [prefix, answer] of Object.entries(recoveryAnswers)) {
+  test(prefix + ' 旧档订正或跟练后用新题取得独立成绩，跨日复测分阶段开放', () => {
+    const [base, extra, immediate, next, transfer] = ['basic', 'recovery', 'retest', 'next', 'transfer']
+      .map(suffix => bank.find(q => q.id === prefix + '-' + suffix));
+    assert.equal(skillKey(extra), skillKey(base));
+    assert.equal(extra.practice.purpose, 'practice');
+    assert.equal(extra.practice.grading, 'server');
+    assert.equal(extra.practice.retest_stage, undefined);
+    assert.equal(extra.practice.recovery, true);
+    assert.ok([base, immediate, next, transfer].every(q => q.stem.text !== extra.stem.text));
+    const store = new Map();
+    const shelf = bank.filter(q => !q.practice.recovery);
+    for (const user of ['wrong', 'help', 'clean']) {
+      const old = session({ user, store, shelf });
+      if (user === 'wrong') {
+        assert.equal(old.grade(base.id, 'p1', prefix === 'chem-classification' ? 'A' : '999').result, 'wrong');
+      }
+      if (user === 'help') assert.ok(old.hint(base.id, 'p1').steps.length);
+      completeAll(old, [base]);
+      const s = session({ user, store });
+      const task = () => s.taskOf(s.study(), base.id);
+      assert.ok(s.detail(immediate.id));
+      assert.equal(s.detail(next.id), null);
+      assert.equal(s.hint(transfer.id, 'p1'), null);
+      if (user === 'clean') {
+        assert.equal(task().level, 'independent');
+        assert.equal(task().recoveryId, undefined);
+        s.on(2);
+        assert.equal(task().dueItem, next.id);
+        continue;
+      }
+      completeAll(s, [immediate]);
+      s.on(3);
+      s.restart();
+      assert.equal(task().level, 'guided');
+      assert.equal(task().recoveryId, extra.id);
+      assert.equal(s.grade(next.id, 'p1', '1'), null);
+      assert.equal(s.grade(extra.id, undefined, String(answer)).result, 'ok');
+      s.restart();
+      assert.equal(task().level, 'independent');
+      assert.equal(task().due, '2027-01-04');
+      assert.equal(task().recoveryId, undefined);
+      s.on(4);
+      assert.equal(task().dueItem, next.id);
+      completeAll(s, [next]);
+      s.on(5);
+      assert.equal(s.detail(transfer.id), null);
+      s.on(6);
+      assert.equal(task().dueItem, transfer.id);
+      completeAll(s, [transfer]);
+      assert.equal(task().level, 'mastered');
+    }
+    const other = session({ user: 'other', store });
+    assert.equal(other.detail(immediate.id), null);
+    assert.equal(other.grade(extra.id, undefined, extra.model.answer.kind === 'choice' ? 'A' : '999').result, 'wrong');
+    assert.ok(other.hint(base.id, 'p1'));
+    completeAll(other, [base, extra, extra, immediate]);
+    other.restart();
+    other.on(8);
+    const exhausted = other.taskOf(other.study(), base.id);
+    assert.equal(exhausted.recoveryId, null);
+    assert.equal(exhausted.level, 'guided');
+    assert.equal(exhausted.due, null);
+    assert.equal(other.detail(next.id), null);
+  });
 }
 
 function assertLocked(s, id, leaks) {

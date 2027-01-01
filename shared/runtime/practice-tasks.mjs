@@ -61,7 +61,8 @@ export function createTaskSelector({ allItems, byId, legacy, bank, graphFor }) {
     const immediate = pool.find(p => !p.practice.retest_stage);
     if (!immediate) throw new Error('缺少复测题：' + item.id);
     const reserved = pool.filter(p => p.practice.retest_stage).sort((a, b) => a.practice.order - b.practice.order);
-    return { name: skill, pair: [item, immediate], reserved, evidence: [...ordinary, ...reserved] };
+    const recovery = ordinary.filter(other => other.practice.recovery);
+    return { name: skill, pair: [item, immediate], reserved, recovery, evidence: [...ordinary, ...reserved] };
   });
   const originalGroups = groups.filter(group => legacy.has(group.pair[0].id));
   const tasks = originalGroups.map(({ name, pair }) => ({ name, questions: [question(pair[0])] }));
@@ -88,7 +89,8 @@ export function createTaskSelector({ allItems, byId, legacy, bank, graphFor }) {
     // 即时加练只要求做对，求助与订正不产生独立掌握证据。
     if (events.some(e => e.item_id === group.pair[1].id && e.grading === 'server' &&
         ['wrong', 'ok'].includes(e.result))) return [];
-    return group.evidence.filter(item => !item.practice.retest_stage && !events.some(e =>
+    // 独立加练可提供跨日证据，不给已有学档追加即时复测门槛。
+    return group.evidence.filter(item => !item.practice.retest_stage && !item.practice.recovery && !events.some(e =>
       e.item_id === item.id && e.grading === 'server' && e.result === 'ok' && (!e.part_id || e.complete)))
       .sort((a, b) => a.practice.order - b.practice.order);
   }
@@ -96,14 +98,18 @@ export function createTaskSelector({ allItems, byId, legacy, bank, graphFor }) {
   function plan(events, now, selected = groups) {
     const today = studyDate(now);
     return selected.map(group => {
-      const { name, pair, reserved, evidence } = group;
+      const { name, pair, reserved, recovery, evidence } = group;
       const { task, ...state } = masteryFor(evidence, events, today);
       const visible = reserved.filter(item => task?.item_id === item.id || events.some(e => e.item_id === item.id));
       const remaining = remainingDrills(group, events);
       const available = remaining.length ? [pair[0]] : pair;
       const questions = [...available, ...visible].map(item => progress(item, events));
+      // 订正后推荐尚未作答或求助的加练。只打开题面后刷新仍可继续。
+      const guided = state.level === 'guided' && questions[0].result === 'ok' && recovery.length > 0;
+      const fresh = recovery.find(item => !events.some(e => e.item_id === item.id && e.kind !== 'start'));
       return { name, topic: pair[0].practice.topic, subject: subjects[pair[0].subject] ?? pair[0].subject,
         ...state, dueItem: task?.item_id ?? null, questions,
+        ...(guided && { recoveryId: fresh?.id ?? null }),
         ...(remaining.length && { remaining: remaining.length, nextDrill: remaining[0].id }) };
     });
   }

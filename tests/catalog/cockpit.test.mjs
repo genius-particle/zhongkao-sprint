@@ -234,12 +234,18 @@ test('下一站与知识页使用同一份课件，课件可脱离练习库阅�
   for (const point of Object.values(map.map_data.t)) point.courses = [];
   const emptyBank = buildCockpit(map, [], '2027-06-20', {}, []);
   assert.deepEqual(emptyBank.next, { id: 'mt_9a_ch25_001', mode: 'go' });
+  assert.ok(emptyBank.points[emptyBank.next.id].example);
   const { get, read } = session();
   for (const subject of ['math', 'physics', 'chemistry']) {
     const { points } = await read(subject);
-    for (const p of Object.values(points).filter(p => p.courses.length || p.lesson)) {
+    for (const p of Object.values(points)) {
       const detail = await (await get('me/knowledge/' + p.id)).json();
+      assert.equal(p.concept, detail.concept, p.id);
+      assert.equal(p.goal, detail.goal, p.id);
       assert.equal(p.lesson, Boolean(detail.lesson?.steps.length), p.id);
+      assert.equal(p.example, detail.lesson?.steps[0], p.id);
+      assert.equal(Object.hasOwn(p, 'hint'), false, p.id);
+      if (detail.lesson) assert.ok(!JSON.stringify(p).includes(detail.lesson.hint), p.id);
     }
   }
 });

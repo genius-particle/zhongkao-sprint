@@ -91,6 +91,7 @@
 .mp-slots a b { color: var(--color-text) }
 .mp-slots a span { font-size: 14px; color: #4b6b62; overflow: hidden }
 .mp-slots a small:first-of-type { color: #4b6b62 }
+.mp-slots .mp-progress { grid-column: 1 / -1; color: #136452 }
 .mp-slots .mp-focus a, .mp-slots a:hover { background: #e2f3e5; border-color: #487969 }
 .mp-last { justify-self: end; padding: 3px 10px; border-radius: 999px; background: #eef3f0; color: #5c6f68 }
 .mp-last.mp-ok { background: #e2f3e5; color: var(--color-primary) }

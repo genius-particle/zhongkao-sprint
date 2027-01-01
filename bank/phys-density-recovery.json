@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "phys-density-recovery",
+  "subject": "phys",
+  "title": "量筒里的金属块",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ],
+    "note": "围绕“应用密度公式”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch6_002",
+      "why": "用同种均匀材料的质量与体积之比求密度并换算。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch6_002",
+    "skill": "应用密度公式",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "一块质量为 81 克的实心金属块完全浸没在量筒的水中，水面从 40 毫升刻度升至 70 毫升刻度。水未溢出，金属块不吸水。金属块的密度是多少克每立方厘米？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "量筒两次读数之差就是金属块的体积。"
+      },
+      {
+        "id": "s2",
+        "say": "金属块的体积为 70－40＝30 毫升，即 30 立方厘米。密度为 81÷30＝2.7 克每立方厘米。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "2.7",
+      "text": "金属块的体积为 70－40＝30 毫升，即 30 立方厘米。密度为 81÷30＝2.7 克每立方厘米。"
+    }
+  }
+}

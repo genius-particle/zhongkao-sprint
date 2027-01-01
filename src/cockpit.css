@@ -89,13 +89,17 @@ html:has(.ck-drawer[open]) { overflow: hidden }
 .ck-point small { flex: none; color: var(--color-primary) }
 .ck-point small[data-mark=weak] { color: #a33451 }
 .ck-point:hover { border-color: var(--color-primary) }
-.ck-mark, .ck-test, .ck-skill {
+.ck-concept, .ck-mark, .ck-test, .ck-skill {
   background: white;
   border: 1px solid #d9e3d9;
   border-radius: 14px;
   padding: 10px 14px;
   margin: 10px 0;
 }
+.ck-concept { display: grid; gap: 8px; line-height: 1.6; overflow-wrap: anywhere }
+.ck-concept p { margin: 0; text-wrap: balance }
+.ck-concept strong { display: block; color: var(--color-primary) }
+.ck-concept small { color: var(--color-muted) }
 .ck-mark p, .ck-test p { margin: 0 0 8px }
 .ck-mark small, .ck-test small { margin-left: 12px; color: #526660 }
 .ck-mark button { flex: 1 }

@@ -388,6 +388,9 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     const recovery: Search = { ...context, view: useTopic ? 'knowledge' : 'bank', topic: related?.id, focus: id,
       origin: [...entries, [id, partId, view].join('@')], from: original ? from : view ?? 'today' }
     const name = task?.name ?? drill?.name
+    const recoveryId = task?.recoveryId
+    const exhausted = recoveryId === null || (drill && tasks.some(t =>
+      t.topic === drill.topic && t.name === drill.name && t.recoveryId === null))
     const subject = task?.subject ?? drill?.subject
     const hasGraph = diagram || drill?.graph
     const optionFigures = new Set((parts ?? [question]).flatMap(p => p.options?.map(o => o.figure) ?? []))
@@ -464,6 +467,10 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
           onOpen={itemId => go({ ...recovery, q: itemId })}/>}
         {correct ? <div className="review-answer">
           {choices}
+          {!pending && exhausted && <small>同技能暂无新题。可先回看讲解，等新题补充后再独立尝试。订正不计独立通过。</small>}
+          {!pending && recoveryId && <button type="button" onClick={() => go({ ...recovery, q: recoveryId })}>
+            独立练新题
+          </button>}
           {!pending && task?.nextDrill && task.nextDrill !== id && !next &&
             <button type="button" onClick={() => go({ ...recovery, q: task.nextDrill })}>继续专项（还剩 {task.remaining} 题）</button>}
           <button type="button" onClick={() => pending ? selectPart(pending.id) : go(next ? { q: next.id } : returnTo)}>
@@ -508,6 +515,8 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     }}
     identity={account}
   >
+    {view === 'knowledge' && from === 'archive' && search.archiveFrom === 'dynamics' &&
+      <Link className="back" {...archiveLink({ focus: 'dynamics', msub, mtopic })}>‹ 返回学档原位置</Link>}
     {report === 'news' ? <News/> : report ? <Parts from={report} user={user} data={data} api={api}/> :
     subject === 'all' ? <Subjects data={data}/> : subject ? <SubjectOverview
       key={JSON.stringify([subject, user, subject === 'math' && paper ? revision : null])}

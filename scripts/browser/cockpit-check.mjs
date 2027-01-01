@@ -1,6 +1,8 @@
 import { repoPath } from '../paths.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
+import concepts from '../../catalog/concepts.json' with { type: 'json' };
+import lessons from '../../catalog/lessons.json' with { type: 'json' };
 import { collectErrors, forEachTabletPage, localOrigin, withChromium } from './common.mjs';
 
 const base = localOrigin(process.argv[2] ?? 4317);
@@ -14,6 +16,28 @@ await withChromium(async browser => {
     const btn = name => page.getByRole('button', { name });
     const link = name => page.getByRole('link', { name });
     const close = () => btn('关闭抽屉').tap();
+    async function checkConcept(id, hasPractice) {
+      const card = dialog.locator('.ck-concept');
+      const text = await card.innerText();
+      assert.ok(text.includes(concepts[id].concept) && text.includes(concepts[id].goal), id);
+      if (lessons[id]) {
+        assert.ok(text.includes(lessons[id].steps[0]), id);
+        assert.ok(!text.includes(lessons[id].hint), id);
+      } else if (!hasPractice) {
+        assert.deepEqual(await card.locator('small').allTextContents(), ['暂无专项练习和分步例子，可先对照目标自查。']);
+      } else {
+        assert.match(text, /暂无分步例子/);
+      }
+      assert.equal(text.includes('暂无专项练习'), !hasPractice);
+      assert.equal(await dialog.locator('.ck-skill').count() > 0, hasPractice);
+      assert.ok(await card.evaluate(el => {
+        const scroll = el.closest('.ck-scroll');
+        const box = el.getBoundingClientRect();
+        return box.top >= scroll.getBoundingClientRect().top && box.bottom <= scroll.getBoundingClientRect().bottom &&
+          box.bottom <= scroll.querySelector('.ck-mark').getBoundingClientRect().top &&
+          scroll.scrollWidth <= scroll.clientWidth;
+      }), id);
+    }
     async function inspect(name) {
       await page.waitForTimeout(180);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
@@ -114,6 +138,7 @@ await withChromium(async browser => {
     assert.equal(await rows.count(), 28);
     await dialog.getByText('并联电路', { exact: true }).tap();
     await dialog.getByRole('heading', { name: '并联电路' }).waitFor();
+    await checkConcept('pt_9_ch15_006', false);
     await inspect('point');
     await page.goBack();
     await dialog.getByText(/可以先学/).waitFor();
@@ -131,6 +156,13 @@ await withChromium(async browser => {
     await dialog.getByText(/考点/).first().waitFor();
     await inspect('chapter');
     await close();
+    await dialog.waitFor({ state: 'hidden' });
+    await page.getByRole('searchbox').fill('质量守恒定律');
+    await btn('查找').tap();
+    await dialog.locator('[data-point="ct_9a_ch5_001"]').tap();
+    await checkConcept('ct_9a_ch5_001', true);
+    await close();
+    await dialog.waitFor({ state: 'hidden' });
     await link('返回科目').tap();
     await page.getByRole('heading', { name: '科目' }).waitFor();
     await link(/^数学/).tap();
@@ -142,6 +174,39 @@ await withChromium(async browser => {
     await link('返回目录').tap();
     await page.getByText(/已接触 1 个考点/).waitFor();
     await page.getByText(/跨日独立掌握 0\/27/).waitFor();
+    await page.getByRole('searchbox').fill('正数和负数的概念');
+    await btn('查找').tap();
+    await dialog.locator('[data-point="mt_7a_ch1_001"]').tap();
+    await dialog.getByRole('heading', { name: '正数和负数的概念' }).waitFor();
+    await checkConcept('mt_7a_ch1_001', false);
+    assert.ok(await dialog.locator('.ck-concept p').evaluateAll(paragraphs => paragraphs.every(p => {
+      // 末尾两个汉字和句号应在同一行。
+      const text = p.lastChild;
+      const end = document.createRange();
+      end.setStart(text, text.length - 3);
+      end.setEnd(text, text.length);
+      return end.getBoundingClientRect().height <= parseFloat(getComputedStyle(p).lineHeight);
+    })));
+    await inspect('signed-numbers');
+    await page.context().setOffline(true);
+    try {
+      await dialog.locator('[data-point="mt_7a_ch1_002"]').tap();
+      await dialog.getByRole('heading', { name: '用正负数表示相反意义的量' }).waitFor();
+      await checkConcept('mt_7a_ch1_002', false);
+      assert.ok(!(await dialog.locator('.ck-concept').innerText()).includes(concepts.mt_7a_ch1_001.concept));
+    } finally {
+      await page.context().setOffline(false);
+    }
+    await close();
+    await dialog.waitFor({ state: 'hidden' });
+    for (const [query, id] of [['用一次函数解决实际问题', 'mt_8b_ch23_004'], ['用列举法', 'mt_9a_ch25_002']]) {
+      await page.getByRole('searchbox').fill(query);
+      await btn('查找').tap();
+      await dialog.locator('[data-point="' + id + '"]').tap();
+      await checkConcept(id, true);
+      await close();
+      await dialog.waitFor({ state: 'hidden' });
+    }
     await page.getByRole('searchbox').fill('有序数对与平面直角坐标系');
     await btn('查找').tap();
     await dialog.locator('[data-point="mt_7b_ch9_001"]').tap();
@@ -162,6 +227,7 @@ await withChromium(async browser => {
     await page.getByText(/暂无分步讲解/).waitFor();
     await link('返回目录').tap();
     await dialog.getByRole('heading', { name: '并联电路' }).waitFor();
+    await checkConcept('pt_9_ch15_006', false);
     await btn('返回清单').tap();
     await input.waitFor();
     assert.equal(await input.inputValue(), '并联电路');
@@ -181,6 +247,7 @@ await withChromium(async browser => {
     }
     await btn(/^电学 /).first().tap();
     await point.tap();
+    await checkConcept(pid, true);
     for (const [name, title] of [['还要练', '在学'], ['我会了', '拿下'], ['还没懂', '薄弱'], ['还没懂', '未标记']]) {
       await mark(name, title);
       await page.reload();
@@ -281,6 +348,7 @@ await withChromium(async browser => {
     const wy = await page.evaluate(() => window.scrollY);
     const ly = await scroller.evaluate(el => el.scrollTop);
     await linear.tap();
+    await checkConcept('mt_8b_ch23_002', true);
     await dialog.locator('.ck-skill summary').last().tap();
     const problem = dialog.locator('.ck-skill[open] a').last();
     await problem.evaluate(center);

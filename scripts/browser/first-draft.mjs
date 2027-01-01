@@ -1,5 +1,5 @@
 import { repoPath } from '../paths.mjs';
-import { progress } from './progress.mjs';
+import { failureKind, progress } from './progress.mjs';
 import product from '../../product.config.json' with { type: 'json' };
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -9,6 +9,10 @@ import { collectPageErrors, localOrigin, tabletViewports, withChromium } from '.
 import { Miniflare } from 'miniflare';
 import { resolve } from 'node:path';
 
+if (process.send) process.once('uncaughtExceptionMonitor', error => {
+  if (process.connected) process.send({ failure: failureKind(error) });
+});
+progress('静态资源', 1220);
 const base = localOrigin(process.argv[2] ?? 4328);
 const items = ['content-v2', 'drills', 'bank'].flatMap(dir => readdirSync(repoPath(dir)).map(name => JSON.parse(readFileSync(repoPath(dir + '/' + name)))));
 const reserved = items.filter(item => item.practice.retest_stage);
@@ -125,17 +129,18 @@ async function checkInitialBank(page) {
       assert.equal(count, available.length + expected);
       assert.equal(await locked.count(), expected);
       if (expected) {
+        const required = available.filter(id => !items.find(item => item.id === id).practice.recovery);
         pending++;
         assert.equal(await locked.locator('a, button, [data-item], [href], [role=button]').count(), 0);
         assert.equal((await locked.textContent()).replace(/\s/g, ''),
-          `即时复测${name}·未开放还需做对${available.length}道常规练习`.replace(/\s/g, ''));
+          `即时复测${name}·未开放还需做对${required.length}道常规练习`.replace(/\s/g, ''));
       }
     }
     assert.ok((await page.locator('.bank-head').textContent()).includes(`${subject}列出 ${rows} 题 · 可练 ${open} 题`));
     listed += rows;
   }
-  assert.deepEqual([listed, ids.size, pending], [153, 118, 35]);
-  assert.match(await page.locator('.bank-head').textContent(), /三科共列出 153 题 · 可练 118 题/);
+  assert.deepEqual([listed, ids.size, pending], [161, 126, 35]);
+  assert.match(await page.locator('.bank-head').textContent(), /三科共列出 161 题 · 可练 126 题/);
 }
 
 // 可选全库回放。用真实接口解锁后续阶段，核对每道题的初始排版和可见范围。
@@ -196,7 +201,11 @@ async function checkBank(browser) {
 }
 
 async function run(browser) {
-  if (process.env.CHECK_BANK === '1') await checkBank(browser);
+  if (process.env.CHECK_BANK === '1') {
+    progress('全库', 1220);
+    await checkBank(browser);
+  }
+  progress('横屏交互', 1220);
   const page = await openLandscape(browser);
   await page.goto(base);
   const nav = name => page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name, exact: true });
@@ -267,7 +276,7 @@ async function run(browser) {
   await page.getByRole('link', { name: /返回学档/ }).click();
   await profile.selectOption('2');
   await archive.getByText('暂无学习记录', { exact: true }).waitFor();
-  await archive.getByText('还没有有效学习动态。有效判分（含错答与真题自评）会记录在这里，浏览与标记不计学习日。', { exact: true }).waitFor();
+  await archive.getByText('还没有有效学习动态。有效判分（含错答与样例自评）会记录在这里，浏览与标记不计学习日。', { exact: true }).waitFor();
   assert.equal(await profile.inputValue(), '2');
   for (const title of ['学习天数', '连续学习', '今日完成', '练习累计作答', '练习独立首答', '练习订正']) {
     assert.equal(await metric(title).locator('strong').innerText(), '0', '第二档应为空：' + title);
@@ -399,8 +408,11 @@ async function run(browser) {
   await inspect(page, 'line-review');
   await button(page, '返回考点').click();
   await nav('存档').click();
-  // 先修短题计入技能进度，不进入普通练习动态。
+  // 专项和先修短题既保留技能进度，也能从动态回看。
+  const dynamics = archive.getByTestId('archive-events');
+  await dynamics.getByText(/^专项 · /).first().waitFor();
   for (const title of ['一次函数的常数项', '读点坐标']) {
+    await dynamics.getByText('先修短题 · ' + title, { exact: true }).waitFor();
     const skill = archive.locator('.skill-scroll li').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
     await skill.getByText('作答 1 次 · 独立首答正确 1 题 · 订正 0 题 · 求助 0 次', { exact: true }).waitFor();
   }
@@ -474,6 +486,9 @@ async function run(browser) {
   await page.getByLabel('数值答案').fill('2.4');
   await button(page, '提交订正').click();
   await page.getByText('整题已完成').waitFor();
+  await button(page, '独立练新题').waitFor();
+  await page.reload();
+  await button(page, '独立练新题').waitFor();
   await page.getByRole('link', { name: /同技能练习/ }).click();
   await item('phys-motion-retest').waitFor();
   assert.equal(await page.locator('.bank-columns [data-locked-retest]').count(), 0);
@@ -519,6 +534,7 @@ async function run(browser) {
   console.log('三科题库、分问键盘作答、订正后整题统计、分数和学档回看通过');
 
   const replay = await openLandscape(browser);
+  progress('跨日回放', 1220);
   const origin = await startDay(1);
   await replay.goto(origin);
   await replay.locator('[data-skill="判断增减性"]').click();

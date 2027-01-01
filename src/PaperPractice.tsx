@@ -8,6 +8,19 @@ type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
 type Prompt = { title: string, stem: string, options?: string[], figure?: Figure, solve?: string, display?: boolean }
 type Solution = { answer: string, explain: string }
 
+export type ExamProgress = {
+  partId: string, label: string, required: number, answered: number, solved: number, helped: boolean, pending: number,
+}
+export type LegacyBadge = {
+  id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[], progress?: ExamProgress,
+}
+
+export function examProgressText(progress: ExamProgress) {
+  const { label, required, answered, solved, helped, pending } = progress
+  const counts = required ? `已答 ${answered} / ${required} 问 · 答对 ${solved} 问` : '无必答问'
+  return counts + (pending ? ` · 待核 ${pending} 问` : '') + (helped ? ' · 已受助' : ' · 未求助') + ' · 上次保存的分问 ' + label
+}
+
 export const PaperReader = createContext<<T>(path: string, input?: object) => Promise<T>>(() => Promise.reject())
 
 // 手动切换只作用于当前历史项，分问导航后的来源仍由题目入口决定。

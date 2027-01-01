@@ -1,3 +1,4 @@
+import { examProgressText, type ExamProgress } from './PaperPractice'
 import { questionLink } from './routeSearch'
 import { subjectNames as names, subjectId } from './subject'
 import { useRefresh } from './useRefresh'
@@ -29,11 +30,8 @@ type SkillInfo = {
   topic: string, name: string, level: string, due: string | null, status: string, stage: string | null,
   attempts: number, independent: number, corrected: number, helped: number,
 }
-type RecentRow = {
-  id: number, itemId: string, partId?: string, label?: string, name: string, at: string,
-  kind: 'attempt' | 'hint' | 'answer' | 'step', result?: 'ok' | 'wrong', given?: string, source: string,
-}
 type EventRow = {
+  progress?: ExamProgress,
   id?: number, itemId?: string, name?: string, title?: string, label?: string, at: string,
   kind: string, action?: string, step?: number, lessonTopic?: string, source?: string,
   result?: string, subject?: string, year?: number, number?: number, partId?: string, n?: number,
@@ -50,7 +48,7 @@ export type ArchiveMistake = {
 export type ArchiveInfo = {
   feedback?: StudyData['feedback'], todaySeconds?: number, totalSeconds?: number,
   studyDays: number, streak: number, todayCompleted: number, attempts: number, independent: number,
-  corrected: number, helped: number, skills: SkillInfo[], recent: RecentRow[],
+  corrected: number, helped: number, skills: SkillInfo[], recent: EventRow[],
   events?: EventRow[], pointEvents?: { at: string, pid: string, action: string, name: string }[],
   learningItems?: TopicItem[], suggestedItems?: TopicItem[], mistakes?: ArchiveMistake[],
   lastStudy?: string | null, firstDay?: string | null,
@@ -193,7 +191,7 @@ function MistakesSection({ archive, topicName, subject, topic, onFilter, busy, f
         return <li key={row.key} {...cardProps(row)}>
           <div className="archive-card-main">
             <small>{subjectNames[row.subject ?? ''] ?? row.subject} · {row.year} 年第 {row.number} 题</small>
-            <h4>{row.title || '年卷原题'}<span className="archive-count">错 {row.wrongCount ?? 0} 次（整题计次）</span></h4>
+            <h4>自编样例 · {row.title || '年卷练习'}<span className="archive-count">错 {row.wrongCount ?? 0} 次（整题计次）</span></h4>
             <ul className="archive-parts">
               {(row.pending ?? []).map((p, i) => <li key={(p.partId ?? p.n ?? i) + '-' + (p.at ?? i)}>
                 <PaperLink subject={row.subject!} year={row.year!} number={row.number!}
@@ -209,7 +207,7 @@ function MistakesSection({ archive, topicName, subject, topic, onFilter, busy, f
           </div>
         </li>
       })}
-    </ul> : <p className="archive-empty">当前筛选下没有待订正的错题。练习或年卷答错后会在这里按考点聚合。</p>}
+    </ul> : <p className="archive-empty">当前筛选下没有待订正的错题。练习或自编样例答错后会在这里按考点聚合。</p>}
 
     <h3 className="archive-subhead">已订正与只读历史<small>{historyItems.length} 条</small></h3>
     {historyItems.length ? <ul className="archive-cards" data-testid="archive-history">
@@ -226,7 +224,7 @@ function MistakesSection({ archive, topicName, subject, topic, onFilter, busy, f
             {row.correctedCount != null && row.correctedCount > 0 && <small>已订正 {row.correctedCount} 次</small>}
             <p className="archive-readonly">{row.type === 'skill'
               ? '原错问均已订正或已失效，历史计数保留；不跳到相似题。'
-              : linkOk ? '现行错题已订正，可回看原题。' : paperReadOnlyReason(row)}</p>
+              : linkOk ? '自编样例已订正，可回看原题。' : paperReadOnlyReason(row)}</p>
             {linkOk && <div className="archive-card-actions">
               <PaperLink subject={row.subject!} year={row.year!} number={row.number!} anchor={paperAnchor(row)}
                 filters={{ msub: subject || undefined, mtopic: topic || undefined }}>
@@ -341,15 +339,15 @@ function DynamicsSection({ archive, canLink, topicName, busy, onOpen, filters }:
   archive: ArchiveInfo, canLink: (id: string) => boolean, topicName: (id: string, fallback?: string) => string,
   busy: boolean, onOpen: (id: string, part?: string, anchor?: string) => void,
 }) {
-  const events = (archive.events ?? archive.recent).slice(0, 50) as EventRow[]
-  const pointEvents = (archive.pointEvents ?? []).slice(0, 50)
+  const events = (archive.events ?? archive.recent).slice(0, 20)
+  const pointEvents = (archive.pointEvents ?? []).slice(0, 20)
   return <section className="archive-block" aria-labelledby="archive-dynamics-title" id="archive-row-dynamics">
     <div className="archive-section-head">
-      <h2 id="archive-dynamics-title">近期记录<small>两类动态各取最近 50 条 · 北京时间</small></h2>
+      <h2 id="archive-dynamics-title">近期记录<small>两类动态各取最近 20 条 · 北京时间</small></h2>
     </div>
     <div className="archive-two-col">
       <div>
-        <h3>学习动态<small aria-live="polite">{events.length} / 最多 50 条</small></h3>
+        <h3>学习动态<small aria-live="polite">{events.length} / 最多 20 条</small></h3>
         {events.length ? <ol className="study-list archive-events" data-testid="archive-events">
           {keyed(events).map(({ item: row, key }) => <li key={key}>
             <time dateTime={row.at}>{fmt(row.at)}</time>
@@ -357,27 +355,33 @@ function DynamicsSection({ archive, canLink, topicName, busy, onOpen, filters }:
               <b>{row.kind === 'paper' && row.subject ? (subjectNames[row.subject] ?? row.subject) + ' · ' + row.year + ' 年第 ' + row.number + ' 题'
                 : row.name ?? row.itemId ?? '历史记录'}</b>
               <small>{row.migrated ? '历史迁移记录只读' : '历史版本只读'}{row.version !== undefined ? '（v' + row.version + '）' : ''} · 不回链现行题目</small>
+            </div> : row.kind === 'exam' && row.progress && row.subject && row.year && row.number ? <div>
+              <b>真题 · {subjectNames[row.subject] ?? row.subject} · {row.year} 年第 {row.number} 题</b>
+              <small>{examProgressText(row.progress)}</small>
+              <PaperLink subject={row.subject} year={row.year} number={row.number} filters={filters}
+                anchor="exam">继续真题</PaperLink>
             </div> : row.kind === 'paper' && row.subject && row.year != null && row.number != null ? <div>
               <b>{subjectNames[row.subject] ?? row.subject} · {row.year} 年第 {row.number} 题{row.partId ? ' · ' + partIdLabel(row.partId) : row.n != null ? ' · 第 ' + row.n + ' 问' : ''}</b>
-              <small>{eventResultText(row.result)}</small>
+              <small>自编样例 · {eventResultText(row.result)}</small>
               <PaperLink subject={row.subject} year={row.year} number={row.number} filters={filters}
                 part={row.partId ?? (row.n != null ? row.n : undefined)} anchor="dynamics">回看年卷题</PaperLink>
             </div> : row.kind === 'lesson' ? <div>
-              <b>课件 · {row.lessonTopic ? topicName(row.lessonTopic, row.name) : (row.name ?? '')}</b>
+              <b>课件 · {row.lessonTopic ? topicName(row.lessonTopic) : '考点名称同步中'}</b>
               <small>{lessonActions[row.action ?? ''] ?? row.action ?? '课件学习'}
                 {row.action === 'step' && row.step != null ? '（第 ' + row.step + ' 步）' : ''}</small>
               {row.lessonTopic && canLink(row.lessonTopic) &&
-                <Link to="/knowledge/$topic" params={{ topic: row.lessonTopic }}>回到考点课件</Link>}
+                <Link to="/knowledge/$topic" params={{ topic: row.lessonTopic }}
+                  search={{ ...filters, from: 'archive', archiveFrom: 'dynamics' }} hash="lesson">回到考点课件</Link>}
             </div> : row.itemId ? <div>
-              <b>{row.name ?? row.itemId}{row.label ? ' · ' + row.label : ''}</b>
+              <b>{row.source === 'drill' ? '专项 · ' : row.source === 'prerequisite' ? '先修短题 · ' : ''}{row.name ?? row.itemId}{row.label ? ' · ' + row.label : ''}</b>
               <small>{row.kind === 'attempt' ? eventResultText(row.result) : '求助 · ' + (helpLabels[row.kind] ?? row.kind)}</small>
               <button type="button" disabled={busy} onClick={() => onOpen(row.itemId!, row.partId, 'dynamics')}>回看原题</button>
             </div> : <div><small>过程记录</small></div>}
           </li>)}
-        </ol> : <p>还没有有效学习动态。有效判分（含错答与真题自评）会记录在这里，浏览与标记不计学习日。</p>}
+        </ol> : <p>还没有有效学习动态。有效判分（含错答与样例自评）会记录在这里，浏览与标记不计学习日。</p>}
       </div>
       <div>
-        <h3>考点标记动态<small aria-live="polite">{pointEvents.length} / 最多 50 条</small></h3>
+        <h3>考点标记动态<small aria-live="polite">{pointEvents.length} / 最多 20 条</small></h3>
         {pointEvents.length ? <ol className="study-list archive-events" data-testid="archive-point-events">
           {keyed(pointEvents).map(({ item: row, key }) => <li key={key}>
             <time dateTime={row.at}>{fmt(row.at)}</time>
@@ -385,7 +389,8 @@ function DynamicsSection({ archive, canLink, topicName, busy, onOpen, filters }:
               <b>{topicName(row.pid, row.name)}</b>
               <small>{pointActions[row.action] ?? row.action} · 手动标记记录，不计学习日</small>
             </div>
-            {canLink(row.pid) && <Link to="/knowledge/$topic" params={{ topic: row.pid }}>查看考点</Link>}
+            {canLink(row.pid) && <Link to="/knowledge/$topic" params={{ topic: row.pid }}
+              search={{ ...filters, from: 'archive', archiveFrom: 'dynamics' }}>查看考点</Link>}
           </li>)}
         </ol> : <p>还没有考点标记动态。手动标记考点后会在这里按时间倒序显示。</p>}
       </div>
@@ -518,7 +523,7 @@ export function ArchiveView(props: Props) {
         if (mapError) retryMap()
         refreshArchive()
       }}>刷新学档</button>
-      <small className="archive-note archive-stat-scope">练习统计只含普通练习作答；年卷判分与自评见下方年卷错题与学习动态，年卷自评不计入练习独立掌握。</small>
+      <small className="archive-note archive-stat-scope">练习统计含专项和先修短题。真题进度与自编样例成绩在学习动态中分开显示，均不计入练习独立掌握。</small>
     </div>
     {syncError && <p className="archive-note" role="status">{syncError}</p>}
     {mapError && !pointList.length && <p className="archive-note" role="status">考点目录暂未加载完成，已保留现有学档内容，联网后可点刷新重试。</p>}
@@ -531,7 +536,7 @@ export function ArchiveView(props: Props) {
             <strong>{b.label}</strong><span>{b.unlocked ? '已获得' : '未获得'} · {b.have}/{b.goal}</span>
           </li>)}
         </ul>
-        <p className="archive-note">连续学习按北京时间有效判分与真题自评统计；浏览、时长与手动标记不计学习日。</p>
+        <p className="archive-note">连续学习按北京时间统计练习、活动判分和样例作答。浏览、时长与手动标记不计学习日。</p>
       </section>
       <section className="archive-transfer-box" aria-label="首次独立延迟变式">
         <h2>延迟变式回看</h2>

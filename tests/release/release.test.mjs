@@ -359,10 +359,10 @@ test('D09 软链阻断', async () => {
 test('全量原创内容按版本拆分，内置坐标图随题面保留', () => {
   const source = collectItems(repoRoot);
   const all = [...source.items, ...source.topics];
-  assert.equal(all.length, 223);
+  assert.equal(all.length, 231);
   const { payloads } = buildRelease({ ...source, releaseId: 'original', version: '1' });
   const records = new Map(payloads.map(row => [row.path, JSON.parse(row.data)]));
-  assert.equal(records.size, 223 * 4);
+  assert.equal(records.size, 231 * 4);
   for (const [prefix, group] of [['items', source.items], ['topics', source.topics]]) {
     for (const item of group) {
       const read = kind => records.get(prefix + '/' + item.id + '.' + kind + '.json');

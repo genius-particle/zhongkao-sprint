@@ -65,7 +65,7 @@ export function replay(mode, { shelf = 'expanded', seed = 0, days = 200 } = {}) 
   }
   const immediate = sources.flat().filter(q => q.practice.purpose === 'retest' && !q.practice.retest_stage);
   const ordinary = new Map(immediate.map(q => [key(q), sources.flat().filter(p =>
-    key(p) === key(q) && p.practice.purpose !== 'retest')]));
+    key(p) === key(q) && p.practice.purpose !== 'retest' && !p.practice.recovery)]));
   const user = [shelf, mode, seed].join('-');
   let day = 1;
   const store = new Map();

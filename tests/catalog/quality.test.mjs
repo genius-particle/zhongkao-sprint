@@ -29,7 +29,7 @@ test('上架练习标题不夹带用途，选项公式可渲染，题号与文�
       }
     }
   }
-  assert.equal(ids.size, 223);
+  assert.equal(ids.size, 231);
 });
 
 function reject(change, reason, original = sample) {
@@ -37,6 +37,13 @@ function reject(change, reason, original = sample) {
   change(item);
   assert.throws(() => checkItem(item), reason);
 }
+
+test('独立加练不能标为基础入口或保留复测', () => {
+  for (const patch of [{}, { difficulty: 'standard', purpose: 'retest' },
+    { difficulty: 'standard', retest_stage: 'next' }]) {
+    reject(item => Object.assign(item.practice, { recovery: true }, patch), /practice.recovery/);
+  }
+});
 
 test('原创题标明主题与出处，保留本地验证限制', () => {
   assert.equal(checkItem(sample), 'CC-BY-SA-4.0');

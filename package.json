@@ -7,6 +7,7 @@
   },
   "scripts": {
     "deploy:check": "node scripts/deploy.mjs check",
+    "deploy:size": "node scripts/bundle-budget.mjs --upload",
     "deploy:preflight": "node scripts/deploy.mjs preflight",
     "deploy": "node scripts/deploy.mjs publish",
     "deploy:verify": "node scripts/deploy.mjs verify",
@@ -30,6 +31,7 @@
     "quality:check": "node scripts/app-check.mjs && node --test tests/quality/quality-cases.mjs tests/quality/route-boundaries.mjs",
     "browser:check": "node scripts/browser/dual-host.mjs",
     "browser:full": "node scripts/browser/full.mjs",
+    "browser:public": "node scripts/browser/public-smoke.mjs",
     "browser:fixtures": "node scripts/browser/fixtures.mjs",
     "budget:check": "node scripts/bundle-budget.mjs"
   },

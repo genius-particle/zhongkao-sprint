@@ -27,6 +27,7 @@ test('两个 CI 任务安装依赖前都检查 Node.js 下限，保留横屏验�
   const { scripts } = JSON.parse(readFileSync(repoPath('package.json'), 'utf8'));
   assert.equal(scripts['browser:landscape'], 'node scripts/browser/first-draft.mjs');
   assert.equal(scripts['browser:landscape'], scripts['first-draft:check']);
+  assert.equal(scripts['browser:public'], 'node scripts/browser/public-smoke.mjs');
 });
 
 const workspaceStep = '      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"';
@@ -50,6 +51,9 @@ test('GitHub CI 固定只读检出与 Node 版本，仅信任当前工作区，�
     ['3d3c42e5aac5ba805825da76410c181273ba90b1', 'v7'],
     ['--frozen-lockfile', '--no-frozen-lockfile'],
     ['budget:check', 'publish'],
+    ['exec playwright-core', 'dlx playwright-core'],
+    ['browser:public', 'browser:full'],
+    ['browser:public', 'deploy'],
   ]) {
     assert.throws(() => verifyWorkflow(github.replace(before, after), gitea), assert.AssertionError);
   }
@@ -73,7 +77,11 @@ function verifyWorkflow(github, gitea) {
     assert.match(steps[5].trim(), /^- run: npx --yes pnpm@10\.34\.5 install (?:--prod )?--frozen-lockfile --ignore-scripts$/);
   }
   const commands = text => text.split('\n').filter(line => line.startsWith('      - run: '));
-  assert.deepEqual(commands(github).filter(line => line !== workspaceStep), commands(gitea));
+  assert.deepEqual(commands(github).filter(line => line !== workspaceStep), [
+    ...commands(gitea),
+    '      - run: npx --yes pnpm@10.34.5 exec playwright-core install --with-deps chromium',
+    '      - run: npx --yes pnpm@10.34.5 browser:public',
+  ]);
   assert.equal(github.match(/- uses:/g)?.length, 2);
   assert.doesNotMatch(github, /write|secrets|pull_request_target|publish|deploy|run: [|>]/i);
 }
@@ -157,7 +165,7 @@ test('教学许可列明开放材料、署名及排除范围，入口文档同�
       assert.ok(text.includes(term), path + ' ' + term);
     }
     if (path !== 'catalog/README.md') {
-      for (const term of ['223 道', '错题订正指南', '10 个动手实验', '3 道自测']) {
+      for (const term of ['231 道', '错题订正指南', '10 个动手实验', '3 道自测']) {
         assert.ok(text.includes(term), path + ' ' + term);
       }
     }

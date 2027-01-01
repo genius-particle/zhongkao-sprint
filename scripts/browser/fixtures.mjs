@@ -5,7 +5,8 @@ import { pathToFileURL } from 'node:url'
 import { repoPath } from '../paths.mjs'
 import { createStagedLessonStore } from '../../shared/lessons/staged-lessons.mjs'
 import { localOrigin } from './common.mjs'
-import { buildForChecks, isolated, mounted, requireEmpty, withHost } from './managed-hosts.mjs'
+import { elapsed } from './progress.mjs'
+import { buildForChecks, hostFailure, isolated, mounted, requireEmpty, withHost } from './managed-hosts.mjs'
 import { checkLesson } from './fixture-check.mjs'
 import { browserStage } from './synthetic-lessons.mjs'
 
@@ -49,7 +50,12 @@ export async function rehearse(report, {
           throw error
         }
         phase('关闭宿主')
-      }, phase, stage === 'empty')
+      }, phase, stage === 'empty', {
+        fail(error, name, ms) {
+          if (name) phase(name)
+          fail(error, ms)
+        },
+      })
       report(stage, host, '全部', '通过')
     }
   }
@@ -90,23 +96,17 @@ export async function rehearse(report, {
   }
 }
 
-// 错误对象只用于区分固定类别，不输出错误正文、断言实值或调用栈。
-function failureKind(error) {
-  if (error?.code === 'ERR_ASSERTION') return '断言'
-  if (error?.name === 'TimeoutError') return '超时'
-  if (error?.name === 'SyntaxError') return '解析'
-  if (['ECONNRESET', 'ECONNREFUSED', 'UND_ERR_SOCKET'].includes(error?.cause?.code)) return '连接'
-  return '执行'
-}
-
 export async function runFixtures(emit, { isolate = isolated, ...deps } = {}) {
   let current
+  let started
   const reported = new Set()
-  const fail = error => {
-    if (!reported.has(error)) emit({ ...current, status: '失败', kind: failureKind(error) })
+  const fail = (error, elapsedMs = elapsed(started)) => {
+    if (error instanceof AggregateError && error.errors.every(item => reported.has(item))) return
+    if (!reported.has(error)) emit({ ...current, status: '失败', ...hostFailure(error), elapsedMs })
     reported.add(error)
   }
   const report = (stage, host = '双端', viewport = '无', status = '执行') => {
+    started = performance.now()
     current = { host, scenario: 'fixtures', viewport, stage, round: '首跑', status }
     emit(current)
   }
@@ -121,7 +121,10 @@ export async function runFixtures(emit, { isolate = isolated, ...deps } = {}) {
       } finally {
         report('清理')
       }
-    }, undefined, name => report('清理/' + name, '双端', '无', '失败'))
+    }, undefined, (name, error, ms) => {
+      report('清理/' + name)
+      fail(error, ms)
+    })
     report('清理', '双端', '无', '通过')
     return true
   } catch (error) {

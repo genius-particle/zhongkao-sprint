@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { repoPath, repoRoot } from './paths.mjs'
 import { check } from './check.mjs'
+import { checkUpload, measureBuild } from './bundle-budget.mjs'
 import { createIdentity } from '../shared/runtime/identity.mjs'
 import {
   activeVersion, checkAccess, checkBuild, checkOwnership, checkPlan, DeploymentError,
@@ -80,9 +81,12 @@ function build(site, version) {
   checkBuild(json(repoPath('.cloudflare/output/v1/workers/default/worker.config.json')), site, version)
   stage = '体积预算'
   run(process.execPath, [repoPath('scripts/bundle-budget.mjs')], env)
+  stage = '完整 Worker 体积核算'
+  if (action === 'publish') checkUpload(measureBuild(true))
   stage = 'cf 模拟发布'
   run(process.execPath, [cli, 'deploy', '--prebuilt', '--dry-run', '--no-provision'], env)
-  console.log('清单、构建绑定、体积预算和本地模拟发布通过。')
+  console.log('清单、构建绑定、代码预算和本地模拟发布通过。')
+  if (action === 'check') console.log('模拟不代表可上线。请运行 pnpm run deploy:size 核算完整 Worker，当前完整题包超限。')
   return env
 }
 
@@ -200,6 +204,7 @@ async function main() {
     stage = '发布前复核'
     cleanTree()
     ensure(releaseCommit() === commit, '构建后工作树发生变化')
+    checkUpload(measureBuild(true))
     stage = '发布 Worker'
     const { account: CLOUDFLARE_ACCOUNT_ID } = site
     run(process.execPath, [cli, 'deploy', '--prebuilt', '--no-provision', '--tag', tag, '--secrets-file', secrets],
@@ -211,7 +216,7 @@ async function main() {
     return
   }
   await remote.inspect(state, action)
-  if (action === 'preflight') return console.log('只读预检通过。请另行核实免费用量和备份。')
+  if (action === 'preflight') return console.log('云端配置只读预检通过。未检查上传体积，当前完整题包禁止发布。请另行核实免费用量和备份。')
   ensure(state, '尚无私有发布回执')
   if (action === 'verify') return verify(site, state)
   const previous = rollbackVersion(state)

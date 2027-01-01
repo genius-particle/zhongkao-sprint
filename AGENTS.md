@@ -63,7 +63,7 @@ pnpm budget:check
 
 `pnpm lint` 检查 src、scripts、planner、shared、catalog、papers、tests，跳过生成树。`pnpm quality:check` 检查依赖边界、脚本位置、路由、品牌与 PWA，另跑 `tests/quality/` 两组开发测试（`npm test` 不含）。`pnpm routes:check` 只读比对完整路由树。构建后再查 gzip 预算。
 
-新增页面复用 Item v2 和学档接口，服务端校验归属、判分和解锁。改品牌、主题或离线资源后跑 `node scripts/brand-sync.mjs`。改路由、交互、布局、学档或离线行为后按双宿主技能做本地完整浏览器回归，远端 CI 不跑。`pnpm browser:check --node-port 4317 --worker-port 4328` 仅查界面，横屏专项用 `pnpm browser:landscape`（兼容 `pnpm first-draft:check`）。
+新增页面复用 Item v2 和学档接口，服务端校验归属、判分和解锁。改品牌、主题或离线资源后跑 `node scripts/brand-sync.mjs`。改路由、交互、布局、学档或离线行为后按双宿主技能做本地完整浏览器回归。GitHub CI 仅跑公开包触屏冒烟 `pnpm browser:public`（三科九卷 183 链接）。`pnpm browser:check --node-port 4317 --worker-port 4328` 仅查界面，横屏专项用 `pnpm browser:landscape`（兼容 `pnpm first-draft:check`）。
 
 离线发布演练用 `node scripts/release/rehearsal.mjs`，长期排程回放用 `node scripts/replay.mjs`。
 

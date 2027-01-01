@@ -46,6 +46,7 @@ type Task = {
   questions: Question[]
   remaining?: number
   nextDrill?: string
+  recoveryId?: string | null
   dueItem: string | null
   level: string
   due?: string | null
@@ -70,18 +71,6 @@ type Skill = Counts & {
   status: string
   stage: string | null
 }
-type Row = {
-  id: number
-  itemId: string
-  partId?: string
-  label?: string
-  name: string
-  at: string
-  kind: 'attempt' | 'hint' | 'answer' | 'step'
-  result?: 'ok' | 'wrong'
-  given?: string
-  source: string
-}
 const subjects = [
   ['math', subjectNames.math, 120], ['physics', subjectNames.physics, 80], ['chemistry', subjectNames.chemistry, 50],
 ] as const
@@ -103,7 +92,7 @@ export type StudyData = {
   knowledge: KnowledgeData
   drills: (Question & { subject: Subject, topic: string, name: string, title: string, label: string, graph: boolean, weeklyOf?: string })[]
   plan: { minutes: number, items: PlanItem[], completedExtra: PlanItem[], additional: PlanItem[], activeExtra: PlanItem[], deferred: number }
-  archive: ArchiveInfo & Counts & { skills: Skill[], recent: Row[] }
+  archive: ArchiveInfo & Counts & { skills: Skill[] }
 }
 type Props = {
   data: StudyData
@@ -143,6 +132,7 @@ function schedule(task: Task) {
 export function SkillEntry({ task, onOpen, busy, evidence }: Pick<Props, 'onOpen' | 'busy'> & {
   task: Task, evidence?: React.ReactNode
 }) {
+  const { recoveryId } = task
   const pending = task.questions.filter(q => q.result !== 'ok')
   const item = pending.find(q => q.id === task.dueItem) ?? pending.find(q => q.stage) ?? pending[0]
   const first = item === task.questions[0]
@@ -158,6 +148,11 @@ export function SkillEntry({ task, onOpen, busy, evidence }: Pick<Props, 'onOpen
       {item?.parts && <small>已完成 {finished} / {item.parts.length} 问</small>}
       <small>{[status, item?.help && '已求助', task.level === 'mastered' && '已掌握'].filter(Boolean).join(' · ')}</small>
       <small className="schedule">{schedule(task)}</small>
+      {recoveryId === null && <small>暂无新题。请回看讲解、订正错题，等新题补充后再独立尝试。重复作答不计独立通过。</small>}
+      {recoveryId && <>
+        <small>独立答对新题后安排隔日巩固。</small>
+        <button type="button" disabled={busy} onClick={() => onOpen(recoveryId)}>独立练新题</button>
+      </>}
       {evidence}
     </div>
     <button type="button" disabled={busy} data-skill={task.name} onClick={() => onOpen(item?.id ?? task.nextDrill ?? task.questions[0].id)}>

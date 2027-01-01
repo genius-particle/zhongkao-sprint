@@ -32,6 +32,7 @@ export const files = new Set([
   'scripts/browser/fixture-check.mjs',
   'scripts/browser/fixtures.mjs',
   'scripts/browser/full.mjs',
+  'scripts/browser/public-smoke.mjs',
   'scripts/browser/http-check.mjs',
   'scripts/browser/managed-hosts.mjs',
   'scripts/browser/position-check.mjs',
@@ -48,6 +49,7 @@ export const files = new Set([
   'shared/board.mjs', 'shared/device.mjs', 'tests/runtime/board.test.mjs',
   'src/Workshop.tsx', 'src/SceneBoard.tsx', 'src/workshop.css',
   'shared/runtime/player.mjs', 'tests/runtime/player.test.mjs', 'scripts/browser/player-check.mjs',
+  'PLAYER-DESIGN.md', 'tests/runtime/personal-photo.test.mjs',
   'src/routes/item.$id.tsx', 'src/QuestionMedia.tsx', 'src/player.css',
   'catalog/concepts.json', 'catalog/lessons.json', 'planner/detail.mjs', 'tests/planner/detail.test.mjs',
   'src/routes/knowledge.$topic.tsx',
@@ -99,10 +101,10 @@ export const files = new Set([
   'tests/content/phys.test.mjs', 'tests/content/chem.test.mjs', 'tests/content/math.test.mjs', 'tests/content/integrated.test.mjs', 'tests/content/multipart.test.mjs',
   'shared/runtime/bank-graphs.mjs', 'tests/content/bank-graphs.test.mjs', 'src/BankGraph.tsx', 'src/Formula.tsx', 'src/keyed.ts', 'src/useRefresh.ts', 'src/formula.css',
   'src/Bank.tsx', 'src/bank.css',
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-classification-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-conservation-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-element-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/chem-solution-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-classification-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-conservation-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-element-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/chem-solution-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-linear-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-probability-' + s + '.json'),
   ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/integrated-quadratic-' + s + '.json'),
@@ -138,10 +140,10 @@ export const files = new Set([
   ...['basic', 'next', 'retest', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-002-replace-' + s + '.json'),
   ...['basic', 'next', 'retest', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-002-space-' + s + '.json'),
   ...['archery', 'basic', 'next', 'retest', 'sprout', 'standard', 'start', 'transfer', 'variant'].map(s => 'bank/math-mt9a-ch25-003-frequency-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-circuit-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-density-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-motion-' + s + '.json'),
-  ...['basic', 'next', 'retest', 'transfer'].map(s => 'bank/phys-power-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-circuit-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-density-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-motion-' + s + '.json'),
+  ...['basic', 'next', 'recovery', 'retest', 'transfer'].map(s => 'bank/phys-power-' + s + '.json'),
   'shared/runtime/practice.mjs', 'tests/runtime/practice.test.mjs', 'tests/content/retained.test.mjs', 'shared/runtime/http.mjs',
   'shared/runtime/practice-tasks.mjs', 'shared/runtime/study-snapshot.mjs',
   'shared/runtime/http-reply.mjs', 'shared/runtime/http-lessons.mjs',
@@ -189,14 +191,14 @@ const rules = new Map([
 
 const licenseSha256 = new Map([
   ['LICENSE', '861f428bb853345a14488ca9cc02dce56d1a3bbe3bd828e45b7a3a30940905eb'],
-  ['CONTENT-LICENSE.md', '2093219900c2a304e6ed05cd8eefe8711be81da70aa63e8c330b34656275dfe6'],
+  ['CONTENT-LICENSE.md', 'e95c1b485227d4845b619ae13e60c119e65fa73db7951acdb2c829ee1d686ead'],
   ['THIRD_PARTY_NOTICES.txt', '8a2ed6b9e23e1b5568b6c09465395580d84dd8fc259a4683cabb383d89ced3f8'],
 ]);
 
 // 受管指令文件防本机同名替换：按 BOM 与换行归一后的 SHA-256 锁定内容，清单检查与导出前强制核对。
 // 改动 AGENTS.md 或 CLAUDE.md 后必须重读全文并更新摘要（先例同 THIRD_PARTY_NOTICES.txt）。
 const managedDocSha256 = new Map([
-  ['AGENTS.md', 'bd6dd887b81c6c2f343b031b5ad380bc10ebb504d17e0a1b36d00eed986bd3b0'],
+  ['AGENTS.md', '689168c08397fbaa7958454517f362b8474ae0401ee95f1d93dc2b1bca3d130e'],
   ['CLAUDE.md', '1b101f3a5b52ec49b029220fc0c2ea65f7978514b482c517fd3d383caff4516f'],
 ]);
 

@@ -7,7 +7,7 @@ import { keyed } from './keyed'
 // 解答题先按问 GET .../solution/:n 看参考答案，再 POST .../self 自评后解锁该问讲解。
 import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { Diagram, useSampleView } from './PaperPractice'
+import { Diagram, examProgressText, type LegacyBadge, useSampleView } from './PaperPractice'
 import { Zoom } from './QuestionMedia'
 import { lazyView } from './lazyView'
 import { createAnswerSubmission } from './answerSubmission'
@@ -19,7 +19,6 @@ const LegacyLessonView = lazyView(() => import('./LegacyLessonView').then(m => m
 
 type Request = <T>(path: string, input?: object) => Promise<T>
 type Figure = { path: string, labels: { x: number, y: number, text: string }[] }
-type LegacyBadge = { id: string, originalExam?: true, sourceShort: string, exactTranscript: boolean | null, flagLabels: string[] }
 type SlotRow = { number: number, score: string | null, hasFig: boolean, title: string | null, last: string | null, legacyLesson?: LegacyBadge }
 type PaperView = { year: number, count: number, slots: SlotRow[] }
 type Part = { n: number, ask: string, self: boolean | null, answer?: string, explain?: string }
@@ -366,7 +365,8 @@ function YearView({ year, request, from }: PaperSource & { year: number, request
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.title ?? '题面整理中') + (slot.hasFig ? ' · 原题有图' : '')}</span>
           <small>{scoreText(slot.score)}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
-          {slot.legacyLesson?.originalExam ? <em>进入本题 ›</em> : <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>}
+          {slot.legacyLesson?.originalExam && !slot.last ? <em>{slot.legacyLesson.progress ? '继续真题' : '进入本题'} ›</em> : <ResultBadge result={slot.last} sample={!!slot.legacyLesson}/>}
+          {slot.legacyLesson?.progress && <small className="mp-progress">继续真题 · {examProgressText(slot.legacyLesson.progress)}</small>}
         </Link>
       </li>)}
     </ol>
