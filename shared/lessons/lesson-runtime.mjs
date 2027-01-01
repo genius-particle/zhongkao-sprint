@@ -91,7 +91,8 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
         lastResult: p?.lastResult ?? null,
         lastGiven: p?.lastGiven ?? null,
         solved: Boolean(p?.solved),
-        independentOk: Boolean(p?.independentOk),
+        // 旧记录也保留作答与解锁状态，待核期间不展示为独立证据。
+        independentOk: !part.disputedCondition && Boolean(p?.independentOk),
         helped: Boolean(p?.helped),
         answerRevealed,
         unlockedSteps, totalSteps, attempts: p?.attempts?.length ?? 0,
@@ -160,7 +161,7 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
       p.solved = true;
       p.unlockedSteps = meta.part.totalSteps;
       p.answerRevealed = meta.part.hasReferenceAnswer;
-      if (!assisted) p.independentOk = true;
+      if (!assisted && !meta.part.disputedCondition) p.independentOk = true;
       if (!wasDone) recordCompletionEvent(rec, partKey, now);
     }
     const keepStep = rec.positions?.[partKey]?.step ?? 0;

@@ -492,6 +492,10 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
     </div>}
 
     <div ref={answerRef} className="ll-answer-anchor">
+      {cur.disputedCondition && <div className="ll-extra-conditions" role="note">
+        <p className="ll-extra-condition"><b>条件待核</b>　{cur.disputedCondition}</p>
+        <p className="ll-extra-condition">作答会保存，暂不计入独立掌握。</p>
+      </div>}
       {cur.mode === 'manual-review' ? <ManualResponse
         key={cur.id}
         text={manualDrafts[cur.id] ?? curState?.lastGiven ?? ''}
