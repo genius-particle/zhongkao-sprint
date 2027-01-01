@@ -1,0 +1,70 @@
+{
+  "v": 2,
+  "id": "chem-classification-recovery",
+  "subject": "chem",
+  "title": "金属展柜里的样品",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "chem-9-up"
+    ],
+    "note": "围绕“区分纯净物和混合物”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "ct_9a_ch2_002",
+      "why": "根据样品中的物质种类判断它是纯净物还是混合物。"
+    }
+  ],
+  "practice": {
+    "topic": "ct_9a_ch2_002",
+    "skill": "区分纯净物和混合物",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "展柜中有四件外观均匀的金属样品。根据标签上的成分记录，哪一件属于纯净物？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "外观均匀的材料也可能含有多种物质。逐件查看成分记录。"
+      },
+      {
+        "id": "s2",
+        "say": "黄铜、青铜和焊锡都含有两种金属，属于混合物。纯铝片只含铝一种物质，选 D。"
+      }
+    ],
+    "answer": {
+      "kind": "choice",
+      "key": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "黄铜扣，含铜和锌"
+        },
+        {
+          "key": "B",
+          "text": "青铜章，含铜和锡"
+        },
+        {
+          "key": "C",
+          "text": "焊锡丝，含锡和银"
+        },
+        {
+          "key": "D",
+          "text": "纯铝片，只含铝"
+        }
+      ],
+      "text": "纯铝片只含铝一种物质，属于纯净物，选 D。"
+    }
+  }
+}

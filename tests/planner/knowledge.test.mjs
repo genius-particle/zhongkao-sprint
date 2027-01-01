@@ -157,7 +157,7 @@ test('三科 20 个考点按实有题分出 35 项技能，原题和先修检查
     }
   }
   assert.deepEqual(ids.sort(), bank.filter(i => i.practice.purpose !== 'retest').map(i => i.id).sort());
-  assert.equal(new Set(ids).size, 118);
+  assert.equal(new Set(ids).size, 126);
   const reserved = bank.filter(i => i.practice.purpose === 'retest');
   const hidden = buildKnowledge({ items: reserved, events: reserved.map(i => attempt(i, '1')) });
   assert.deepEqual(hidden, buildKnowledge({ items: [] }));

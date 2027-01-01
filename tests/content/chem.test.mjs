@@ -34,12 +34,44 @@ const cases = {
   ]],
 };
 
-test('化学题库每个技能各有四个阶段', () => {
-  const expected = Object.keys(cases).flatMap(group => stages.map(stage => `chem-${group}-${stage}.json`));
+const recovery = {
+  element: [/Al₂O₃.*51 克.*27、16.*铝元素的质量/, 51 * 54 / (54 + 48), 24],
+  solution: [/100 克.*食盐 9 克.*蒸发掉 25 克水.*百分号前的数/, 9 * 100 / (100 - 25), 9],
+  conservation: [/甲 12 克、乙 7 克、丙 3 克.*甲剩余 2 克.*新生成/, 12 - 2 + 7, 20],
+  classification: [/金属样品.*哪一件属于纯净物/, 'D', 'A'],
+};
+
+test('化学题库每个技能各有四个阶段和一道可选独立加练', () => {
+  assert.deepEqual(Object.keys(recovery).sort(), Object.keys(cases).sort());
+  const expected = Object.keys(cases).flatMap(group => [...stages, 'recovery'].map(stage => `chem-${group}-${stage}.json`));
   assert.deepEqual(readdirSync(bank).filter(name => /^chem-.*\.json$/.test(name)).sort(), expected.sort());
 });
 
 for (const [group, [topic, skill, rows]] of Object.entries(cases)) {
+  test(`chem-${group}-recovery`, () => {
+    const id = `chem-${group}-recovery`;
+    const item = JSON.parse(readFileSync(new URL(id + '.json', bank), 'utf8'));
+    const [condition, correct, wrong] = recovery[group];
+    assert.deepEqual([item.v, item.id, item.subject], [2, id, 'chem']);
+    assert.equal(item.knowledge_points[0].id, topic);
+    assert.deepEqual(item.practice, {
+      topic, skill, difficulty: 'standard', purpose: 'practice', order: 5, grading: 'server', recovery: true,
+    });
+    assert.match(item.stem.text, condition);
+    const { model } = item;
+    if (group === 'classification') {
+      assert.equal(model.answer.kind, 'choice');
+      assert.deepEqual(model.answer.options.map(o => o.key), [...'ABCD']);
+      assert.equal(model.answer.options[3].text, '纯铝片，只含铝');
+      for (const key of ['B', 'C']) assert.equal(gradeItemAnswer(model, key).result, 'wrong');
+    } else {
+      assert.equal(model.answer.kind, 'value');
+    }
+    assert.equal(gradeItemAnswer(model, String(correct)).result, 'ok');
+    assert.equal(gradeItemAnswer(model, String(wrong)).result, 'wrong');
+    assert.equal(gradeItemAnswer(model, '').result, 'unreadable');
+  });
+
   rows.forEach(([condition, ...checks], i) => {
     const stage = stages[i];
     const id = `chem-${group}-${stage}`;

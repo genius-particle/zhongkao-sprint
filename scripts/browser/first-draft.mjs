@@ -125,17 +125,18 @@ async function checkInitialBank(page) {
       assert.equal(count, available.length + expected);
       assert.equal(await locked.count(), expected);
       if (expected) {
+        const required = available.filter(id => !items.find(item => item.id === id).practice.recovery);
         pending++;
         assert.equal(await locked.locator('a, button, [data-item], [href], [role=button]').count(), 0);
         assert.equal((await locked.textContent()).replace(/\s/g, ''),
-          `即时复测${name}·未开放还需做对${available.length}道常规练习`.replace(/\s/g, ''));
+          `即时复测${name}·未开放还需做对${required.length}道常规练习`.replace(/\s/g, ''));
       }
     }
     assert.ok((await page.locator('.bank-head').textContent()).includes(`${subject}列出 ${rows} 题 · 可练 ${open} 题`));
     listed += rows;
   }
-  assert.deepEqual([listed, ids.size, pending], [153, 118, 35]);
-  assert.match(await page.locator('.bank-head').textContent(), /三科共列出 153 题 · 可练 118 题/);
+  assert.deepEqual([listed, ids.size, pending], [161, 126, 35]);
+  assert.match(await page.locator('.bank-head').textContent(), /三科共列出 161 题 · 可练 126 题/);
 }
 
 // 可选全库回放。用真实接口解锁后续阶段，核对每道题的初始排版和可见范围。
@@ -474,6 +475,9 @@ async function run(browser) {
   await page.getByLabel('数值答案').fill('2.4');
   await button(page, '提交订正').click();
   await page.getByText('整题已完成').waitFor();
+  await button(page, '独立练新题').waitFor();
+  await page.reload();
+  await button(page, '独立练新题').waitFor();
   await page.getByRole('link', { name: /同技能练习/ }).click();
   await item('phys-motion-retest').waitFor();
   assert.equal(await page.locator('.bank-columns [data-locked-retest]').count(), 0);

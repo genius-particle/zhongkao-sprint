@@ -209,7 +209,7 @@ export function buildKnowledge({ items, events = [], paperEvidence, browsed }) {
               : partResults?.size ? 'partial' : undefined);
         }
         counts[result === undefined ? 'unanswered' : result] += 1;
-        return { id: item.id, title: item.title, label: labels[purpose + '/' + difficulty],
+        return { id: item.id, title: item.title, label: item.practice.recovery ? '独立加练' : labels[purpose + '/' + difficulty],
           result, helped, browsed, ...(parts && { parts }) };
       });
       const drills = states.map(({ browsed, ...drill }) => drill);

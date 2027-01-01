@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "phys-motion-recovery",
+  "subject": "phys",
+  "title": "接力赛的全程速度",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-up"
+    ],
+    "note": "围绕“计算平均速度”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8a_ch1_006",
+      "why": "根据所选时段的路程和用时求平均速度。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8a_ch1_006",
+    "skill": "计算平均速度",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "在接力赛中，第一棒用 18 秒跑了 90 米，第二棒用 12 秒跑了 72 米。交接棒用时已计入。全程平均速度是多少米每秒？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "分别合计两棒的路程和用时。"
+      },
+      {
+        "id": "s2",
+        "say": "全程平均速度为（90＋72）÷（18＋12）＝5.4 米每秒。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "5.4",
+      "text": "全程平均速度为（90＋72）÷（18＋12）＝5.4 米每秒。"
+    }
+  }
+}

@@ -46,6 +46,7 @@ type Task = {
   questions: Question[]
   remaining?: number
   nextDrill?: string
+  recoveryId?: string | null
   dueItem: string | null
   level: string
   due?: string | null
@@ -143,6 +144,7 @@ function schedule(task: Task) {
 export function SkillEntry({ task, onOpen, busy, evidence }: Pick<Props, 'onOpen' | 'busy'> & {
   task: Task, evidence?: React.ReactNode
 }) {
+  const { recoveryId } = task
   const pending = task.questions.filter(q => q.result !== 'ok')
   const item = pending.find(q => q.id === task.dueItem) ?? pending.find(q => q.stage) ?? pending[0]
   const first = item === task.questions[0]
@@ -158,6 +160,11 @@ export function SkillEntry({ task, onOpen, busy, evidence }: Pick<Props, 'onOpen
       {item?.parts && <small>已完成 {finished} / {item.parts.length} 问</small>}
       <small>{[status, item?.help && '已求助', task.level === 'mastered' && '已掌握'].filter(Boolean).join(' · ')}</small>
       <small className="schedule">{schedule(task)}</small>
+      {recoveryId === null && <small>暂无新题。请回看讲解、订正错题，等新题补充后再独立尝试。重复作答不计独立通过。</small>}
+      {recoveryId && <>
+        <small>独立答对新题后安排隔日巩固。</small>
+        <button type="button" disabled={busy} onClick={() => onOpen(recoveryId)}>独立练新题</button>
+      </>}
       {evidence}
     </div>
     <button type="button" disabled={busy} data-skill={task.name} onClick={() => onOpen(item?.id ?? task.nextDrill ?? task.questions[0].id)}>

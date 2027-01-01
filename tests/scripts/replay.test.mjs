@@ -57,7 +57,7 @@ test('固定数学题库按种子复现，并分别建立学档', () => {
 });
 
 test('试点与扩展样本分开统计，不把数学新路径并入历史基线', () => {
-  for (const [shelf, skills, pool] of [['pilot', 24, 179], ['math', 27, 191], ['expanded', 35, 223]]) {
+  for (const [shelf, skills, pool] of [['pilot', 24, 179], ['math', 27, 191], ['expanded', 35, 231]]) {
     const result = replay('browse', { shelf, seed: 3, days: 2 });
     assert.equal(result.start, '2027-01-01');
     assert.equal(result.skills, skills);

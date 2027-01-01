@@ -1,0 +1,55 @@
+{
+  "v": 2,
+  "id": "phys-power-recovery",
+  "subject": "phys",
+  "title": "绞车提升货箱",
+  "source": {
+    "exam": "原创",
+    "author": "AI辅助编写",
+    "license": "CC-BY-SA-4.0",
+    "books": [
+      "phys-8-down"
+    ],
+    "note": "围绕“计算机械功率”自编题面与解析。"
+  },
+  "knowledge_points": [
+    {
+      "id": "pt_8b_ch11_003",
+      "why": "用机械功与时间的关系计算平均功率、做功或用时。"
+    }
+  ],
+  "practice": {
+    "topic": "pt_8b_ch11_003",
+    "skill": "计算机械功率",
+    "difficulty": "standard",
+    "purpose": "practice",
+    "order": 5,
+    "grading": "server",
+    "recovery": true
+  },
+  "stem": {
+    "text": "绞车在半分钟内用 900 牛的竖直拉力将货箱竖直提升 6 米。拉力的平均功率是多少瓦？",
+    "figures": []
+  },
+  "model": {
+    "scene": [],
+    "steps": [
+      {
+        "id": "s1",
+        "say": "先求拉力做的功，再将用时换算成秒。"
+      },
+      {
+        "id": "s2",
+        "say": "拉力做功 900×6＝5400 焦，用时 30 秒，平均功率为 5400÷30＝180 瓦。"
+      }
+    ],
+    "answer": {
+      "kind": "value",
+      "input": {
+        "kind": "number"
+      },
+      "expr": "180",
+      "text": "拉力做功 900×6＝5400 焦，用时 30 秒，平均功率为 5400÷30＝180 瓦。"
+    }
+  }
+}
