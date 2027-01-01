@@ -13,7 +13,7 @@ description: 中考冲刺 2027 双宿主验收——Node 服务与本地 Worker 
 
 ## 内容版本与重启
 
-默认包含公开九卷与 183 份原解析。Node 宿主在启动时读取题件，Worker 宿主在 `pnpm build` 时内嵌题件。题件或内容版本变化后，用同一份源码重新 `pnpm build`，再重启两种宿主继续验收，两宿主装载的都是同一源码快照。
+默认包含九卷的逐题裁图与 183 份原解析。Node 宿主在启动时读取题件，Worker 宿主在 `pnpm build` 时内嵌题件。题件或内容版本变化后，用同一份源码重新 `pnpm build`，再重启两种宿主继续验收，两宿主装载的都是同一源码快照。
 
 需要本机对账时按 README 的本地内容版本节执行完整命令，即 `pnpm release:build --id practice-1 --version 1.0`、`pnpm release:verify --id practice-1`、`pnpm release:switch --id practice-1` 和末尾不带参数的 `pnpm release:verify`。切出的指针只用于对账，不改变正在运行的宿主，浏览器验收不以此为前提。
 

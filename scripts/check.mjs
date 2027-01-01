@@ -1,4 +1,4 @@
-import { examDir, examFiles, examIndex, readExamFile } from './lib/exam-pack.mjs';
+import { examArchive, examDir, examIndex, readExamFile } from './lib/exam-pack.mjs';
 import { repoRoot } from './paths.mjs';
 import { isUtf8 } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -17,7 +17,7 @@ export const generated = new Set(['.local', '.tanstack', '.cloudflare', 'node_mo
 export const files = new Set([
   '.gitattributes', 'AGENTS.md', 'CLAUDE.md',
   'scripts/lib/exam-pack.mjs', 'tests/scripts/exam-pack.test.mjs',
-  examDir + 'index.json', ...examFiles.map(name => examDir + name),
+  examDir + 'index.json', examDir + examArchive,
   'DEPLOYMENT.md', 'scripts/deploy.mjs', 'scripts/deployment.mjs', 'tests/scripts/deployment.test.mjs',
   'src/studyFetch.ts', 'src/AccessNotice.tsx', 'tests/browser/access.test.mjs',
   'shared/runtime/access.mjs', 'tests/runtime/access.test.mjs',
@@ -189,14 +189,14 @@ const rules = new Map([
 
 const licenseSha256 = new Map([
   ['LICENSE', '861f428bb853345a14488ca9cc02dce56d1a3bbe3bd828e45b7a3a30940905eb'],
-  ['CONTENT-LICENSE.md', 'd5929dc75855e2c58e80a9757749bc748d0ed713aea674d50d65232dc3210f70'],
+  ['CONTENT-LICENSE.md', '2093219900c2a304e6ed05cd8eefe8711be81da70aa63e8c330b34656275dfe6'],
   ['THIRD_PARTY_NOTICES.txt', '8a2ed6b9e23e1b5568b6c09465395580d84dd8fc259a4683cabb383d89ced3f8'],
 ]);
 
 // 受管指令文件防本机同名替换：按 BOM 与换行归一后的 SHA-256 锁定内容，清单检查与导出前强制核对。
 // 改动 AGENTS.md 或 CLAUDE.md 后必须重读全文并更新摘要（先例同 THIRD_PARTY_NOTICES.txt）。
 const managedDocSha256 = new Map([
-  ['AGENTS.md', 'a1bc02a2fb6c3485a2be6f04a88381e9a3dc6444ddc8dabf27e50339d718033a'],
+  ['AGENTS.md', 'bd6dd887b81c6c2f343b031b5ad380bc10ebb504d17e0a1b36d00eed986bd3b0'],
   ['CLAUDE.md', '1b101f3a5b52ec49b029220fc0c2ea65f7978514b482c517fd3d383caff4516f'],
 ]);
 

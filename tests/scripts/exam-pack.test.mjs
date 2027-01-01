@@ -1,27 +1,42 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { files as exportFiles } from '../../scripts/check.mjs'
 import { repoRoot } from '../../scripts/paths.mjs'
 import { checkBudget, measure } from '../../scripts/bundle-budget.mjs'
 import { validateExamPack } from '../../scripts/import-exams.mjs'
-import { embedExamPack, examIndex, examText, readExamFile, splitExamBytes } from '../../scripts/lib/exam-pack.mjs'
+import { embedExamPack, examArchive, examDir, examIndex, examText, readExamFile, splitExamBytes } from '../../scripts/lib/exam-pack.mjs'
 import { paperHashes } from '../../shared/lessons/original-exam.mjs'
 
 const placeholder = '__SPRINT_EXAM_PACK_2024_2026__'
 const chunk = () => ({ type: 'chunk', code: 'load(' + placeholder + ')' })
 
-test('公开附件逐件核对九卷、183 题、228 张原题片段与 103 张配图', () => {
+test('真题附件只登记题包，九卷 PDF 不可读取或导出', () => {
   const index = examIndex(repoRoot)
-  assert.equal(Object.keys(index).length, 10)
+  assert.deepEqual(Object.keys(index), [examArchive])
+  assert.deepEqual([...exportFiles].filter(path => path.startsWith(examDir)).sort(),
+    [examDir + 'index.json', examDir + examArchive])
   for (const [slot, digest] of Object.entries(paperHashes)) {
     const file = slot.replace('/', '-') + '.pdf'
-    assert.equal(index[file], digest)
-    assert.ok(readExamFile(repoRoot, file, index).length)
+    assert.throws(() => readExamFile(repoRoot, file, { ...index, [file]: digest }), /未登记/)
   }
   assert.throws(() => readExamFile(repoRoot, '../other', index), /未登记/)
-  assert.throws(() => readExamFile(repoRoot, 'math-2024.pdf', {}), /摘要不匹配/)
+  assert.throws(() => readExamFile(repoRoot, examArchive, {}), /摘要不匹配/)
+})
+
+test('逐题核对九卷来源摘要、183 份原解析、228 张原题片段与 103 张配图', () => {
   const manifest = JSON.parse(examText(repoRoot))
   validateExamPack(manifest)
   assert.equal(manifest.entries.length, 183)
+  const papers = new Set()
+  for (const { slot, originalExam } of manifest.entries) {
+    const [subject, year] = slot.split('/')
+    const source = subject + '/' + year
+    assert.ok(Object.hasOwn(paperHashes, source))
+    assert.equal(originalExam.paperSha256, paperHashes[source], slot)
+    papers.add(source)
+  }
+  assert.equal(papers.size, 9)
+  assert.deepEqual(papers, new Set(Object.keys(paperHashes)))
   const images = new Set(manifest.entries.flatMap(e => e.originalExam.images.map(i => i.src)))
   assert.equal(images.size, 228)
   assert.equal(Object.keys(manifest.assets).filter(key => !images.has(key)).length, 103)
