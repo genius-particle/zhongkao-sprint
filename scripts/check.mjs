@@ -32,6 +32,7 @@ export const files = new Set([
   'scripts/browser/fixture-check.mjs',
   'scripts/browser/fixtures.mjs',
   'scripts/browser/full.mjs',
+  'scripts/browser/public-smoke.mjs',
   'scripts/browser/http-check.mjs',
   'scripts/browser/managed-hosts.mjs',
   'scripts/browser/position-check.mjs',
@@ -196,7 +197,7 @@ const licenseSha256 = new Map([
 // 受管指令文件防本机同名替换：按 BOM 与换行归一后的 SHA-256 锁定内容，清单检查与导出前强制核对。
 // 改动 AGENTS.md 或 CLAUDE.md 后必须重读全文并更新摘要（先例同 THIRD_PARTY_NOTICES.txt）。
 const managedDocSha256 = new Map([
-  ['AGENTS.md', 'bd6dd887b81c6c2f343b031b5ad380bc10ebb504d17e0a1b36d00eed986bd3b0'],
+  ['AGENTS.md', '689168c08397fbaa7958454517f362b8474ae0401ee95f1d93dc2b1bca3d130e'],
   ['CLAUDE.md', '1b101f3a5b52ec49b029220fc0c2ea65f7978514b482c517fd3d383caff4516f'],
 ]);
 

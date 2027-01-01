@@ -1,5 +1,5 @@
 import { repoPath } from '../paths.mjs';
-import { progress } from './progress.mjs';
+import { failureKind, progress } from './progress.mjs';
 import product from '../../product.config.json' with { type: 'json' };
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -9,6 +9,10 @@ import { collectPageErrors, localOrigin, tabletViewports, withChromium } from '.
 import { Miniflare } from 'miniflare';
 import { resolve } from 'node:path';
 
+if (process.send) process.once('uncaughtExceptionMonitor', error => {
+  if (process.connected) process.send({ failure: failureKind(error) });
+});
+progress('静态资源', 1220);
 const base = localOrigin(process.argv[2] ?? 4328);
 const items = ['content-v2', 'drills', 'bank'].flatMap(dir => readdirSync(repoPath(dir)).map(name => JSON.parse(readFileSync(repoPath(dir + '/' + name)))));
 const reserved = items.filter(item => item.practice.retest_stage);
@@ -196,7 +200,11 @@ async function checkBank(browser) {
 }
 
 async function run(browser) {
-  if (process.env.CHECK_BANK === '1') await checkBank(browser);
+  if (process.env.CHECK_BANK === '1') {
+    progress('全库', 1220);
+    await checkBank(browser);
+  }
+  progress('横屏交互', 1220);
   const page = await openLandscape(browser);
   await page.goto(base);
   const nav = name => page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name, exact: true });
@@ -519,6 +527,7 @@ async function run(browser) {
   console.log('三科题库、分问键盘作答、订正后整题统计、分数和学档回看通过');
 
   const replay = await openLandscape(browser);
+  progress('跨日回放', 1220);
   const origin = await startDay(1);
   await replay.goto(origin);
   await replay.locator('[data-skill="判断增减性"]').click();

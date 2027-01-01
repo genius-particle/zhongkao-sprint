@@ -19,7 +19,9 @@ description: 中考冲刺 2027 双宿主验收——Node 服务与本地 Worker 
 
 ## 浏览器验收
 
-首次运行前执行 `pnpm exec playwright-core install chromium`。全部使用虚构记录，截图写入 `.local` 下对应目录。双宿主浏览器检查在本地手动执行，远端 CI 不运行。
+首次运行前执行 `pnpm exec playwright-core install chromium`。全部使用虚构记录，截图写入 `.local` 下对应目录。完整回归和合成专项仅在本地执行。
+
+GitHub CI 在默认公开包构建后运行 `pnpm browser:public`，不部署。本地复现用干净测试树，先执行 `pnpm build`，无需手动启动宿主。命令自动隔离学档，双端各检查九卷 183 个链接，数学、物理、化学各触屏进入一题，核对原题图、分问深链、刷新与返回。
 
 两个宿主都启动后运行 `pnpm browser:check --node-port 4317 --worker-port 4328`，两个端口必须不同。命令复用 `scripts/browser/ui-check.mjs` 在横竖屏下检查作答、字号、对比度和触控目标，任一端失败即退出。命令不启动服务，也不下载浏览器。
 
