@@ -91,6 +91,37 @@ async function checkPaperBacks(page, label) {
   }
   return links;
 }
+async function checkChemistryNavigation(page) {
+  const url = base + '/solve/chem/2026';
+  const list = page.locator('.science-list');
+  async function readPaper() {
+    await page.waitForURL(url);
+    await list.getByRole('heading', { name: '2026 年化学卷' }).waitFor();
+    const links = list.locator('.science-slot a');
+    assert.equal(await links.count(), 14);
+    return { text: await list.innerText(), links: await links.evaluateAll(items => items.map(a => a.href)) };
+  }
+  await page.goto(url);
+  const direct = await readPaper();
+  await page.goto(base + '/subject/chem');
+  await page.locator('.ck-papers a[href="/solve/chem/2026"]').tap();
+  assert.deepEqual(await readPaper(), direct);
+  await page.goto(base + '/solve');
+  await page.getByRole('link', { name: /化学年卷/ }).tap();
+  assert.deepEqual(await readPaper(), direct);
+  await page.goBack();
+  await page.getByRole('heading', { name: '分科题库' }).waitFor();
+  await page.goForward();
+  assert.deepEqual(await readPaper(), direct);
+  await list.locator('a[href="/item/paper-chemistry-2026-13"]').tap();
+  await page.locator('.science-part[data-part="p2"]').waitFor();
+  await page.goto(base + '/item/paper-chemistry-2026-13?part=p2');
+  await page.locator('.science-part[data-part="p2"][data-archive-focus="true"]').waitFor();
+  await page.getByRole('link', { name: /返回2026 年卷面/ }).tap();
+  await page.waitForURL(url + '#q=13');
+  await list.locator('[id="q=13"]').waitFor();
+}
+
 await withChromium(async browser => {
   await forEachTabletPage(browser, async (page, { width, height }) => {
     page.setDefaultTimeout(9000);
@@ -113,6 +144,7 @@ await withChromium(async browser => {
         [index, right ? 'right' : 'wrong']);
     }
     try {
+      await checkChemistryNavigation(page);
       for (const [subject, id, number, count] of [['physics', 'physics', 22, 24], ['chem', 'chemistry', 13, 14]]) {
         const path = '/solve/' + subject;
         const url = base + path + '/2026';

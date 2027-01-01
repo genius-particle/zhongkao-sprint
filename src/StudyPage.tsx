@@ -24,9 +24,21 @@ const stages = { next: '隔日巩固', transfer: '延迟变式' }
 const offlineMessage = '查看个人进度需要联网。请联网后重新加载，本机未同步的学习标记会保留。'
 const connectionMessage = '请检查网络或本地服务，重新加载。'
 
+// 返回考点会重新挂载 StudyPage。只跨路由保留同一学档尚未完成的浏览写入，避免推荐仍把刚打开的题算作未见。
+const pendingStarts = new Map<string, Set<Promise<void>>>()
+
 // 原生按钮负责键盘激活，长按 Enter 时不重复导航。
 function preventPartRepeat(event: KeyboardEvent<HTMLButtonElement>) {
   if (event.key === 'Enter' && event.repeat) event.preventDefault()
+}
+
+function labReturnFocus(data: StudyData, { lab, focus }: Search) {
+  const subject = data.activities.find(a => a.id === lab)?.subject
+  if (!subject) return focus
+  const tasks = data.tasks.filter(task => task.subject === subject)
+  if (focus && (tasks.some(task => task.questions.some(q => q.id === focus)) ||
+    data.drills.some(d => d.subject === subject && d.id === focus))) return focus
+  return tasks.find(task => task.questions.length)?.questions[0].id
 }
 
 export function StudyPage({ search: routeSearch = {}, subject, report, paper }: {
@@ -39,6 +51,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
   const [student, setStudent] = useState<Student>()
   const [data, setData] = useState<StudyData>()
   const [busy, setBusy] = useState(false)
+  const [savingStart, setSavingStart] = useState(false)
   const [notice, setError] = useState<string | { submission: ReturnType<typeof createAnswerSubmission>, message: string }>('')
   const navigate = useNavigate()
   const writes = useRef(Promise.resolve())
@@ -52,13 +65,20 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
   const writeRun = useRef(0)
 
   async function select(slot: string) {
+    const stamp = session.current
     setBusy(true)
     setError('')
     try {
       const selected = await identity(slot)
       const id = selected.id
       await writes.current
+      const starts = view === 'knowledge' && !q ? pendingStarts.get(id) : undefined
+      if (starts) setSavingStart(true)
+      const results = starts ? await Promise.allSettled(starts) : []
+      if (starts) setSavingStart(false)
+      if (stamp !== session.current) return
       const snapshot = await api(id, 'study')
+      if (stamp !== session.current) return
       if (!selected.nickname) localStorage.setItem(selectedKey, slot)
       if (student && student.id !== id) {
         seenSteps.current = new Map()
@@ -67,6 +87,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       }
       setStudent(selected)
       setData(snapshot)
+      if (results.some(result => result.status === 'rejected')) setError('未能保存学习位置，请重新打开练习。')
     } catch (cause) {
       if (cause instanceof Response && cause.status === 403) setError('没有权限访问这份学档。')
       else if (!student && cause instanceof StudyConnectionError) {
@@ -196,7 +217,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     }
     seen.set(partId ?? '', step)
     const stamp = session.current
-    writes.current = writes.current.then(async () => {
+    const saving = writes.current.then(async () => {
       const resume = await api(student.id, 'me/items/' + currentId + '/events', {
         kind: step ? 'step' : 'start', part_id: partId, step_no: step || undefined,
       }, revision)
@@ -205,9 +226,19 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
         tasks: d.tasks.map(t => ({ ...t, questions: t.questions.map(item => item.id === currentId ? { ...item, resume } : item) })),
         drills: d.drills.map(item => item.id === currentId ? { ...item, resume } : item),
       })
-    }).catch(() => {
+    })
+    writes.current = saving.catch(() => {
       if (stamp === session.current) setError('未能保存学习位置。')
     })
+    if (!step) {
+      const starts = pendingStarts.get(student.id) ?? new Set<Promise<void>>()
+      starts.add(saving)
+      pendingStarts.set(student.id, starts)
+      void writes.current.then(() => {
+        starts.delete(saving)
+        if (!starts.size) pendingStarts.delete(student.id)
+      })
+    }
   }, [student, revision, currentId, partId, step])
 
   const connectionTitle = error === offlineMessage ? '当前离线' : error === connectionMessage ? '暂时无法连接' : ''
@@ -225,7 +256,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     <p role="alert">{error}</p>
     <button type="button" disabled={busy} onClick={() => window.location.reload()}>重新加载</button>
     {!connectionTitle && <Link to="/login">选择本机学档</Link>}
-  </section> : <p role="status">正在读取学习进度…</p>
+  </section> : <p role="status">{savingStart ? '正在保存学习位置…' : '正在读取学习进度…'}</p>
   const account = <Account student={student} busy={busy} select={select} fail={setError}/>
   const archiveAccount = view === 'archive' && <div className="study-identity">{account}</div>
   if (item && !tools) return tools === null ? <LoadFailure/> : <p role="status">正在加载题面…</p>
@@ -484,7 +515,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     view === 'bank' && search.lab ? <Workshop key={search.lab} id={search.lab} entries={data.activities}
       load={id => api(user, 'me/items/' + id)}
       send={(id, input) => api(user, 'me/items/' + id + '/attempts', input, revision)}
-      onOpen={lab => go({ ...search, lab })}/> :
+      onOpen={lab => go({ ...search, lab, focus: lab ? focus : labReturnFocus(data, search) })}/> :
     view === 'bank' ? <Bank data={data} focus={focus} busy={busy} onLab={lab => go({ ...search, lab })}
       onFocus={id => go({ ...search, focus: id })}
       onOpen={id => go(trail.includes(id) ? resume(trail.indexOf(id)) : { ...search, q: id })}
