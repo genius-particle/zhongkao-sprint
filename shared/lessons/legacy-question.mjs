@@ -48,6 +48,36 @@ const thermistorConditions = {
   p6: '配套解析采用的 10 ℃ 读数与题干所述变化趋势不符。本问假定温度降低时仍遵循表中已给数据的变化趋势，按图（d）分析。',
 };
 
+// #15 六题：原题已知条件与练习补设的差异逐分问登记。文本只说明条件来源，不含答案、
+// 计算结论或解法；命中的分问在学档中不计独立掌握（见 lesson-runtime）。
+const buoyancyBlockNote = '原卷称「铝块」漂浮，本练习改称「物块」。是否空心原卷未说明。各问按题给数据和漂浮条件判分。';
+const disputedConditions = {
+  'physics/2026/21': thermistorConditions,
+  'physics/2026/18': {
+    p3: '原表第 3 min 一格与图（c）读数及解析转述的参考值存在分歧。图（c）须按等距刻度读。本问依图（c）作答判分，不代表实验当时的实际水温。',
+  },
+  'physics/2026/22': { p1: buoyancyBlockNote, p2: buoyancyBlockNote, p3: buoyancyBlockNote },
+  'physics/2026/24': {
+    p2: '原表头文字无法辨认，左列残留单位与风速量纲不符。本练习假定左列为风速（m/s），右列为该风速的累计时长（h）。本问按此假定和图（a）判分。',
+    p6: '解析转述的参考值与按题面数据的推算存在差异。本练习假定替代前后 IT 设备年耗电量相同。本问按题面数据判分，结果仅供教学复核。',
+  },
+  'physics/2024/9': {
+    p1: '原表只给四组离散数据。本练习补设灯丝电阻随电流连续且严格递增。本问按练习假定判分，分歧见讲解。',
+  },
+  'math/2025/16': {
+    p2: '原卷扫描第一、二项之间是加号。本问练习采用除号（旧练习版本），幂次待核。本问按练习除式判分，化简结果不能用于原图加式。',
+  },
+  'math/2025/18': {
+    p4: '原卷年级总人数缺损。本练习补设 320 人（未经原卷核实）。估算依赖这一补设条件，按补设人数判分。',
+  },
+};
+
+// #15 物理 2026/22 p3：题件占位「可用 1e-4 记法」与判分器实际接受写法不符。
+// 投影层仅对登记题包改写输入提示，题件数据、绑定、摘要与判分器不变。
+const inputHintFixes = {
+  'physics/2026/22': { p3: '填小数或用 a*10^n 表示，单位 m³' },
+};
+
 function unitModeOf(unit) {
   if (!isAnswerableUnit(unit)) return 'explain-only';
   if (isManualReview(answerSpecOf(unit))) return 'manual-review';
@@ -80,7 +110,9 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
   });
   figures.push(...r.supplementalFigures.map(fig => ({ ...fig })));
   const units = unitsOf(r.item);
-  const disputed = r.matchesPublicBinding && r.slot === 'physics/2026/21';
+  // 精确题包绑定：仅当本机题件与裁图摘要和公开登记一致时挂待核提示，另行修订不继承。
+  const disputedByPart = r.matchesPublicBinding ? disputedConditions[r.slot] : null;
+  const hintFixes = r.matchesPublicBinding ? inputHintFixes[r.slot] : null;
   const unitDisplay = new Map(groupUnits(units).flatMap(g => g.items.map(it => [it.partKey, it])));
   const parts = units.map(u => {
     const model = effectiveModel(r.item, u);
@@ -106,7 +138,10 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
     if (allowed > 0) view.steps = steps.slice(0, allowed).map((s, index) => ({ index, id: s.id, say: s.say }));
     if (reveal.has(u.key) && view.hasReferenceAnswer) view.referenceAnswer = ans.text;
     if (r.condByPart.has(u.key)) view.extraConditions = [...r.condByPart.get(u.key)];
-    if (disputed) view.disputedCondition = thermistorConditions[u.key];
+    const disputedNote = disputedByPart?.[u.key];
+    if (disputedNote) view.disputedCondition = disputedNote;
+    const hintFix = hintFixes?.[u.key];
+    if (hintFix) view.placeholder = hintFix;
     return view;
   });
   return {
