@@ -67,6 +67,39 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
     if (rec.completionEvents.length > 100) rec.completionEvents = rec.completionEvents.slice(-100);
   }
 
+  // 只查该学档留下记录的题，按当前内容版本匹配。年卷和学档共用同一份白名单摘要。
+  function examProgress(user) {
+    const rows = new Map();
+    if (!enabled || !user) return rows;
+    const { records } = readUser(user);
+    // 学档归并按时间稳定排序。同毫秒先列最后提交的题，旧档无序号时退回建档倒序。
+    const keys = Object.keys(records).reverse().sort((a, b) =>
+      (records[b].submitOrder ?? 0) - (records[a].submitOrder ?? 0));
+    for (const key of keys) {
+      const [id] = key.split('@');
+      const view = lessons.examShape(id);
+      if (!view || key !== id + '@' + view.progressKey) continue;
+      const rec = records[key];
+      const required = view.parts.filter(part => part.required);
+      const attempted = required.filter(part => rec.parts[part.id]?.attempts?.length);
+      const submitted = view.parts.filter(part => part.answerable && rec.parts[part.id]?.attempts?.length);
+      if (!submitted.length) continue;
+      const latest = submitted.map(part => rec.parts[part.id].attempts.at(-1).at).sort().at(-1);
+      const focus = view.parts.find(part => part.id === rec.position?.partKey) ?? submitted.at(-1);
+      const [subject, year, number] = view.slot.split('/');
+      rows.set(view.slot, {
+        kind: 'exam', subject, year: Number(year), number: Number(number), at: latest,
+        progress: {
+          partId: focus.id, label: focus.label, required: required.length, answered: attempted.length,
+          solved: required.filter(part => rec.parts[part.id]?.solved).length,
+          helped: view.parts.some(part => part.answerable && rec.parts[part.id]?.helped),
+          pending: submitted.filter(part => rec.parts[part.id].lastResult === 'pending').length,
+        },
+      });
+    }
+    return rows;
+  }
+
   function viewFor(user, id) {
     if (!user || !enabled) return null;
     const base = lessons.clientQuestion(id);
@@ -148,6 +181,8 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
     const now = clock().toISOString();
     const { data, rec } = ensureRec(user, id, progressKey);
     const p = partState(rec, meta.part);
+    data.submitOrder = (data.submitOrder ?? 0) + 1;
+    rec.submitOrder = data.submitOrder;
     const assisted = Boolean(p.helped);
     p.attempts.push({
       id: (p.attempts.at(-1)?.id ?? 0) + 1, at: now, given: given.slice(0, 1024),
@@ -265,15 +300,18 @@ export function createLessonRuntime({ lessons, store, clock = () => new Date() }
     getAsset(assetRef) {
       return enabled ? lessons.getAssetByRef(assetRef) : null;
     },
+    examProgress,
     slotSummary(slot) {
       if (!enabled || typeof slot !== 'string') return null;
       const found = lessons.lookupSlot(slot);
       return found.status === 'found' ? found.items[0] : null;
     },
-    slotBadge(slot) {
+    slotBadge(slot, progress) {
       const s = this.slotSummary(slot);
       if (!s) return null;
-      return { id: s.id, ...(s.originalExam ? { originalExam: true } : {}), sourceShort: s.sourceShort, exactTranscript: s.exactTranscript, flagLabels: s.flagLabels };
+      return { id: s.id, ...(s.originalExam ? { originalExam: true } : {}),
+        ...(progress?.has(slot) && { progress: progress.get(slot).progress }),
+        sourceShort: s.sourceShort, exactTranscript: s.exactTranscript, flagLabels: s.flagLabels };
     },
     listSummaries() {
       return enabled ? lessons.listActiveSummaries() : [];

@@ -12,8 +12,9 @@ export function handleMathPaper(practice, catalog, user, method, path, body) {
       const badge = practice.lessons.slotBadge('math/' + detailM[1] + '/' + detailM[2]);
       if (badge) data = { ...data, legacyLesson: badge };
     } else if (yearM && Array.isArray(data?.slots)) {
+      const progress = practice.lessons.examProgress(user);
       data = { ...data, slots: data.slots.map(s => {
-        const badge = practice.lessons.slotBadge('math/' + yearM[1] + '/' + s.number);
+        const badge = practice.lessons.slotBadge('math/' + yearM[1] + '/' + s.number, progress);
         return badge ? { ...s, legacyLesson: badge } : s;
       }) };
     }
@@ -66,8 +67,9 @@ export function handleSciencePaper(practice, catalog, user, method, path, scienc
         if (badge) data = { ...data, legacyLesson: badge };
       } else if (method === 'GET' && yearM) {
         const subject = fullSubject(yearM[1]);
+        const progress = practice.lessons.examProgress(user);
         const withBadges = paper => ({ ...paper, slots: paper.slots.map(s => {
-          const badge = practice.lessons.slotBadge(subject + '/' + paper.year + '/' + s.number);
+          const badge = practice.lessons.slotBadge(subject + '/' + paper.year + '/' + s.number, progress);
           return badge ? { ...s, legacyLesson: badge } : s;
         }) });
         if (yearM[2] && Array.isArray(data?.slots)) data = withBadges(data);

@@ -268,7 +268,7 @@ async function run(browser) {
   await page.getByRole('link', { name: /返回学档/ }).click();
   await profile.selectOption('2');
   await archive.getByText('暂无学习记录', { exact: true }).waitFor();
-  await archive.getByText('还没有有效学习动态。有效判分（含错答与真题自评）会记录在这里，浏览与标记不计学习日。', { exact: true }).waitFor();
+  await archive.getByText('还没有有效学习动态。有效判分（含错答与样例自评）会记录在这里，浏览与标记不计学习日。', { exact: true }).waitFor();
   assert.equal(await profile.inputValue(), '2');
   for (const title of ['学习天数', '连续学习', '今日完成', '练习累计作答', '练习独立首答', '练习订正']) {
     assert.equal(await metric(title).locator('strong').innerText(), '0', '第二档应为空：' + title);
@@ -400,8 +400,11 @@ async function run(browser) {
   await inspect(page, 'line-review');
   await button(page, '返回考点').click();
   await nav('存档').click();
-  // 先修短题计入技能进度，不进入普通练习动态。
+  // 专项和先修短题既保留技能进度，也能从动态回看。
+  const dynamics = archive.getByTestId('archive-events');
+  await dynamics.getByText(/^专项 · /).first().waitFor();
   for (const title of ['一次函数的常数项', '读点坐标']) {
+    await dynamics.getByText('先修短题 · ' + title, { exact: true }).waitFor();
     const skill = archive.locator('.skill-scroll li').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
     await skill.getByText('作答 1 次 · 独立首答正确 1 题 · 订正 0 题 · 求助 0 次', { exact: true }).waitFor();
   }

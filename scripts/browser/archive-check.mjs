@@ -111,6 +111,11 @@ await withChromium(async browser => {
         const json = await response.json();
         json.events.unshift({ kind: 'paper', subject: 'math', year: 2024, number: 22,
           migrated: true, at: '2024-06-17T07:30:00Z', result: 'wrong' });
+        for (const topic of ['mt_8b_ch23_002', 'missing_lesson_topic']) {
+          json.events.push({ kind: 'lesson', action: 'start', step: 1, at: '2024-06-17T07:29:00Z',
+            lessonTopic: topic, name: topic });
+        }
+        json.recent = json.events;
         const paper = { type: 'paper', subject: 'math', year: 2024, pending: [], href: null,
           wrongCount: 0, correctedCount: 0, staleCount: 0 };
         const corrected = { wrongCount: 1, correctedCount: 1, corrected: true };
@@ -137,6 +142,8 @@ await withChromium(async browser => {
       await migrated.waitFor();
       assert.match(await migrated.innerText(), /只读/);
       assert.equal(await migrated.locator('a,button').count(), 0);
+      const lessonTitles = page.getByTestId('archive-events').locator('b').filter({ hasText: /^课件 · / });
+      assert.deepEqual(await lessonTitles.allTextContents(), ['课件 · 一次函数的图象和性质', '课件 · 考点名称同步中']);
       const historyCard = (year, number) => archive.locator(
         '[data-testid="archive-history"] [data-archive-anchor="paper:math:' + year + ':' + number + '"]');
       for (const [year, number] of [[2024, 16], [2026, 1]]) {
@@ -345,13 +352,32 @@ await withChromium(async browser => {
       await page.waitForURL(url => !url.searchParams.has('msub'));
 
       // 普通练习从原位置订正：URL 带 view=archive，订正后返回学档该练习待订正按钮消失。
+      // 题面出现后才写入位置。订正与换档都等待这次写入，先按学档和题号确认回包。
+      const withResponse = async (user, method, path, trigger) => {
+        const [response] = await Promise.all([
+          page.waitForResponse(r => r.url() === base + '/api/' + path && r.request().method() === method &&
+            r.request().headers()['x-study'] === user),
+          trigger(),
+        ]);
+        assert.equal(response.status(), 200, method + ' ' + path);
+        return response;
+      };
+      const openPractice = async trigger => {
+        const saved = await withResponse(user1, 'POST', 'me/items/' + practiceItem.id + '/events', trigger);
+        assert.equal(saved.request().postDataJSON().kind, 'start');
+        assert.equal((await saved.json()).id, practiceItem.id);
+      };
       const practiceButtons = pendingBox.getByRole('button', { name: /去订正/ });
       assert.equal(await practiceButtons.count(), 1, '本用例只种了一道普通练习错题');
-      await practiceButtons.click();
+      await openPractice(() => practiceButtons.click());
       await page.waitForURL(url => url.searchParams.get('view') === 'archive');
       await page.getByRole('link', { name: /返回学档$/ }).waitFor();
+      await page.getByRole('heading', { name: '再试一次 · 你的答案是 ' + wrongOf(practiceItem), exact: true }).waitFor();
       await page.locator('input[name="answer"][value="' + correct + '"]').check();
-      await btn(/提交(订正|答案)$/).click();
+      const grade = await withResponse(user1, 'POST', 'grade', () => btn('提交订正').click());
+      assert.equal(grade.request().postDataJSON().id, practiceItem.id);
+      assert.equal(grade.request().postDataJSON().given, correct);
+      assert.equal((await grade.json()).result, 'ok');
       await page.locator('.review-answer, .feedback.ok').first().waitFor();
       await page.getByRole('link', { name: /返回学档$/ }).click();
       await archive.waitFor();
@@ -386,12 +412,25 @@ await withChromium(async browser => {
       const afterWeak = await getJson('me/archive', user1);
       const movedName = nonPilotOpt[1].slice(nonPilotOpt[1].indexOf('·') + 1).trim();
       assert.ok(afterWeak.learningItems.every(r => r.pid !== 'mt_7a_ch1_010'));
+      const pointRows = page.getByTestId('archive-point-events').locator('li');
+      const checkPointLink = href => {
+        const current = new URL(page.url());
+        const expected = new URLSearchParams({ from: 'archive', archiveFrom: 'dynamics' });
+        for (const key of ['msub', 'mtopic']) {
+          if (current.searchParams.has(key)) expected.set(key, current.searchParams.get(key));
+        }
+        const target = new URL(href, current);
+        assert.equal(target.origin, current.origin);
+        assert.equal(target.pathname, '/knowledge/mt_7a_ch1_010');
+        assert.equal(target.hash, '');
+        assert.deepEqual([...target.searchParams].sort(), [...expected].sort());
+      };
       const waitForClassification = action => page.waitForFunction(({ action, name }) => {
         const columns = document.querySelector('#archive-classes-title')?.closest('section')?.querySelectorAll('.archive-two-col > div');
-        const link = 'a[href="/knowledge/mt_7a_ch1_010"]';
+        const columnLink = 'a[href="/knowledge/mt_7a_ch1_010"]';
         const first = document.querySelector('[data-testid="archive-point-events"] li');
-        if (columns?.length !== 2 || columns[0].querySelector(link) || !first?.querySelector(link)) return false;
-        const weak = columns[1].querySelector(link)?.closest('li');
+        if (columns?.length !== 2 || columns[0].querySelector(columnLink) || !first?.querySelector('a[href]')) return false;
+        const weak = columns[1].querySelector(columnLink)?.closest('li');
         return (action === 'weak' ? weak?.querySelector('b')?.textContent === name : !weak) &&
           first.querySelector('b')?.textContent === name &&
           first.querySelector('small')?.textContent.startsWith(action === 'weak' ? '标为薄弱' : '清回未学');
@@ -403,10 +442,7 @@ await withChromium(async browser => {
       // 非试点详情回链合法且接口可读；标记后顶部考点动态同步显示真实名称与链接。
       await cols.nth(1).locator('a[href="/knowledge/mt_7a_ch1_010"]').waitFor();
       assert.equal((await getJson('me/knowledge/mt_7a_ch1_010', user1)).id, 'mt_7a_ch1_010');
-      await page.waitForFunction(name => {
-        const first = document.querySelector('[data-testid="archive-point-events"] li');
-        return first?.textContent.includes(name) && first.querySelector('a[href="/knowledge/mt_7a_ch1_010"]');
-      }, movedName);
+      checkPointLink(await pointRows.first().getByRole('link', { name: '查看考点' }).getAttribute('href'));
       assert.ok((await classesRoot.innerText()).includes('不代表已掌握'));
       await markForm.locator('select[aria-label="手动标记状态"]').selectOption('none');
       await markForm.getByRole('button', { name: '保存标记' }).click();
@@ -416,20 +452,29 @@ await withChromium(async browser => {
       });
       const afterNone = await getJson('me/archive', user1);
       await waitForClassification('none');
+      checkPointLink(await pointRows.first().getByRole('link', { name: '查看考点' }).getAttribute('href'));
       assert.ok(afterNone.learningItems.every(r => r.pid !== 'mt_7a_ch1_010') &&
         afterNone.suggestedItems.every(r => r.pid !== 'mt_7a_ch1_010'));
 
-      // A04 两类动态：55 次标记变更后考点标记动态只显示最近 50 条，学习动态不超过 50 条，均有回链。
+      // A04 两类动态：55 次标记变更后考点标记动态只显示最近 20 条，学习动态不超过 20 条，均有回链。
       const headers = { 'X-Study': user1, 'Content-Type': 'application/json' };
       for (let i = 0; i < 55; i++) {
         await fetch(base + '/api/me/state', { method: 'POST', headers,
           body: JSON.stringify({ pid: 'mt_7a_ch1_010', st: i % 2 ? 'learning' : 'weak' }) });
       }
       await btn('刷新学档').click();
-      await page.locator('[data-testid="archive-point-events"] li').nth(49).waitFor();
-      assert.equal(await page.locator('[data-testid="archive-point-events"] li').count(), 50);
-      assert.ok(await page.locator('[data-testid="archive-events"] li').count() <= 50);
-      assert.ok(await page.locator('[data-testid="archive-point-events"] a').count() > 0, '考点标记动态应有回链');
+      await pointRows.nth(19).waitFor();
+      assert.equal(await pointRows.count(), 20);
+      assert.ok(await page.locator('[data-testid="archive-events"] li').count() <= 20);
+      const latestMarks = await pointRows.evaluateAll(rows => rows.map(row => ({
+        name: row.querySelector('b')?.textContent, action: row.querySelector('small')?.textContent,
+        href: row.querySelector('a')?.getAttribute('href'),
+      })));
+      for (const [index, mark] of latestMarks.entries()) {
+        assert.equal(mark.name, movedName);
+        assert.ok(mark.action.startsWith(index % 2 ? '标为在学' : '标为薄弱'));
+        checkPointLink(mark.href);
+      }
       await shot('dynamics-and-classes');
 
       // 断网回退：联网失败不崩页、不丢已缓存的 387 目录与已加载学档；恢复联网后刷新清错并回到最新数据。
@@ -442,7 +487,7 @@ await withChromium(async browser => {
       await btn('刷新学档').click();
       await syncErr.waitFor();
       assert.equal(await cachedPaper.getAttribute('href'), cachedHref);
-      assert.equal(await page.locator('[data-testid="archive-point-events"] li').count(), 50);
+      assert.equal(await page.locator('[data-testid="archive-point-events"] li').count(), 20);
       await postPaper('2026/17/self', { part: 2, ok: true });
       assert.equal(await markSelect.locator('option').count(), 387, '断网回退须保留缓存的全量目录');
       await page.context().setOffline(false);
@@ -466,6 +511,7 @@ await withChromium(async browser => {
         url.searchParams.get('msub') === 'math' && url.searchParams.get('mtopic') === firstTopic);
       await page.waitForFunction(pid => document.querySelector('select[aria-label="筛选错题科目"]')?.value === 'math' &&
         document.querySelector('select[aria-label="筛选错题考点或技能"]')?.value === pid, firstTopic);
+      checkPointLink(await pointRows.first().getByRole('link', { name: '查看考点' }).getAttribute('href'));
       await page.getByLabel('本机学档').selectOption('2');
       await page.waitForFunction(() => !location.search.includes('focus=') && !location.search.includes('q='));
       await page.waitForURL(url => !url.searchParams.has('msub') && !url.searchParams.has('mtopic'));
@@ -495,10 +541,13 @@ await withChromium(async browser => {
       await page.waitForURL(url => url.pathname === '/archive' && url.searchParams.get('focus') === 'mistakes' &&
         url.searchParams.get('msub') === 'math' && url.searchParams.get('mtopic') === firstTopic && url.searchParams.get('part') === 'p1');
       await archive.waitFor();
-      await page.goto(base + '/?' + questionSearch);
+      await openPractice(() => page.goto(base + '/?' + questionSearch));
       await page.getByLabel('本机学档').waitFor();
       await page.getByRole('link', { name: /返回学档$/ }).waitFor();
-      await page.getByLabel('本机学档').selectOption('2');
+      await page.locator('.review-answer input:checked:disabled[value="' + correct + '"]').waitFor();
+      assert.equal(await page.getByLabel('本机学档').inputValue(), '1');
+      const switched = await withResponse(user2, 'GET', 'study', () => page.getByLabel('本机学档').selectOption('2'));
+      assert.equal((await switched.json()).archive.user, user2);
       await archive.waitFor();
       assert.ok(!new URL(page.url()).searchParams.has('q'), '切换身份后旧 q 参数应清除');
       await page.waitForURL(url => url.pathname === '/archive' && !url.search);
@@ -516,7 +565,7 @@ await withChromium(async browser => {
       await archive.waitFor();
       await btn('刷新学档').waitFor();
       assert.deepEqual(errors, [], width + ' 控制台/网络错误：' + errors.join(' | '));
-      console.log(width, 'R18/A01–A07 学档回链、分问订正返回、两类 50 条动态、标记移动、身份切换与刷新通过');
+      console.log(width, 'R18/A01–A07 学档回链、分问订正返回、两类 20 条动态、标记移动、身份切换与刷新通过');
     } catch (e) {
       console.error(page.url(), errors, (await page.locator('body').innerText()).slice(0, 500));
       await page.screenshot({ path: folder + '/' + width + '-archive-failed.png' });

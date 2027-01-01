@@ -158,15 +158,15 @@ export function PaperDestination({ info, target }: { info: CockpitData, target: 
     (hit?.topics.includes(origin.point) || (paper && (!target.q || info.subject !== 'math'))) ? origin : undefined
   const from = source ?? fromPaper
   const topic = target.fromKnowledge
-  const archive = target.q && (target.archiveFrom === 'dynamics' ||
+  const archive = target.q && (target.archiveFrom === 'dynamics' || target.archiveFrom === 'exam' ||
     target.archiveFrom === `paper:${info.subject}:${target.year}:${target.q}`) ? target.archiveFrom : undefined
   const knowledge = topic && slot?.selfTests.includes(topic) && Object.hasOwn(info.points, topic) ? topic : undefined
-  // 回看记录属于样例。切问不重挂播放器，换来源时重新选择视图。
-  const initialSample = !!(archive || knowledge)
+  // 真题回链由播放器恢复当前学档的分问与步骤，原有年卷判分回链仍打开样例。
+  const initialSample = archive !== 'exam' && !!(archive || knowledge)
   const entryKey = JSON.stringify([archive, knowledge])
   const archiveBack = archive
     ? <Link className="back archive-back" {...archiveLink({
-        focus: archive, msub: target.msub, mtopic: target.mtopic, part: target.part?.toString(),
+        focus: archive === 'exam' ? 'dynamics' : archive, msub: target.msub, mtopic: target.mtopic, part: target.part?.toString(),
       })}>‹ 返回学档原位置</Link>
     : knowledge
       ? <Link className="back" to="/knowledge/$topic" params={{ topic: knowledge }} hash="mistakes">‹ 返回原考点错题</Link>
