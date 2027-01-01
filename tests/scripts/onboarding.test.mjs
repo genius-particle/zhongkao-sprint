@@ -169,6 +169,9 @@ test('教学许可列明开放材料、署名及排除范围，入口文档同�
 test('真题附件独立说明与各入口一致，明确第三方权利边界', () => {
   const license = readText('CONTENT-LICENSE.md').split('## 真题附件独立许可说明')[1];
   assert.match(license, /不扩大第三方权利许可范围/);
+  for (const path of ['CONTENT-LICENSE.md', 'NOTICE.md', 'README.md']) {
+    assert.match(readText(path), /不提供整卷 PDF/, path);
+  }
   assert.match(license, /papers\/originals\/index\.json/);
   for (const path of ['CONTENT-LICENSE.md', 'NOTICE.md', 'README.md', 'AGENTS.md']) {
     const doc = readText(path);
