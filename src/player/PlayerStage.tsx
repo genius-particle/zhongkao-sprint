@@ -25,24 +25,25 @@ function saveReaderStep(step: number) {
   } catch {}
 }
 
-export function PlayerStage({ of, mode, submit, help, back, children }: {
+export function PlayerStage({ of, mode, submit, help, lead, children }: {
   of: QuestionRef
   mode: 'answer' | 'preview' | 'review'
   submit?: 'grade' | 'self'
   help?: boolean
-  // 来源自带的返回链接：并入舞台条同一行（允许换行），不传时保持原版式。
-  back?: ReactNode
+  // 来源自带的行首插槽（返回、补练等链接，可为片段）：并入舞台条同一行（允许换行）。
+  // 以单个插槽承载，反馈状态切换时只增删插槽内部内容，不重挂来源说明与阅读控件。
+  lead?: ReactNode
   children: ReactNode
 }) {
   const line = stageLine(of, mode, { submit, help })
   const [step, setStep] = useState(readReaderStep)
   useEffect(() => saveReaderStep(step), [step])
-  if (!line) return <>{back}{children}</>
+  if (!line) return <>{lead}{children}</>
   const content: CSSProperties | undefined = step ? { zoom: 1 + step * READER_SCALE } : undefined
   return <div className="player-stage" data-player-source={line.source} data-player-mode={line.mode}
     data-player-answerable={line.answerable ? '1' : '0'}>
     <p className="player-stage-head">
-      {back}
+      {lead}
       <b data-player-label>{line.label}</b>
       <span data-player-note>{line.note}</span>
       <span className="player-stage-tools">

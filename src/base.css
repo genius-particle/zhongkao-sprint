@@ -136,7 +136,8 @@ a.back:has(~ article, ~ .player-stage article) { display: inline-flex; align-ite
   article label { padding-block: 9px; margin-block: 8px }
   .feedback { padding-block: 12px; margin-bottom: 12px }
   footer { padding-block: 10px }
-  /* 返回并入舞台条后收紧条自身的纵向留白，让原创题横屏回到并入前的首屏起点 */
+  /* 返回并入舞台条后收紧条自身的纵向留白：条与底部间距合计 48px（44px 控件 + 边框），
+     与并入前单独返回行占位一致，原创题横屏首屏起点不变 */
   .player-stage:has(> .player-stage-head > a.back) { margin-block-start: 0 }
-  .player-stage:has(> .player-stage-head > a.back) > .player-stage-head { padding-block: 0; margin-bottom: 4px }
+  .player-stage:has(> .player-stage-head > a.back) > .player-stage-head { padding-block: 0; margin-bottom: 2px }
 }

@@ -429,16 +429,18 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       && (!result || answer.help !== 'step')
     const topicLink = (result === 'wrong' || (correct && !pending && view === 'bank' && task?.questions.some(q => !q.stage && q.id !== id))) && drill?.label !== '先修检查'
       ? <Link className="back topic-link" to="/" search={recovery}>{useTopic ? '补练相关考点' : '同技能练习'} ›</Link> : null
-    // 有学档条或附加链接时返回保持原位，仅普通原创题把返回并入共用舞台条，为横屏换回首屏空间。
-    const stageBack = archiveAccount || topicLink ? undefined : backLink
+    // 返回与补练链接一并并入舞台条同一行，保持先返回、后补练的原顺序；补练链接
+    // 原有的 float 右置在条内由并列排布承接，导航含义不变。学档条场景保持原布局。
+    // 以片段作单个插槽传入，答错到订正的反馈切换只增删链接，不重挂返回控件。
+    const stageLinks = archiveAccount ? null : <>{backLink}{topicLink}</>
     // 同题切问保留导航按钮和自然焦点，只按分问重建下方作答区。
     return <div key={JSON.stringify([user, revision, id])}>
       {archiveAccount ? <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 }}>
         {backLink}
         {archiveAccount}
-      </div> : stageBack ? null : backLink}
-      {topicLink}
-      <PlayerStage of={stageRef} mode={stageMode} submit={stageSubmit} help={stageHelp} back={stageBack}>
+      </div> : null}
+      {archiveAccount && topicLink}
+      <PlayerStage of={stageRef} mode={stageMode} submit={stageSubmit} help={stageHelp} lead={stageLinks}>
       <article className={materials ? 'multiple illustrated' : hasGraph ? 'graph-question' : parts ? 'multiple' : undefined}>
         <strong>{subject && subjectNames[subject]}　/　{name}　/　{drill ? drill.label : stage ? stages[stage] : index ? '即时复测' : '练习'}
           <span className="item-title">{question.title.replace(/（原创.*?）$/, '')}</span>
