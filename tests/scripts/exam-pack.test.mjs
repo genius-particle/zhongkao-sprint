@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { files as exportFiles } from '../../scripts/check.mjs'
 import { repoRoot } from '../../scripts/paths.mjs'
-import { checkBudget, measure } from '../../scripts/bundle-budget.mjs'
+import { gzipSync } from 'node:zlib'
+import { checkBudget, checkUpload, measure, uploadLimit } from '../../scripts/bundle-budget.mjs'
 import { validateExamPack } from '../../scripts/import-exams.mjs'
 import { embedExamPack, examArchive, examDir, examIndex, examText, readExamFile, splitExamBytes } from '../../scripts/lib/exam-pack.mjs'
 import { paperHashes } from '../../shared/lessons/original-exam.mjs'
@@ -62,9 +63,20 @@ test('Worker 预算只扣除唯一核准清单，缺包、改字节、重复或�
   embedExamPack([main], () => examText(repoRoot))
   const data = Buffer.from(main.code)
   files['bundle/entry.js'] = data
-  const sizes = measure(read, [])
+  assert.throws(() => checkUpload(measure(read, [])), /缺少完整 Worker/)
+  const extra = Buffer.from('export default 1')
+  files['bundle/more.js'] = extra
+  const sizes = measure(read, ['entry.js', 'more.js'], true)
   assert.ok(sizes.examGzip > 0)
   checkBudget(sizes, true)
+  const { upload } = sizes
+  assert.equal(upload.bytes, data.length + extra.length)
+  assert.equal(upload.bytes, upload.codeBytes + upload.images.bytes + upload.lessons.bytes)
+  assert.equal(upload.gzipBytes, gzipSync(data).length + gzipSync(extra).length)
+  assert.equal(upload.images.bytes, 68009627)
+  assert.equal(upload.lessons.bytes, 1760756)
+  assert.throws(() => checkUpload(sizes), /超出本站上限/)
+  assert.doesNotThrow(() => checkUpload({ ...sizes, upload: { ...upload, gzipBytes: uploadLimit } }))
   assert.equal(splitExamBytes(data).code.toString(), 'load((/*SPRINT_EXAM_BEGIN*//*SPRINT_EXAM_END*/))')
   assert.throws(() => measure(key => key === 'bundle/other.js' ? data : read(key), ['other.js']), /重复/)
   data[100] ^= 1

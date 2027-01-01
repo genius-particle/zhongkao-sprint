@@ -7,6 +7,7 @@
   },
   "scripts": {
     "deploy:check": "node scripts/deploy.mjs check",
+    "deploy:size": "node scripts/bundle-budget.mjs --upload",
     "deploy:preflight": "node scripts/deploy.mjs preflight",
     "deploy": "node scripts/deploy.mjs publish",
     "deploy:verify": "node scripts/deploy.mjs verify",
