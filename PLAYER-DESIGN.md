@@ -1,6 +1,6 @@
 # 共用播放器与个人拍照题离线校对（#22）
 
-本文提出播放器接口。唯一可执行的新流程在 [内存原型](tests/runtime/personal-photo.test.mjs) 中，应用尚无拍照、校对或个人题入口。个人题只供本人对照图文复习，没有可信标答，因而没有提交、讲解、计分或排程动作。
+本文描述播放器接口与个人拍照题的落地形态。共用界面契约在 [player-ref.mjs](shared/runtime/player-ref.mjs)，个人拍照题全流程在 [PersonalQuestions](src/personal/PersonalQuestions.tsx)（`/personal` 独立宽页）：拍照或选图、对照可放大原图手工校对、确认后存入本机 IndexedDB，仅图文复习，没有提交、讲解、计分或排程动作。逻辑核心在 [personal-core.mjs](shared/runtime/personal-core.mjs)，持久层在 [store.ts](src/personal/store.ts)。
 
 ## 现有实现如何接入
 
@@ -14,40 +14,33 @@
 | 数学自编样例。[MathPaper](src/MathPaper.tsx) 读 `/me/solve/:year/:number`，按 display、choice、fill、solve 分流。 | [papers/math.mjs](papers/math.mjs) 的 `/answer`、`/fill` 分别按选择和填空规则判分，传 given、requestId。多选漏选保留 missing，允许补选。解答题 `/self` 传 `{part, ok}` 自评，display 只读。 | 客观题有有效结果且非 missing 才能取 `/solution`。解答题先取 `/solution/:part` 看该问参考，按问自评后详情带回讲解。重读题位恢复历史。 |
 | 理化自编样例。[SciencePaper](src/SciencePaper.tsx) 读 `/me/solve/:subject/:year/:number`，保留分问 id 和原有模式。 | [papers/science.mjs](papers/science.mjs) 同路径接收 `{partId, given}` 客观比对，或 `{partId, mark}` 自评 right/wrong。 | 客观题作答后给该问参考，自评题先展开参考再标记。完整作答才给整题 explain。返回的题位详情恢复每问状态。 |
 
-## 拟议的界面接口
+## 已落地的共用契约
 
-在现有容器外按来源适配，保留 [LessonView 与 LessonPlayerActions](src/lessons/types.ts) 以及各年卷组件。下面是接口草案，未增加路由或统一写入协议。
+[player-ref.mjs](shared/runtime/player-ref.mjs) 提供统一 Ref 与来源适配：`parseQuestionRef` 把 `/item/$id` 形态的标识解析为 item、lesson、sample 或 personal 引用；`refSourceLabel` 给出按来源与预览/作答入口区分的标签；`stageLine` 按来源能力过滤真实可用的动作，区分可作答、仅预览与回看，并提示提交判分、对照自评、可求助或仅本机保存。个人题分问沿用 [player.mjs](shared/runtime/player.mjs) 的 `panelsFor` 生成只读说明面板（非必答、无提交）。
 
-```ts
-type Ref =
-  | { source: 'item', id: string }
-  | { source: 'lesson', id: string }
-  | { source: 'sample', subject: string, year: number, number: number, entry: 'preview' | 'solve' }
-  | { source: 'personal', id: string }
+[PlayerStage](src/player/PlayerStage.tsx) 是四类来源共用、实际渲染的可见容器：原创题经 StudyPage、真题分问经 LessonPlayer、数学/理化样例作答页经 MathPaper/SciencePaper、个人图文页经 PersonalQuestions 包裹真实答题或查阅区域；独立课片的样例预览也以预览形态复用。舞台只提供来源/形态提示与 1×–1.12× 阅读调节（本机记忆），不复制提交、自评、求助或进度控件，不改各页面原有标题、判分和直达路由。
 
-type Player<View, Input, Help, Preview> = {
-  open(ref: Ref): Promise<View>
-  submit?(part: string | undefined, input: Input): Promise<View>
-  help?(part: string | undefined, mode: Help): Promise<View>
-  position?(part: string | undefined, step: number): Promise<void>
-  preview?(part: string, input: Preview): Promise<unknown>
-}
-```
+四类来源的作答、判分、帮助、解锁与进度仍由各自现有页面和接口承担，本契约不改任何判分器：原创题继续走 StudyPage 与 `/grade`，真题分问继续走 LessonPlayer 与课片接口，数学样例走 MathPaper 的 `/answer`、`/fill`、`/self`，理化样例走 SciencePaper 的客观比对与自评。个人题是唯一新增来源，其打开、列表、删除和清档全部在本机完成。
 
-- 每次打开绑定当前学档、来源、题目标识和该来源的版本信息。View 包含题面、素材、按序面板、已开放内容、当前问和可用动作，并保留来源原始视图。分问键由适配器映射到 partId、partKey 或数字 part，说明面板没有提交动作。相同题位的真题与样例不可共用进度键。
-- Input、Help 和 Preview 按上表各自定型。只暴露该问当前可用的方法。写入后使用返回视图，若只返回结果则重新读取详情。保留原始判分状态、求助标记和自评来源，pending、missing、自评均不能当作独立答对。没有开放的步骤和标答不进入视图。
-- 支持 requestId 的入口在重试同一作答时复用原值。课片沿用现有 revision、progressKey 和串行队列，冲突时重读，丢弃过期回调。换档、退出、切题均清空旧界面和草稿。在线接口继续由服务端检查归属、版本、判分和解锁。
+## 个人拍照题的本机实现
 
-## 离线验证
+- 入口：题库页「个人拍照题（本机保存）」链接，以及离线页和规范壳预取的 `/personal`。独立宽页复用全站语义色、触控尺寸与键盘行为，横竖屏可用。
+- 归属：`resolvePersonalOwner` 与 `resolvePersonalProfile` 按现有学档标识划分——`out` 已退出时明确锁定、绝不回落到演示学档；演示学档沿用 `identity()` 的本机键，不联网即可离线重开；邀请学档只凭本机标识不拿可读 key，打开前必须经 `/api/me` 核实身份，离线或核实失败只显示待核实提示，不读取也不显示本机旧内容。
+- 校对：选图或拍照后进入草稿；修改文字或换图一律撤销已确认标记，空白题面不能确认或保存；保存后草稿清空。查看与列表可重开、删除；「清空本档」只清当前学档，失败在页内明确提示；学档重置也会清本档个人题（见 StudyPage 的 reset 衔接），清理失败会明确提示而不会静默成功。
+- 存储：元数据与原图分存于 IndexedDB（`zhongkao-personal`）。共享设备提示明确演示学档不验证身份；页面展示本机存储用量，配额不足、解码失败或原图缺失都给出可恢复提示；换图、换档、退出会撤销草稿并释放图像对象。放弃草稿或删除失败重建会话时保留已保存记录。
+- 隔离：换档、退出、跨页清档、旧回包与同名新档由会话令牌、核心会话和请求序号隔离；清档事务成功前不改内存记录，删档、清空只影响本档。跨页切换学档或清档通过本机变更标记通知已打开的个人题页重进并撤销旧草稿。
+- 边界：个人图文不进入题库、日志、公共缓存、服务端、导出或公开包，重连不上传；演示学档页面不发起任何 `/api` 请求，邀请学档仅发身份核实请求且不携带个人图文。未接入识别服务、外部模型或付费依赖。
 
-在仓库根目录执行 `node --test tests/runtime/personal-photo.test.mjs`。仅需 Node，测试每次创建空工作区。
+## 验证
 
-| 操作与预期 | 复用边界 |
-| --- | --- |
-| 在内存生成写有 `1+2=?` 的 PBM 黑白图，故意配上误录的 `1+1=?`。同时读出原图和草稿，对照后修正文案。空白不能确认，未确认不能保存，修改后须重新确认。 | 新的制作步骤。用测试输入模拟人工录入和确认，程序不判断文字与像素是否一致。没有调用识别服务或课片预览接口。 |
-| 确认后保存题面和图像副本，清空草稿。退出再进入同一学档，凭本档题号重新打开。修改读出的图文不影响保存值。 | 只复用 `stem.text` 结构和真实 `panelsFor` 生成非必答面板。原图直接读内存副本，动作列表为空，不构造 Item v2 标答或课片步骤。 |
-| 切到 B 看不到 A 的题或草稿。两档故意使用同一题号，分别读回各自图文。切回 A 后旧会话仍失效。删除 A，再同名进入查不到旧题，B 保持完整。 | 用每档独立 Map 和每次进入独立会话标记模拟归属与撤销。删档只删除本档内存记录。未调用真实学档接口。 |
+| 验证 | 命令 | 覆盖 |
+| --- | --- | --- |
+| 契约 | `node --test tests/runtime/player-ref.test.mjs` | Ref 解析、来源标签、预览/作答/回看与来源动作权限、个人题面板只读 |
+| 核心 | `node --test tests/runtime/personal-core.test.mjs` | 校对确认门、换图撤销确认、学档隔离、清档与删档保留别档、out 不回落与邀请档核实/换档作废 |
+| 设计原型 | `node --test tests/runtime/personal-photo.test.mjs` | 内存原型的原始场景，作为设计基线保留 |
+| PWA 预缓存 | `node --test tests/browser/pwa.test.mjs`（或 SW 用例） | 个人题页壳声明的哈希脚本/样式随安装整组预缓存、离线新导航可取，敏感资源不缓存 |
+| 浏览器专项 | 构建并启动宿主后运行 `node scripts/browser/personal-check.mjs 4317` | 合成图校对、断网证明与重开、跨页换档/退出锁定/邀请核实、删题清档、重置衔接、四类题实际入口与共享舞台 |
 
-该验证只覆盖同一进程内重新打开和逻辑隔离。进程结束数据消失，已交付的图文副本也无法远程收回。未验证相机、真实图片解码、浏览器呈现、跨重启持久化、身份认证或物理擦除。未来若落地，需要另行确定本机存储保护、退出时释放图像及删档清理方案。演示标识不能证明身份。
+浏览器专项使用合成 PNG（页面内 canvas 生成），不使用相机和真实学生图片。首次在线直达个人题页后，Service Worker 安装阶段会把公共页壳 `/personal` 与它声明的同源无查询哈希脚本/样式一并预缓存，无需手动刷新即可在断网或停服重开后加载完整页面；任一资源不干净或失败则整组放弃且不阻塞安装，断网兜底仍是规范离线页。个人题页在路由中静态引入，随入口包一起进入公共资源缓存。
 
 个人图文不进入题库、日志、发布包、导出、公共缓存或待同步队列，重连不上传。现有离线考点标记和联网读题、判分、退出规则不变。未接入模型、外部依赖或付费服务。

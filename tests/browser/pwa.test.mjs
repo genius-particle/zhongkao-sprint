@@ -596,3 +596,112 @@ test('同版本离线页内容变化时刷新覆盖自身缓存键，旧离线�
   assert.match(laterText, /offline-v-two/);
   assert.doesNotMatch(laterText, /offline-v-one/);
 });
+
+test('个人题页壳尽力预取，断网直达公共壳且不缓存个人数据', async () => {
+  const storage = createCacheStorage();
+  const sw = createWorker(swSource, storage);
+  await sw.lifecycle('install');
+  await sw.lifecycle('activate');
+  const shellName = storage.names().find(name => name.includes('-shell-'));
+  assert.equal(storage.keysOf(shellName).includes(origin + '/personal'), true, '安装时预取个人题页壳');
+  assert.equal(storage.keysOf(shellName).includes(origin + '/personal.html'), false);
+
+  // 首次离线重开：网络不可达也直接命中预取壳，不退回离线页。
+  sw.setNetwork(async () => { throw new TypeError('full offline'); });
+  const offline = await sw.fetch(makeRequest('/personal', { navigate: true }));
+  assert.equal(offline.response.status, 200);
+  assert.match(offline.response.headers.get('content-type') || '', /html/);
+  assert.match(await offline.response.text(), /online shell/);
+  // 带查询或私有头仍走直连，不读壳缓存也不写缓存。
+  const withQuery = await sw.fetch(makeRequest('/personal?from=x', { navigate: true }));
+  assert.equal(withQuery.handled, true);
+  assert.match(await withQuery.response.text(), /离线/);
+  assert.ok(!storage.keysOf(storage.names().find(name => name.includes('pages'))).some(url => url.includes('from=x')), '带查询的导航不写任何缓存');
+});
+
+test('个人题页壳预取失败或响应不干净都不阻塞安装', async () => {
+  const storage = createCacheStorage();
+  const sw = createWorker(swSource, storage, async req => {
+    const pathname = new URL(req.url).pathname;
+    if (pathname === '/personal') return netResponse('<!doctype html><p>private shell</p>', { cacheControl: 'no-store' });
+    return defaultNetwork()(req);
+  });
+  await sw.lifecycle('install');
+  const shellName = storage.names().find(name => name.includes('-shell-'));
+  assert.equal(storage.keysOf(shellName).includes(origin + '/personal'), false, 'no-store 页壳不预取');
+
+  const broken = createWorker(swSource, createCacheStorage(), async req => {
+    if (new URL(req.url).pathname === '/personal') throw new TypeError('shell unreachable');
+    return defaultNetwork()(req);
+  });
+  await broken.lifecycle('install');
+  await broken.lifecycle('activate');
+  broken.setNetwork(async () => { throw new TypeError('network down'); });
+  const fallback = await broken.fetch(makeRequest('/subject/physics', { navigate: true }));
+  assert.match(await fallback.response.text(), /离线/, '预取失败不阻塞安装，断网仍回退规范离线页');
+});
+
+test('首次在线加载后个人题页壳及其哈希脚本样式一并预缓存，离线重开可直接加载', async () => {
+  const shellHtml = '<!doctype html><html><head>' +
+    '<link rel="stylesheet" crossorigin href="/assets/index-1111.css">' +
+    '<link rel="modulepreload" crossorigin href="/assets/vendor-2222.js">' +
+    '<script type="module" crossorigin src="/assets/index-3333.js"></script>' +
+    '<script src="/api/me/profile"></script>' +
+    '<link rel="stylesheet" href="http://localhost:9999/assets/remote.js">' +
+    '</head><body><div id="root"></div></body></html>';
+  const assets = {
+    '/assets/index-1111.css': ['body{color:#123}', 'text/css'],
+    '/assets/vendor-2222.js': ['export const v=1', 'text/javascript'],
+    '/assets/index-3333.js': ['import{v}from"/assets/vendor-2222.js";console.log(v)', 'text/javascript'],
+  };
+  const storage = createCacheStorage();
+  const sw = createWorker(swSource, storage, async req => {
+    const pathname = new URL(req.url).pathname;
+    if (pathname === '/personal') return netResponse(shellHtml);
+    if (Object.hasOwn(assets, pathname)) return netResponse(assets[pathname][0], { type: assets[pathname][1] });
+    if (pathname === '/api/me/profile') throw new Error('不得预取接口');
+    return defaultNetwork()(req);
+  });
+  await sw.lifecycle('install');
+  await sw.lifecycle('activate');
+  const shellName = storage.names().find(name => name.includes('-shell-'));
+  const cached = storage.keysOf(shellName);
+  assert.ok(cached.includes(origin + '/personal'));
+  for (const path of Object.keys(assets)) assert.ok(cached.includes(origin + path), '需缓存 ' + path);
+  assert.equal(cached.some(url => url.includes('/api/')), false, '不预取敏感接口');
+  assert.equal(cached.some(url => url.startsWith('http://localhost:9999/')), false, '不预取跨源地址');
+  assert.equal(sw.state.network.some(req => new URL(req.url).pathname === '/api/me/profile'), false);
+
+  // 未手动刷新页面，直接断网打开新导航并加载哈希资源。
+  sw.setNetwork(async () => { throw new TypeError('full offline'); });
+  const nav = await sw.fetch(makeRequest('/personal', { navigate: true }));
+  assert.match(await nav.response.text(), /index-3333\.js/);
+  for (const [path, [body]] of Object.entries(assets)) {
+    const result = await sw.fetch(makeRequest(path));
+    assert.equal(result.handled, true, path);
+    assert.equal(await result.response.text(), body, path);
+  }
+});
+
+test('个人题页壳引用的哈希资源不干净时整组放弃预缓存，不缓存敏感响应也不阻塞安装', async () => {
+  const shellHtml = '<!doctype html><link rel="stylesheet" href="/assets/index-4444.css">' +
+    '<script type="module" src="/assets/index-5555.js"></script>';
+  const storage = createCacheStorage();
+  const sw = createWorker(swSource, storage, async req => {
+    const pathname = new URL(req.url).pathname;
+    if (pathname === '/personal') return netResponse(shellHtml);
+    if (pathname === '/assets/index-4444.css') return netResponse('body{}', { type: 'text/css' });
+    if (pathname === '/assets/index-5555.js') {
+      return netResponse('secret()', { type: 'text/javascript', cacheControl: 'private' });
+    }
+    return defaultNetwork()(req);
+  });
+  await sw.lifecycle('install');
+  await sw.lifecycle('activate');
+  assert.equal(sw.state.skipped, 1, '安装仍完成');
+  const shellName = storage.names().find(name => name.includes('-shell-'));
+  const cached = storage.keysOf(shellName);
+  assert.equal(cached.includes(origin + '/personal'), false, '资源不完整时不缓存半套页壳');
+  assert.equal(cached.some(url => url.includes('/assets/index-4')), false);
+  assert.equal(cached.some(url => url.includes('/assets/index-5')), false);
+});

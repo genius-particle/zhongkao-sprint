@@ -9,6 +9,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Diagram, examProgressText, type LegacyBadge, useSampleView } from './PaperPractice'
 import { Zoom } from './QuestionMedia'
+import { PlayerStage } from './player/PlayerStage'
 import { lazyView } from './lazyView'
 import { createAnswerSubmission } from './answerSubmission'
 import { scoreSummary } from '../catalog/exams.mjs'
@@ -301,26 +302,30 @@ function QuestionView({ year, number, request, focusPart: requested, initialSamp
     </p>}
     {focusPart !== undefined && (!Number.isInteger(focusN) || focusN < 1 || !q.parts?.some(part => part.n === focusN)) &&
       <p className="mp-meta" role="status">指定分问已不在本题当前版本中，保留整题作答页，未跳转到其他题。</p>}
-    {meta && <p className="mp-meta">{meta}</p>}
-    <div className="mp-stem">
-      <h2 className="mp-title">{q.title}</h2>
-      <p>{q.text}</p>
-      {picture}
-    </div>
-    {q.input === 'choice' ? <ChoiceForm q={q} request={save}/> :
-      q.input === 'fill' ? <FillForm q={q} request={save}/> :
-      q.input === 'solve' ? <SolveForm q={q} request={save} focusN={Number.isInteger(focusN) && focusN >= 1 ? focusN : undefined}/> : null}
-    {q.input !== 'display' && <Draft kind={q.input}/>}
-    {q.input !== 'display' && <History rows={q.history}/>}
-    <nav className="mp-nav" aria-label="题内导航">
-      {q.prev != null
-        ? <Link {...adjacent(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
-        : <span className="mp-edge">已是第一题</span>}
-      <Link {...yearLink('math', year, from, number)}>回{year}年卷</Link>
-      {q.next != null
-        ? <Link {...adjacent(q.next)}>下一题 第 {q.next} 题 ›</Link>
-        : <span className="mp-edge">已是最后一题</span>}
-    </nav>
+    <PlayerStage of={{ source: 'sample', subject: 'math', year, number, entry: 'solve' }}
+      mode={q.input === 'display' ? 'preview' : 'answer'}
+      submit={q.input === 'display' ? undefined : q.input === 'solve' ? 'self' : 'grade'}>
+      {meta && <p className="mp-meta">{meta}</p>}
+      <div className="mp-stem">
+        <h2 className="mp-title">{q.title}</h2>
+        <p>{q.text}</p>
+        {picture}
+      </div>
+      {q.input === 'choice' ? <ChoiceForm q={q} request={save}/> :
+        q.input === 'fill' ? <FillForm q={q} request={save}/> :
+        q.input === 'solve' ? <SolveForm q={q} request={save} focusN={Number.isInteger(focusN) && focusN >= 1 ? focusN : undefined}/> : null}
+      {q.input !== 'display' && <Draft kind={q.input}/>}
+      {q.input !== 'display' && <History rows={q.history}/>}
+      <nav className="mp-nav" aria-label="题内导航">
+        {q.prev != null
+          ? <Link {...adjacent(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
+          : <span className="mp-edge">已是第一题</span>}
+        <Link {...yearLink('math', year, from, number)}>回{year}年卷</Link>
+        {q.next != null
+          ? <Link {...adjacent(q.next)}>下一题 第 {q.next} 题 ›</Link>
+          : <span className="mp-edge">已是最后一题</span>}
+      </nav>
+    </PlayerStage>
   </div>
 }
 
