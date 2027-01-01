@@ -200,6 +200,11 @@ await withChromium(async browser => {
       await page.getByText('已是第一题').waitFor();
       await page.goto(base + '/solve/2024/23');
       await page.getByText('已是最后一题').waitFor();
+      await page.goto(base + '/solve/2024/999?part=2');
+      await page.getByRole('alert').filter({ hasText: '找不到这份卷面或题号' }).waitFor();
+      await link(/返回2024 年卷面/).tap();
+      await page.waitForURL(base + '/solve/2024');
+      await page.locator('.mp-slots a[href="/solve/2024/23"]').waitFor();
       // 独立页验证 /solve/abc 与年卷请求失败态：失败提示明确、回退做题链接 44px 可用，不污染主页面 errors。
       await withTouchPage(browser, { width, height }, async alertPage => {
         alertPage.setDefaultTimeout(8000);

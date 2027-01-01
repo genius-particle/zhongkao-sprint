@@ -177,6 +177,8 @@ export function PaperDestination({ info, target }: { info: CockpitData, target: 
   }
   if (!paper || (target.q !== undefined && !slot)) return <div className="exam-page">
     {archiveBack}
+    {paper && info.subject === 'math' &&
+      <Link className="back" {...yearLink('math', paper.year, from)}>‹ 返回{paper.year} 年卷面</Link>}
     <Link className="back" to="/subject/$id" params={{ id: info.subject }} search={{ fromCockpit: from }}>‹ 返回驾驶舱</Link>
     <p role="alert">找不到这份卷面或题号，请返回重新选择。</p>
   </div>

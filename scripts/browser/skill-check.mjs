@@ -58,9 +58,31 @@ await withChromium(async browser => {
       await page.getByText(/答对了/).first().waitFor();
       await page.getByRole('link', { name: /返回考点/ }).tap();
       await boost.locator('button[data-drill$="slope-variant"]').waitFor();
-      await group.locator('.knowledge-drills [data-drill$="slope-variant"]').tap();
-      await page.getByLabel('数值答案').waitFor();
-      await page.getByRole('link', { name: /返回考点/ }).tap();
+      // 在送达服务端前扣住 start。题面一出现就返回，直到考点页接手等待才放行。
+      const eventUrl = base + '/api/me/items/' + prefix + 'variant/events';
+      const hold = Promise.withResolvers();
+      await page.route(eventUrl, async route => {
+        await hold.promise;
+        await route.continue();
+      }, { times: 1 });
+      try {
+        const [request] = await Promise.all([
+          page.waitForRequest(eventUrl),
+          (async () => {
+            await group.locator('.knowledge-drills [data-drill$="slope-variant"]').tap();
+            await page.getByLabel('数值答案').waitFor();
+            await page.getByRole('link', { name: /返回考点/ }).tap();
+          })(),
+        ]);
+        assert.equal(request.postDataJSON().kind, 'start');
+        await page.getByRole('status').filter({ hasText: '正在保存学习位置' }).waitFor();
+        const returned = new URL(page.url());
+        assert.equal(returned.origin + returned.pathname, topic);
+        assert.equal(returned.searchParams.get('skill'), '判断增减性');
+        assert.equal(returned.hash, '#practice');
+      } finally {
+        hold.resolve();
+      }
       await group.locator('.knowledge-shortfall').waitFor();
       await group.evaluate(el => el.scrollIntoView({ block: 'center' }));
       await snap('shortfall');

@@ -95,6 +95,16 @@ async function answer(page, key) {
   await page.locator('.feedback h3').waitFor();
 }
 
+// 接口台账阶段核对：每阶段独立限时轮询台账，成立即过；超时抛阶段名，预算不超原 8 秒默认值。
+async function journaled(journal, probe, stage) {
+  for (let waited = 0; waited < 8000; waited += 100) {
+    const row = journal.find(probe);
+    if (row) return row;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  throw new Error(stage);
+}
+
 async function checkInitialBank(page) {
   const bank = page.locator('.bank-columns');
   const groups = bank.locator('.bank-groups button');
@@ -511,13 +521,48 @@ async function run(browser) {
   await button(page, '返回题库').click();
   await button(page, '数学').click();
   await page.getByRole('button', { name: /按不同条件筛选有序结果/ }).click();
+  // 接口台账自打开题目与切问前开始记录：请求发出即记行，响应到达补状态与结果。
+  // 填答与提交保持即刻，不等写回；提交后逐段核对写回、判分请求、响应结果与分问进度。
+  const probJournal = [];
+  const trackProb = res => {
+    const path = res.url().replace(/^https?:\/\/[^/]+/, '');
+    if (!path.endsWith('/api/grade') && !path.includes('/integrated-probability-basic/events')) return;
+    const request = res.request();
+    const row = { path, method: request.method(), status: res.status(), body: JSON.parse(request.postData() ?? '{}') };
+    probJournal.push(row);
+    res.json().then(json => { row.result = json?.result; }, () => {});
+  };
+  page.on('response', trackProb);
   await item('integrated-probability-basic').click();
   await page.getByPlaceholder('可填分数').fill('1/4');
   await button(page, '提交答案').click();
+  const p1Saved = await journaled(probJournal,
+    row => row.path.includes('/integrated-probability-basic/events') && row.method === 'POST', '第1问位置写回未确认');
+  assert.equal(p1Saved.status, 200);
+  assert.equal(p1Saved.body.kind, 'start');
+  assert.equal(p1Saved.body.part_id, 'p1');
+  const p1Graded = await journaled(probJournal,
+    row => row.path.endsWith('/api/grade') && row.body.id === 'integrated-probability-basic' &&
+      row.body.partId === 'p1' && row.body.given === '1/4' && row.result !== undefined, '第1问判分请求未确认');
+  assert.equal(p1Graded.status, 200);
+  assert.equal(p1Graded.result, 'ok');
+  await page.locator('.feedback h3').waitFor();
+  await page.getByText('已完成 1 / 2 问').waitFor();
   await button(page, '继续第2问').click();
   await page.getByPlaceholder('可填分数').fill('5/12');
   await button(page, '提交答案').click();
+  const p2Saved = await journaled(probJournal,
+    row => row.path.includes('/integrated-probability-basic/events') && row.method === 'POST' &&
+      row.body.kind === 'start' && row.body.part_id === 'p2', '第2问位置写回未确认');
+  assert.equal(p2Saved.status, 200);
+  const p2Graded = await journaled(probJournal,
+    row => row.path.endsWith('/api/grade') && row.body.id === 'integrated-probability-basic' &&
+      row.body.partId === 'p2' && row.body.given === '5/12' && row.result !== undefined, '第2问判分请求未确认');
+  assert.equal(p2Graded.status, 200);
+  assert.equal(p2Graded.result, 'ok');
+  await page.locator('.feedback h3').waitFor();
   await page.getByText('整题已完成').waitFor();
+  page.off('response', trackProb);
   await button(page, '返回题库').click();
   await page.getByRole('button', { name: /读交点解方程组/ }).click();
   await item('math-mt8b-ch23-003-system-basic').click();

@@ -135,6 +135,21 @@ async function check(page, { width }) {
     await submit();
     await button('‹ 返回题库').tap();
     await button('动手实验 ›').waitFor();
+    const subjects = page.getByRole('group', { name: '选择科目' });
+    const physics = subjects.getByRole('button', { name: '物理', pressed: true });
+    await page.goto(base + '/item/lab-wire');
+    await page.locator('.lab-question h1').filter({ hasText: '接通小灯泡' }).waitFor();
+    await button('‹ 返回题库').tap();
+    await physics.waitFor();
+    const lastSkill = page.locator('.bank-groups button').last();
+    const skill = await lastSkill.innerText();
+    await lastSkill.tap();
+    const selected = page.locator('.bank-groups button[aria-pressed="true"]');
+    await page.locator('.bank-groups button:last-child[aria-pressed="true"]').waitFor();
+    await button('动手实验 ›').tap();
+    await button('‹ 返回题库').tap();
+    await physics.waitFor();
+    assert.equal(await selected.innerText(), skill);
     assert.deepEqual(errors, []);
   } catch (error) {
     console.error(errors);
