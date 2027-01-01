@@ -48,6 +48,7 @@ export const files = new Set([
   'shared/board.mjs', 'shared/device.mjs', 'tests/runtime/board.test.mjs',
   'src/Workshop.tsx', 'src/SceneBoard.tsx', 'src/workshop.css',
   'shared/runtime/player.mjs', 'tests/runtime/player.test.mjs', 'scripts/browser/player-check.mjs',
+  'PLAYER-DESIGN.md', 'tests/runtime/personal-photo.test.mjs',
   'src/routes/item.$id.tsx', 'src/QuestionMedia.tsx', 'src/player.css',
   'catalog/concepts.json', 'catalog/lessons.json', 'planner/detail.mjs', 'tests/planner/detail.test.mjs',
   'src/routes/knowledge.$topic.tsx',
