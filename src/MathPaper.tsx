@@ -1,3 +1,5 @@
+import { questionLink, yearLink } from './routeSearch'
+import type { Origin } from './cockpitOrigin'
 import { useRefresh } from './useRefresh'
 import { keyed } from './keyed'
 // 数学三年真题逐题作答：年卷（H33）与逐题（H34–H37）界面。
@@ -5,7 +7,7 @@ import { keyed } from './keyed'
 // 解答题先按问 GET .../solution/:n 看参考答案，再 POST .../self 自评后解锁该问讲解。
 import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { Diagram } from './PaperPractice'
+import { Diagram, useSampleView } from './PaperPractice'
 import { Zoom } from './QuestionMedia'
 import { lazyView } from './lazyView'
 import { createAnswerSubmission } from './answerSubmission'
@@ -232,16 +234,15 @@ function SolveForm({ q, request, focusN }: { q: Question, request: Request, focu
   </div>
 }
 
-function QuestionView({ year, number, request, focusPart, initialSample = false }: {
+type PaperSource = { from?: Origin, fromQuestion?: number }
+function QuestionView({ year, number, request, focusPart: requested, initialSample = false, from, fromQuestion }: PaperSource & {
   initialSample?: boolean
   year: number, number: number, request: Request, focusPart?: string | number
 }) {
   const [q, setQ] = useState<Question>()
-  const [showSample, setShowSample] = useState(initialSample)
+  const { showSample, returnToLesson, lessonProps } = useSampleView(initialSample, request)
   const [failed, setFailed] = useState(false)
   const [query, retry] = useRefresh(year)
-  const fromList = useLocation({ select: l => l.state.paperList })
-  const via = useLocation({ select: l => l.state.paperOrigin })
   useEffect(() => {
     let active = true
     setFailed(false)
@@ -252,7 +253,7 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   }, [request, query, number])
   if (failed) return <div className="mp-paper" role="alert">题面未能加载。
     <button type="button" onClick={retry}>重试</button>
-    <Link to="/solve/$year" params={{ year: String(year) }} hash={'q=' + number}>‹ 返回{year}年卷</Link>
+    <Link {...yearLink('math', year, from, number)}>‹ 返回{year}年卷</Link>
   </div>
   if (!q) return <div className="mp-paper" role="status">正在读取题目…</div>
   const save: Request = async <T,>(path: string, input?: object) => {
@@ -264,10 +265,13 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
   // 只读题面（input='display'）：仅题干与图，不出作答、判分、自评、求助与历史。
   const kindText = q.input === 'choice' ? (q.multi ? '多选题' : '单选题')
     : q.input === 'fill' ? '填空题' : q.input === 'solve' ? '解答题' : null
+  const focusPart = q.legacyLesson && !initialSample ? undefined : requested
   const focusN = q.input === 'solve' && focusPart !== undefined && focusPart !== ''
     ? Number(String(focusPart).replace(/^p/, '')) : NaN
-  const marker = (target: number) => fromList ? { paperList: true }
-    : via?.year === year && via.number === number ? { paperOrigin: { ...via, number: target } } : {}
+  const adjacent = (target: number) => ({
+    ...questionLink('math', year, target, fromQuestion ? from : undefined, fromQuestion),
+    state: from && !fromQuestion ? { paperOrigin: { year, number: target, origin: from } } : {},
+  })
   const meta = [scoreText(q.score), kindText].filter(Boolean).join(' · ')
   if (q.legacyLesson && !showSample) {
     return <div className="mp-paper">
@@ -275,14 +279,14 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
         ? '原卷题面 · 配套分问与解析来自原课件。'
         : '当前展示配套解析，题面可能经过改写，可切换自编样例。'}</p>
       <LegacyLessonView key={q.legacyLesson.id} lessonId={q.legacyLesson.id} request={request}
-        score={q.score} onShowSample={() => setShowSample(true)}/>
+        score={q.score} paperMode={initialSample ? undefined : 'math'} focusPart={initialSample ? undefined : requested} {...lessonProps}/>
       <nav className="mp-nav" aria-label="题内导航">
         {q.prev != null
-          ? <Link to="/solve/$year/$q" params={{ year: String(year), q: String(q.prev) }} state={marker(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
+          ? <Link {...adjacent(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
           : <span className="mp-edge">已是第一题</span>}
-        <Link to="/solve/$year" params={{ year: String(year) }} hash={'q=' + number}>回{year}年卷</Link>
+        <Link {...yearLink('math', year, from, number)}>回{year}年卷</Link>
         {q.next != null
-          ? <Link to="/solve/$year/$q" params={{ year: String(year), q: String(q.next) }} state={marker(q.next)}>下一题 第 {q.next} 题 ›</Link>
+          ? <Link {...adjacent(q.next)}>下一题 第 {q.next} 题 ›</Link>
           : <span className="mp-edge">已是最后一题</span>}
       </nav>
     </div>
@@ -294,7 +298,7 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
         : '原卷题面未收录，练习与讲解均为自编。'}
     </p>
     {q.legacyLesson && showSample && <p className="mp-meta" role="status">
-      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="mp-reveal" onClick={returnToLesson}>返回原解析</button>
     </p>}
     {focusPart !== undefined && (!Number.isInteger(focusN) || focusN < 1 || !q.parts?.some(part => part.n === focusN)) &&
       <p className="mp-meta" role="status">指定分问已不在本题当前版本中，保留整题作答页，未跳转到其他题。</p>}
@@ -311,17 +315,17 @@ function QuestionView({ year, number, request, focusPart, initialSample = false 
     {q.input !== 'display' && <History rows={q.history}/>}
     <nav className="mp-nav" aria-label="题内导航">
       {q.prev != null
-        ? <Link to="/solve/$year/$q" params={{ year: String(year), q: String(q.prev) }} state={marker(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
+        ? <Link {...adjacent(q.prev)}>‹ 上一题 第 {q.prev} 题</Link>
         : <span className="mp-edge">已是第一题</span>}
-      <Link to="/solve/$year" params={{ year: String(year) }} hash={'q=' + number}>回{year}年卷</Link>
+      <Link {...yearLink('math', year, from, number)}>回{year}年卷</Link>
       {q.next != null
-        ? <Link to="/solve/$year/$q" params={{ year: String(year), q: String(q.next) }} state={marker(q.next)}>下一题 第 {q.next} 题 ›</Link>
+        ? <Link {...adjacent(q.next)}>下一题 第 {q.next} 题 ›</Link>
         : <span className="mp-edge">已是最后一题</span>}
     </nav>
   </div>
 }
 
-function YearView({ year, request }: { year: number, request: Request }) {
+function YearView({ year, request, from }: PaperSource & { year: number, request: Request }) {
   const [paper, setPaper] = useState<PaperView>()
   const [failed, setFailed] = useState(false)
   const [query, retry] = useRefresh(year)
@@ -357,7 +361,8 @@ function YearView({ year, request }: { year: number, request: Request }) {
     <ol className="mp-slots">
       {paper.slots.map(slot => <li key={slot.number} ref={String(slot.number) === focus ? ref : null}
         className={String(slot.number) === focus ? 'mp-focus' : ''} id={'q' + slot.number} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
-        <Link to="/solve/$year/$q" params={{ year: String(year), q: String(slot.number) }} state={{ paperList: true }}>
+        <Link {...questionLink('math', year, slot.number)}
+          state={from ? { paperOrigin: { year, number: slot.number, origin: from } } : {}}>
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.title ?? '题面整理中') + (slot.hasFig ? ' · 原题有图' : '')}</span>
           <small>{scoreText(slot.score)}{!slot.legacyLesson?.originalExam && ' · 缺原题'}</small>
@@ -368,11 +373,11 @@ function YearView({ year, request }: { year: number, request: Request }) {
   </div>
 }
 
-export function MathPaper({ year, number, request, focusPart, initialSample }: {
+export function MathPaper({ year, number, request, focusPart, initialSample, from, fromQuestion }: PaperSource & {
   initialSample?: boolean
   year: number, number?: number, request: <T>(path: string, input?: object) => Promise<T>, focusPart?: string | number
 }) {
   return number == null
-    ? <YearView key={year} year={year} request={request}/>
-    : <QuestionView key={year + '/' + number} year={year} number={number} request={request} focusPart={focusPart} initialSample={initialSample}/>
+    ? <YearView from={from} key={year} year={year} request={request}/>
+    : <QuestionView from={from} fromQuestion={fromQuestion} key={year + '/' + number} year={year} number={number} request={request} focusPart={focusPart} initialSample={initialSample}/>
 }

@@ -1,10 +1,10 @@
 import { keyed } from './keyed'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { api, identity, selectedKey } from './Identity'
 import { Formula } from './Formula'
 import { Diagram } from './PaperPractice'
-import { LessonPlayer } from './lessons/LessonPlayer'
+import { LessonPlayer, type LessonDraft } from './lessons/LessonPlayer'
 import type { BoardFrame, PreviewData, LessonView, LessonPlayerActions } from './lessons/types'
 import './exams.css'
 import './paper-shell.css'
@@ -21,9 +21,12 @@ type SamplePrompt = {
 }
 type LessonSession = { tail: Promise<LessonView | null> }
 
-export default function LegacyLessonView({ lessonId, request, onShowSample, allowSample, score, userId }: {
-  lessonId: string, request: Request, onShowSample?: () => void, allowSample?: boolean, score?: string | null, userId?: string,
+export default function LegacyLessonView({ savedDraft, onDraftConsumed, paperMode, focusPart, lessonId, request, onShowSample, allowSample, score, userId }: {
+  savedDraft?: LessonDraft, onDraftConsumed?: () => void,
+  paperMode?: 'math' | 'science', focusPart?: string | number,
+  lessonId: string, request: Request, onShowSample?: (draft: LessonDraft) => void, allowSample?: boolean, score?: string | null, userId?: string,
 }) {
+  const navigate = useNavigate()
   const [loaded, setLoaded] = useState<{ view: LessonView, owner: LessonSession }>()
   const view = loaded?.view
   const owner = loaded?.owner
@@ -100,7 +103,13 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
       onSubmit: (partKey, given) => post('/submit', { partKey, given }),
       onHelp: (partKey, mode) => post('/help', { partKey, mode }),
       onSelectStep: (partKey, step) => post('/position', { partKey, step }),
-      onSwitchPart: () => {},
+      onSwitchPart: key => {
+        if (!paperMode || !view) return
+        const index = view.parts.findIndex(p => p.id === key)
+        if (index < 0) return
+        const part = paperMode === 'math' ? index + 1 : key
+        void navigate({ to: '.', search: previous => ({ ...previous, part }), state: true, resetScroll: false })
+      },
       onPreview: (partKey, input) =>
         send<PreviewData>('/preview', { partKey, ...input }),
       onStepBoard: async (partKey, stepIndex) => {
@@ -112,7 +121,7 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
       onStepPreview: (partKey, stepIndex, changes) =>
         send<PreviewData>('/preview', { partKey, step: stepIndex, changes }),
     }
-  }, [baseUrl, request, revision, progressKey, owner, userId])
+  }, [baseUrl, request, revision, progressKey, owner, userId, paperMode, view, navigate])
 
   if (failed) return <section className="ll-root" role="alert">
     <p>该题的旧解析暂时未能读取。</p>
@@ -121,7 +130,6 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
   if (!view) return <p role="status">正在读取题目与解析…</p>
 
   async function openBuiltInSample() {
-    if (onShowSample) { onShowSample(); return }
     setSampleOpen(true)
     setSamplePaper(null)
     const m = /^(math|chemistry|physics)\/(\d{4})\/(\d+)$/.exec(view?.slot ?? '')
@@ -147,8 +155,11 @@ export default function LegacyLessonView({ lessonId, request, onShowSample, allo
     </div>
   }
   const sampleAllowed = allowSample ?? (onShowSample ? true : view.paperSample !== false)
-  return <LessonPlayer view={view} busy={busy} notice={notice} actions={actions}
-    onShowSample={() => { void openBuiltInSample() }} allowSample={sampleAllowed} score={score} userId={userId}/>
+  const selected = paperMode === 'math' && typeof focusPart === 'number'
+    ? view.parts[focusPart - 1]?.id : view.parts.find(p => p.id === focusPart)?.id
+  return <LessonPlayer selected={selected} view={view} busy={busy} notice={notice} actions={actions}
+    savedDraft={savedDraft} onDraftConsumed={onDraftConsumed}
+    onShowSample={onShowSample ?? openBuiltInSample} allowSample={sampleAllowed} score={score} userId={userId}/>
 }
 
 export function LegacyLessonStandalone({ lessonId }: { lessonId: string }) {

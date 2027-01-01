@@ -7,7 +7,7 @@ import { accessRestored } from './studyFetch'
 import { clearMarks, syncMarks } from './offline'
 import { useStudyTime } from './useStudyTime'
 import { lazyView, LoadFailure } from './lazyView'
-import { studySearch, type Search, type PaperTarget } from './routeSearch'
+import { archiveLink, studySearch, type Search, type PaperTarget } from './routeSearch'
 import { StudyHome, type StudyData } from './StudyHome'
 import { FirstTransfer } from './TodayProgress'
 import { createAnswerSubmission } from './answerSubmission'
@@ -234,7 +234,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     {view === 'archive' && error && <p role="alert">{error}</p>}
     <h1>这道题暂不可用</h1>
     <p>{view === 'archive' ? '原题不在当前可见学档范围内，可能版本已变更或尚未开放；仅保留历史记录，不跳转其他题目。' : '请检查题号，或从今日计划中选择已开放的练习。'}</p>
-    {view === 'archive' ? <Link to="/archive" search={{}}>返回学档</Link> : <Link to="/">返回今日</Link>}
+    {view === 'archive' ? <Link {...archiveLink(search)}>返回学档</Link> : <Link to="/">返回今日</Link>}
   </section>
   const user = student.id
   async function grade(id: string, given: string) {
@@ -302,16 +302,18 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     t.subject === cockpit.s && t.topic === cockpit.tp && t.name === cockpit.sk)
   const catalogBack = cockpit && (skillOrigin ? cockpit.tp === topic : cockpit.point && cockpit.point === topic)
     ? '/subject/' + cockpit.s + '?fromCockpit=' + encodeURIComponent(JSON.stringify(cockpit)) : search.back
-  const context = { skill, detail, via, back: catalogBack, fromCockpit: cockpit }
+  const archiveContext = view === 'archive' || from === 'archive'
+    ? { msub, mtopic, archiveFrom: search.archiveFrom ?? focus } : {}
+  const context = { ...archiveContext, skill, detail, via, back: catalogBack, fromCockpit: cockpit }
   const resume = (index: number): Search => ({
     ...context,
-    q: trail[index], focus: trail[index], part: path.get(trail[index])?.part, topic: topicOf(trail[index]),
+    q: trail[index], focus: !index && from === 'archive' ? archiveContext.archiveFrom : trail[index], part: path.get(trail[index])?.part, topic: topicOf(trail[index]),
     view: index ? path.get(trail[index])?.view : from === 'today' ? undefined : from,
     ...(index ? { origin: entries.slice(0, index), from } : {}),
   })
   const returnTo: Search = original ? resume(trail.length - 1) : { ...context, view, topic,
     focus: view === 'bank' ? q ?? focus : view === 'archive' ? focus : undefined,
-    ...(view === 'archive' && msub ? { msub } : {}), ...(view === 'archive' && mtopic ? { mtopic } : {}) }
+    part: view === 'archive' ? part : undefined }
   const source = task ?? drill
   const returnToCockpit = cockpit && !original && cockpit.s === source?.subject &&
     (cockpit.point ? cockpit.point === source.topic : skillOrigin && cockpit.tp === source.topic && cockpit.sk === source.name)
@@ -326,8 +328,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     : next.detail && next.topic && next.view === 'knowledge' && !next.q && !next.origin
     ? detailLink(next.topic, next.via, next.skill)
     : next.view === 'archive' && !next.q
-      ? { to: '/archive' as const, search: { ...(next.focus ? { focus: next.focus } : {}),
-        ...(next.msub ? { msub: next.msub } : {}), ...(next.mtopic ? { mtopic: next.mtopic } : {}) } }
+      ? archiveLink(next)
       : { to: '/' as const, search: next }
   const go = (next: Search) => navigate(destination(next))
   const alert = <p className="error" role="alert">{error}</p>
@@ -492,7 +493,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       backLabel={skillOrigin && cockpit.tp === topic ? cockpitLabel : undefined}
       load={id => api(user, 'me/knowledge/' + encodeURIComponent(id))}
       onLesson={input => api(user, 'lesson', input, revision)}
-      onTopic={(id, previous) => go({ view: 'knowledge', topic: id, detail: true, origin, from, back: catalogBack,
+      onTopic={(id, previous) => go({ ...archiveContext, view: 'knowledge', topic: id, detail: true, origin, from, back: catalogBack,
         via: previous ? via?.slice(0, -1) : [...(via ?? []), topic ?? knowledge.topics[0]?.id].filter(Boolean) })}
       onOpen={(id, part, targetSkill) => go(trail.includes(id) ? resume(trail.indexOf(id)) :
         { ...context, q: id, part, view: 'knowledge', topic, origin, from, skill: targetSkill ?? skill })}

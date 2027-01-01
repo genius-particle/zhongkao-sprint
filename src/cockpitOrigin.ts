@@ -51,15 +51,20 @@ export function readOrigin(raw: unknown): ReturnOrigin | undefined {
   const key = d && ['card', 'block', 'search'].find(k => text(d[k]))
   return {
     s, point, stack: Array.isArray(stack) ? stack.filter(isPoint).slice(-20) : [],
-    panel: text(r.panel), word: text(r.word), weak: r.weak === true,
+    panel: text(r.panel)?.startsWith('year-') ? undefined : text(r.panel), word: text(r.word), weak: r.weak === true,
     ...drawer(key ? key + ':' + d?.[key] : undefined, d?.filter === 'weak'),
     sk, y: scroll(r.y ?? r.readingY), ly: scroll(r.ly ?? r.listY), wy, more: r.more === true,
     ...(sec === 'skills' && { sec }),
   }
 }
 
-export function cockpitSearch(raw: Record<string, unknown>): Search {
+export function cockpitSearch(raw: Record<string, unknown>): Search & { q?: number } {
+  // 旧年卷面板的数字题号由路由器解析为 number，不能让它进入普通考点或练习的查询。
+  const q = typeof raw.q === 'number' ? raw.q :
+    typeof raw.q === 'string' && /^\d{1,3}$/.test(raw.q) ? Number(raw.q) : NaN
   return {
+    ...(typeof raw.panel === 'string' && /^year-\d{4}$/.test(raw.panel) &&
+      Number.isInteger(q) && q > 0 && q <= 999 && { q }),
     ...(typeof raw.panel === 'string' && { panel: text(raw.panel) }),
     ...((typeof raw.word === 'string' || typeof raw.word === 'number' || typeof raw.word === 'boolean') &&
       { word: String(raw.word).slice(0, 80) }),

@@ -118,12 +118,12 @@ async function openLessonById(page, id) {
   await page.locator('[data-testid="legacy-lesson"]').waitFor();
 }
 
-// 抽屉题位按钮触控与截断不变量：高度 ≥44px 且无横向溢出（展开与否均成立）。
-async function assertDrawerButtonsFit(page) {
-  const rows = await page.locator('.exam-slot > button').evaluateAll(bs =>
+// 各科独立年卷题位链接高度至少 44px 且无横向溢出。
+async function assertPaperLinksFit(page) {
+  const rows = await page.locator('.mp-slots a, .science-slot a').evaluateAll(bs =>
     bs.map(el => [el.getBoundingClientRect().height, el.scrollWidth - el.clientWidth]));
-  assert(rows.length > 0, '抽屉内没有题位按钮');
-  assert(rows.every(([h, ov]) => h >= 43.99 && ov <= 1), '抽屉题位按钮高度不足 44px 或文字横向溢出');
+  assert(rows.length > 0, '卷面没有题位链接');
+  assert(rows.every(([h, ov]) => h >= 43.99 && ov <= 1), '卷面题位链接高度不足 44px 或文字横向溢出');
 }
 
 async function enterViaRealPaper(page, spec) {
@@ -498,6 +498,35 @@ async function checkLessons(context) {
 
   // 1b) 数学 2026/23 真题页从真实卷面点击进：无矛盾文案，补充条件选中后求助前可见且不泄步骤
   const m23Id = bySlot('math/2026/23');
+  const switches = [];
+  const trackSwitch = req => {
+    if (req.method() === 'POST' && req.url().includes('/me/lessons/item/')) switches.push(req.url());
+  };
+  page.on('request', trackSwitch);
+  for (const [path, slot, part, key] of [
+    ['/solve/2026/23', 'math/2026/23', '2', 'p2'],
+    ['/item/paper-physics-2024-19', 'physics/2024/19', 'p2', 'p2'],
+    ['/item/paper-chemistry-2024-11', 'chemistry/2024/11', 'p10', 'p10'],
+  ]) {
+    const view = views.get(bySlot(slot));
+    await page.goto(origin + path + '?part=' + part);
+    await page.locator('[data-current-part="' + key + '"]').waitFor();
+    await selectPartInPlayer(page, view, 'p1');
+    const first = slot.startsWith('math/') ? '1' : 'p1';
+    await page.waitForURL(u => u.pathname === path && u.searchParams.get('part') === first);
+    await page.getByRole('button', { name: /查看自编样例/ }).click();
+    await page.getByRole('button', { name: '返回原解析' }).waitFor();
+    assert.equal(await page.locator('[data-archive-focus="true"]').count(), 0, '真题分问不能定位到样例');
+    await page.goBack();
+    await page.locator('[data-current-part="' + key + '"]').waitFor();
+    await page.goForward();
+    await page.locator('[data-current-part="p1"]').waitFor();
+    await page.reload();
+    await page.locator('[data-current-part="p1"]').waitFor();
+    assert.equal(await page.locator('.ll-explain, .ll-ref-answer').count(), 0);
+  }
+  page.off('request', trackSwitch);
+  assert.deepEqual(switches, [], '切问和历史导航不应写入学档');
   await page.goto(origin + '/solve/2026');
   await page.waitForURL(u => u.pathname === '/solve/2026');
   const link23 = page.locator('.mp-slots a[href="/solve/2026/23"]');
@@ -531,12 +560,34 @@ async function checkLessons(context) {
     await selectPartInPlayer(page, m23View, proof.id);
     const draft = page.getByRole('textbox', { name: '我的推导（选填）' });
     await draft.fill('独立查看答案前的草稿');
+    await selectPartInPlayer(page, m23View, p2.id);
+    await page.waitForURL(u => u.searchParams.get('part') === '3');
+    await page.getByRole('button', { name: /查看自编样例/ }).click();
+    await page.getByRole('button', { name: '返回原解析' }).waitFor();
+    assert.equal(await page.locator('[data-testid="legacy-lesson"]').count(), 0);
+    assert.equal(await page.locator('.mp-paper').innerText().then(text => text.includes('独立查看答案前的草稿')), false);
+    await page.goBack();
+    await page.locator('[data-current-part="p4"]').waitFor();
+    assert.equal(await draft.inputValue(), '独立查看答案前的草稿');
     await revealReference(page, proof, false);
     assert.equal(await draft.inputValue(), '独立查看答案前的草稿');
     await page.getByRole('button', { name: '展开完整过程' }).click();
     await page.locator('.ll-explain .ll-say').waitFor();
     await page.locator('.ll-explain .ll-ref-answer').waitFor();
     assert.equal(await draft.inputValue(), '独立查看答案前的草稿');
+    // 无 part 的旧历史项应回到入题时的分问，再次刷新才读取最新断点。
+    await page.goto(origin + '/solve/2026/23');
+    await page.locator('[data-current-part="p4"]').waitFor();
+    await selectPartInPlayer(page, m23View, 'p1');
+    await page.waitForURL(u => u.searchParams.get('part') === '1');
+    await revealReference(page, m23View.parts[0], false);
+    await page.getByRole('button', { name: /查看自编样例/ }).click();
+    await page.getByRole('button', { name: '返回原解析' }).waitFor();
+    await page.goBack();
+    await page.waitForURL(u => u.pathname === '/solve/2026/23' && !u.searchParams.has('part'));
+    await page.locator('[data-current-part="p4"]').waitFor();
+    await page.reload();
+    await page.locator('[data-current-part="p1"]').waitFor();
   }
 
   // 2) 非目标分问拦截、真实错答求助、切主问子项与步位保留、刷新恢复
@@ -780,6 +831,54 @@ async function checkLessons(context) {
   }
   assert.equal(drawChecked, 7);
 
+  // 真题作图切到另一问和样例后，恢复预览失败仍应重试原笔位，期间不可提交。
+  const multiDraw = drawUnits.find(({ view }) => view.slot === 'physics/2026/21');
+  assert(multiDraw);
+  const { view: drawView, part: drawPart } = multiDraw;
+  const previewUrl = origin + '/api/me/lessons/item/' + encodeURIComponent(drawView.id) + '/preview';
+  await page.goto(origin + '/item/paper-physics-2026-21?part=' + drawPart.id);
+  const pen = page.locator('.ll-pen').first();
+  await pen.waitFor();
+  const preMove = await page.evaluate(boardSigFn);
+  const move = page.waitForResponse(r => r.url() === previewUrl && r.request().postDataJSON()?.pens);
+  await pen.press('ArrowRight');
+  const moved = await move;
+  assert.equal(moved.status(), 200);
+  await page.locator('.ll-answer button[type="submit"]:enabled').waitFor();
+  const afterMove = await page.evaluate(boardSigFn);
+  assert.notEqual(afterMove, preMove);
+  await selectPartInPlayer(page, drawView, 'p2');
+  await page.waitForURL(u => u.searchParams.get('part') === 'p2');
+  await page.getByRole('button', { name: /查看自编样例/ }).click();
+  await page.getByRole('button', { name: '返回原解析' }).waitFor();
+  assert.equal(await page.locator('.ll-pen, [data-current-part]').count(), 0);
+  await page.keyboard.press('ArrowRight');
+  const restoredRequests = [];
+  const intercept = async route => {
+    restoredRequests.push(route.request().postDataJSON());
+    if (restoredRequests.length === 1) {
+      mockedFailureUrls.add(previewUrl);
+      return route.fulfill({ status: 503, json: { error: 'synthetic-preview-failure' } });
+    }
+    return route.continue();
+  };
+  await page.route(previewUrl, intercept);
+  try {
+    await page.goBack();
+    const retry = page.getByRole('button', { name: '重试画板' });
+    await retry.waitFor();
+    assert.ok(await page.locator('.ll-answer button[type="submit"]').isDisabled());
+    assert.deepEqual(restoredRequests[0].pens, moved.request().postDataJSON().pens);
+    await retry.click();
+    await page.waitForFunction(boardSigFn, afterMove);
+    assert.equal(restoredRequests.length, 2);
+    assert.deepEqual(restoredRequests[1], restoredRequests[0]);
+    await page.locator('.ll-answer button[type="submit"]:enabled').waitFor();
+  } finally {
+    await page.unroute(previewUrl, intercept);
+    mockedFailureUrls.delete(previewUrl);
+  }
+
   // 6b) 讲解当前步画板尺度与 text 校验：先服务端求助解锁整块画板步，再进 UI 展开讲解核对
   const boardStepItem = [...views.values()].find(v => v.parts.some(p => p.answerable && p.mode === 'choice' && p.hasBoard && p.ask));
   assert(boardStepItem, '缺少带板书的讲解步骤样本');
@@ -939,7 +1038,7 @@ async function checkLessons(context) {
   await page.getByRole('button', { name: '返回原解析' }).click();
   await page.locator('[data-testid="legacy-lesson"]').waitFor();
 
-  // 驾驶舱 ExamDoc 抽屉：页面不主动请求 /me/lessons（无库时因此不会有 404），中性说明准确
+  // 驾驶舱年卷入口：页面不主动请求 /me/lessons（无库时因此不会有 404），中性说明准确
   let lessonsListRequests = 0;
   const paperRequests = [];
   const onReq = req => {
@@ -948,44 +1047,35 @@ async function checkLessons(context) {
   };
   page.on('request', onReq);
 
-  // 化学 2026 第 1 题：有原解析无样例，驾驶舱年卷直接展示原解析，无虚假样例按钮且不请求样例接口。
+  // 驾驶舱与做题共用年卷列表。单题样例来自年卷接口，不能误用驾驶舱微练习。
   await page.goto(origin + '/subject/chemistry');
   const chemYearLink = page.locator('.ck-papers a.ck-light').filter({ hasText: /^2026 年/ });
-  await chemYearLink.first().waitFor();
-  await chemYearLink.first().click();
+  await chemYearLink.click();
   await page.waitForURL(u => u.pathname === '/solve/chem/2026');
-  await page.locator('.exam-doc').waitFor();
-  const chemSlotSec = page.locator('.exam-slot', { has: page.locator('b', { hasText: /^第 1 题$/ }) });
-  assert.equal(await chemSlotSec.count(), 1, '化学 2026 卷面第 1 题 section 唯一');
-  assert.equal((await chemSlotSec.locator('> button > span').innerText()).trim(), chemLesson.originalExam ? '真题 · 配套解析' : '含原解析',
-    '有原解析无样例题位按钮应中性标注“含原解析”，不得把样例名当原题标题');
-  await assertDrawerButtonsFit(page);
-  await chemSlotSec.locator('> button').click();
-  await chemSlotSec.locator('[data-testid="legacy-lesson"]').waitFor();
-  assert.equal(await chemSlotSec.locator('[data-testid="legacy-lesson"]').getAttribute('data-lesson-id'), chemLesson.id);
-  assert.equal(await chemSlotSec.getByRole('button', { name: /查看自编样例/ }).count(), 0, '无样例原解析题位不得显示虚假样例按钮');
-  assert.equal(await chemSlotSec.locator('[data-source-kind]').count(), 0, '原解析题位不应误标为自编/空态');
-  assert.equal(paperRequests.some(u => u.includes('/api/me/papers/chemistry/2026/1')), false, '带徽标原解析题位不应请求样例接口');
-
-  // 真实入口触控：抽屉“进入逐题作答”至少 44px 高，点击后 previewPaper 由真转假并回到逐题题位列表
-  const backLink = page.locator('.exam-doc > a.back');
-  await backLink.waitFor();
-  assert.equal(await backLink.count(), 1, '驾驶舱年卷抽屉应有唯一“进入逐题作答”入口');
-  const backH = await backLink.evaluate(el => el.getBoundingClientRect().height);
-  assert(backH >= 43.5, '驾驶舱“进入逐题作答”触控高度不足 44px：' + backH);
-  const previewBefore = await page.evaluate(() => Boolean(history.state?.previewPaper));
+  const chemSlot = page.locator('.science-slot a[href="/item/paper-chemistry-2026-1"]');
+  await chemSlot.waitFor();
+  assert.equal(await chemSlot.count(), 1);
+  assert.equal((await chemSlot.locator('span').innerText()).trim(),
+    chemLesson.originalExam ? '真题 · 配套解析' : '仅配套解析 · 旧版题面与解析');
+  await assertPaperLinksFit(page);
+  await chemSlot.click();
+  await page.waitForURL(u => u.pathname === '/item/paper-chemistry-2026-1');
+  const chemPlayer = page.locator('.science-question [data-testid="legacy-lesson"]');
+  await chemPlayer.waitFor();
+  assert.equal(await chemPlayer.getAttribute('data-lesson-id'), chemLesson.id);
+  assert.equal(await page.locator('.ck-drawer, .paper-practice, [data-source-kind]').count(), 0);
+  assert.equal(paperRequests.some(u => u.includes('/api/me/papers/chemistry/2026/1')), false);
+  const backLink = page.locator('.science-question > a.back');
+  assert.equal(await backLink.count(), 1);
+  assert((await backLink.evaluate(el => el.getBoundingClientRect().height)) >= 43.5);
   await backLink.click();
-  await page.waitForURL(u => u.pathname === '/solve/chem/2026');
-  const previewAfter = await page.evaluate(() => Boolean(history.state?.previewPaper));
-  assert(previewBefore && !previewAfter, '“进入逐题作答”应把 history.state.previewPaper 由真转假');
+  await page.waitForURL(u => u.pathname === '/solve/chem/2026' && u.hash === '#q=1');
   const chemYearView = await api(userA, 'GET', '/me/solve/chem/2026');
   assert.equal(chemYearView.status, 200);
   await page.locator('.science-slots').waitFor();
-  assert.equal(await page.locator('.science-slot').count(), (chemYearView.data.slots || []).length, '“进入逐题作答”应切到逐题题位列表');
+  assert.equal(await page.locator('.science-slot').count(), (chemYearView.data.slots || []).length, '返回卷面应显示完整题位列表');
 
-  // 理化单题（驾驶舱无样例）从年卷页 me/solve 也能切换独立年卷样例：化学 2026/1 已有完整单题样例。
-  // 紧接驾驶舱抽屉段后地址仍为 /solve/chem/2026：同址 goto 按同文档 reload 处理并保留
-  // history.state.previewPaper（抽屉预览态复活，年卷题位链接不渲染）；先经 /solve 换历史条目再进入。
+  // 从做题年卷再次进入同一题，核对独立年卷样例。
   await page.goto(origin + '/solve');
   await page.goto(origin + '/solve/chem/2026');
   await page.waitForURL(u => u.pathname === '/solve/chem/2026');
@@ -1004,37 +1094,33 @@ async function checkLessons(context) {
   await page.getByRole('button', { name: '返回原解析' }).click();
   await page.locator('[data-testid="legacy-lesson"]').waitFor();
 
-  // 数学 2024 抽屉：182 对 me/papers 注入 503 验证中性错误态与真实重试恢复（仅 182 保留）；
-  // 183 徽标直出旧解析，展开不得请求样例接口；切独立样例必须真实请求并成功后返回。
+  // 182 缺题验证中性错误态与真实重试，183 验证解析与样例切换。
   await page.goto(origin + '/subject/math');
-  const mathYearBtn = page.locator('.ck-papers button.ck-light').filter({ hasText: /^2024 年/ });
-  await mathYearBtn.first().waitFor();
-  await mathYearBtn.first().click();
-  await page.locator('.exam-doc').waitFor();
-  const docNote = await page.locator('[data-testid="exam-doc-source-note"]').innerText();
-  assert.equal(docNote.trim(), '保留原卷题号和分值。题目来源以展开后的题位说明为准。');
+  await page.locator('.ck-papers a.ck-light').filter({ hasText: /^2024 年/ }).click();
+  await page.waitForURL(u => u.pathname === '/solve/2024');
+  const slotSec = page.locator('.mp-slots a[href="/solve/2024/8"]');
+  await slotSec.waitFor();
+  assert.equal(await slotSec.count(), 1);
+  const docNote = await page.locator('.mp-year > small').last().innerText();
+  assert.match(docNote, /样例进度单独记录/);
   assert(!docNote.includes('均为自编'));
-
-  const slotSec = page.locator('.exam-slot', { has: page.locator('b', { hasText: /^第 8 题$/ }) });
-  assert.equal(await slotSec.count(), 1, '抽屉中数学 2024 第 8 题 section 唯一');
-  // 按钮标题按驾驶舱卷面徽标取值：全档挂载⇒中性“含原解析 · 可切换样例”；182 缺题⇒保持原样例标题。
   const mathCockpit = await api(userA, 'GET', '/me/subjects/math/cockpit');
   assert.equal(mathCockpit.status, 200, '数学驾驶舱卷面接口非 200');
   const m8Slot = (mathCockpit.data.papers || []).find(p => p.year === 2024)?.slots.find(s => s.number === 8);
   assert(m8Slot, '数学驾驶舱缺 2024 第 8 题位');
-  const m8BtnText = (await slotSec.locator('> button > span').innerText()).trim();
+  const m8BtnText = (await slotSec.locator('span').first().innerText()).trim();
   if (mountedMode === '182') {
     assert.equal(m8Slot.legacyLesson?.id ?? null, null, '182 模式驾驶舱第 8 题位不应带原解析徽标');
-    assert.equal(m8BtnText, String(m8Slot.sample ?? '原卷题位'), '未挂载题位按钮应保持原样例标题或原卷题位');
+    assert.equal(m8BtnText, String(m8Slot.sample ?? '题面整理中') + (m8Slot.hasFig ? ' · 原题有图' : ''), '未挂载题位按钮应保持原样例标题或原卷题位');
   } else {
     assert(m8Slot.legacyLesson?.id, '183 模式驾驶舱第 8 题位应带原解析徽标');
     assert(m8Slot.sample, '183 模式数学 2024/8 应有自编样例');
-    assert.equal(m8BtnText, m8Badge.originalExam ? '真题 · 配套解析' : '含原解析 · 可切换样例', '全档题位按钮应中性标注原解析可切换样例，不得显示样例名');
+    assert.equal(m8BtnText, m8Badge.originalExam ? '真题 · 配套解析' : '仅配套解析 · 旧版题面与解析', '全档题位按钮应中性标注原解析可切换样例，不得显示样例名');
   }
-  await assertDrawerButtonsFit(page);
+  await assertPaperLinksFit(page);
   if (mountedMode === '182') {
     let failPapers = true;
-    const routePattern = '**/api/me/papers/**';
+    const routePattern = '**/api/me/solve/2024/8';
     await page.route(routePattern, route => {
       if (failPapers) {
         mockedFailureUrls.add(route.request().url());
@@ -1042,39 +1128,35 @@ async function checkLessons(context) {
       }
       return route.continue();
     });
-    await slotSec.locator('> button').click();
-    await slotSec.locator('[data-source-kind="error"]').waitFor();
-    const slotSecText = await slotSec.innerText();
-    assert(!slotSecText.includes('均为自编') && !slotSecText.includes('自编题'), '题位失败时误标了来源');
+    await slotSec.click();
+    const failure = page.locator('.mp-paper[role="alert"]');
+    await failure.waitFor();
+    assert.doesNotMatch(await failure.innerText(), /均为自编|自编题/);
     failPapers = false;
-    await slotSec.getByTestId('slot-source-retry').click();
-    await slotSec.locator('[data-source-kind="selfmade"]').waitFor();
-    await slotSec.locator('.paper-practice').waitFor();
-    assert((await slotSec.locator('.paper-practice').innerText()).includes('自编微练习'), '重试后自编样例未实际呈现');
-    assert.equal(await slotSec.locator('[data-source-kind="error"]').count(), 0);
-    assert.equal(await slotSec.locator('[data-source-kind="loading"]').count(), 0);
+    await failure.getByRole('button', { name: '重试' }).click();
+    await page.locator('[data-lesson-source-note="selfmade"]').waitFor();
+    await page.locator('.mp-stem').waitFor();
+    assert.equal(await failure.count(), 0);
+    assert.equal(await page.locator('.mp-paper[role="status"]').count(), 0);
     await page.unroute(routePattern);
   } else {
-    await slotSec.locator('> button').click();
-    await slotSec.locator('[data-testid="legacy-lesson"]').waitFor();
-    assert.equal(await slotSec.locator('[data-testid="legacy-lesson"]').getAttribute('data-lesson-id'), m8Id, '驾驶舱第 8 题旧解析标识与清单不一致');
-    assert.equal(await slotSec.locator('[data-source-kind]').count(), 0, '原解析题位不应误标为自编/空态');
-    assert.equal(paperRequests.some(u => u.includes('/api/me/papers/math/2024/8')), false, '带徽标原解析题位展开不应请求样例接口');
-    const sampleBtn = slotSec.getByRole('button', { name: /查看自编样例/ });
-    await sampleBtn.first().waitFor();
-    const realSampleResp = page.waitForResponse(r => r.url().includes('/api/me/papers/math/2024/8') && r.request().method() === 'GET' && r.status() === 200);
-    await sampleBtn.first().click();
-    assert.equal((await realSampleResp).status(), 200, '切独立样例必须真实请求 me/papers 并 200');
-    assert(paperRequests.some(u => u.includes('/api/me/papers/math/2024/8')), '样例切换未真实发出 me/papers 请求');
-    await slotSec.locator('[data-source-kind="sample"]').waitFor();
-    await slotSec.locator('.paper-practice').waitFor();
-    assert((await slotSec.locator('.paper-practice').innerText()).includes('自编微练习'), '驾驶舱第 8 题样例未实际呈现');
-    await slotSec.getByRole('button', { name: '返回原解析' }).click();
-    await slotSec.locator('[data-testid="legacy-lesson"]').waitFor();
-    assert.equal(await slotSec.locator('[data-testid="legacy-lesson"]').getAttribute('data-lesson-id'), m8Id, '返回原解析后第 8 题标识丢失');
+    const response = page.waitForResponse(r => r.url().endsWith('/api/me/solve/2024/8') && r.request().method() === 'GET');
+    await slotSec.click();
+    assert.equal((await response).status(), 200, '单题和独立样例必须读取真实年卷接口');
+    const player = page.locator('.mp-paper [data-testid="legacy-lesson"]');
+    await player.waitFor();
+    assert.equal(await player.getAttribute('data-lesson-id'), m8Id);
+    assert.equal(await page.locator('.ck-drawer, [data-lesson-source-note="selfmade"]').count(), 0);
+    assert.equal(paperRequests.some(u => u.includes('/api/me/papers/math/2024/8')), false);
+    await player.getByRole('button', { name: /查看自编样例/ }).click();
+    await page.locator('[data-lesson-source-note="sample"]').waitFor();
+    assert.equal((await page.locator('.mp-title').innerText()).trim(), m8Slot.sample);
+    await page.getByRole('button', { name: '返回原解析' }).click();
+    await player.waitFor();
+    assert.equal(await player.getAttribute('data-lesson-id'), m8Id);
   }
   page.off('request', onReq);
-  assert.equal(lessonsListRequests, 0, '年卷抽屉不应主动请求 /me/lessons');
+  assert.equal(lessonsListRequests, 0, '年卷列表不应主动请求 /me/lessons');
 
   // 7) 资产图鉴权渲染：naturalWidth > 0 且页面零 401
   await openLessonById(page, assetSample.id);

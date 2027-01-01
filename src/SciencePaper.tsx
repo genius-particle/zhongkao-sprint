@@ -1,9 +1,10 @@
+import { questionLink, yearLink } from './routeSearch'
 import { subjectNames, type Subject } from './subject'
 import { useRefresh } from './useRefresh'
-import { Link } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Origin } from './cockpitOrigin'
-import { Diagram } from './PaperPractice'
+import { Diagram, useSampleView } from './PaperPractice'
 import { lazyView } from './lazyView'
 import './science-paper.css'
 
@@ -34,10 +35,6 @@ const STATUS_TEXT: Record<Status, string> =
   { none: '未做', partial: '做了一部分', fix: '待订正', done: '已完成' }
 
 const apiKey = (subject: ScienceSubject) => subject === 'physics' ? 'physics' : 'chem'
-const yearRoute = (subject: ScienceSubject) => subject === 'physics'
-  ? '/solve/physics/$year' as const : '/solve/chem/$year' as const
-const itemId = (subject: ScienceSubject, year: number, number: number) => `paper-${subject}-${year}-${number}`
-
 // 浏览器后退/前进恢复页面（pageshow）时重新拉取；手动重试和普通刷新共用同一个计数。
 function useReload(value: string) {
   const [query, bump] = useRefresh(value)
@@ -62,20 +59,21 @@ function YearButtons({ subject, years, current, from }: {
 }) {
   return <fieldset className="science-years" aria-label="切换年份">
     {years.map(paper => <Link key={paper.year} className="ck-light" aria-pressed={paper.year === current}
-      to={yearRoute(subject)} params={{ year: String(paper.year) }} search={{ fromCockpit: from }}>
+      {...yearLink(subject, paper.year, from)}>
       {paper.year} 年 · {paper.slots.some(slot => slot.legacyLesson?.originalExam) ? '含真题' : (paper.slots.some(slot => slot.legacyLesson) ? '样例 · ' : '') + STATUS_TEXT[paper.status]} ›
     </Link>)}
   </fieldset>
 }
 
-function ScienceQuestion({ subject, year, number, request, from, focusPart, initialSample = false }: {
+function ScienceQuestion({ subject, year, number, request, from, focusPart: requested, initialSample = false }: {
   initialSample?: boolean
   subject: ScienceSubject, year: number, number: number, request: ScienceRequest, from?: Origin, focusPart?: string,
 }) {
   const path = `me/solve/${apiKey(subject)}/${year}/${number}`
   const [detail, setDetail] = useState<SlotDetail>()
+  const focusPart = detail?.legacyLesson && !initialSample ? undefined : requested
   const focusRef = useRef<HTMLLIElement>(null)
-  const [showSample, setShowSample] = useState(initialSample)
+  const { showSample, returnToLesson, lessonProps } = useSampleView(initialSample, request)
   useLayoutEffect(() => {
     if (detail && (!detail.legacyLesson || showSample) && focusPart && detail.parts.some(part => part.id === focusPart)) {
       focusRef.current?.scrollIntoView({ block: 'center' })
@@ -105,14 +103,16 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart, init
   }
 
   if (failed) return <div className="science-paper"><Failed onRetry={reload}/>
-    <Link className="back" to={yearRoute(subject)} params={{ year: String(year) }} search={{ fromCockpit: from }} hash={'q=' + number}>‹ 返回{year} 年卷面</Link></div>
+    <OriginBack from={from}/>
+    <Link className="back" {...yearLink(subject, year, from, number)}>‹ 返回{year} 年卷面</Link></div>
   if (!detail) return <p role="status">正在读取题目…</p>
 
   if (detail.legacyLesson && !showSample) {
     return <div className="science-paper science-question">
-      <Link className="back" to={yearRoute(subject)} params={{ year: String(year) }} search={{ fromCockpit: from }} hash={'q=' + number}>‹ 返回{year} 年卷面</Link>
+      <OriginBack from={from}/>
+      <Link className="back" {...yearLink(subject, year, from, number)}>‹ 返回{year} 年卷面</Link>
       <LegacyLessonView key={detail.legacyLesson.id} lessonId={detail.legacyLesson.id} request={request}
-        score={detail.score} onShowSample={() => setShowSample(true)}/>
+        score={detail.score} paperMode={initialSample ? undefined : 'science'} focusPart={initialSample ? undefined : requested} {...lessonProps}/>
     </div>
   }
 
@@ -120,10 +120,10 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart, init
   const picture = detail.figure && <Diagram label={detail.title} figure={detail.figure}/>
   return <div className="science-paper science-question">
     {detail.legacyLesson && showSample && <p className="science-meta" role="status">
-      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={() => setShowSample(false)}>返回原解析</button>
+      <b>自编练习样例（单独入口，非原题旧解析）</b>　<button type="button" className="ck-light" onClick={returnToLesson}>返回原解析</button>
     </p>}
     <OriginBack from={from}/>
-    <Link className="back" to={yearRoute(subject)} params={{ year: String(year) }} search={{ fromCockpit: from }} hash={'q=' + number}>‹ 返回{year} 年卷面</Link>
+    <Link className="back" {...yearLink(subject, year, from, number)}>‹ 返回{year} 年卷面</Link>
     <h1>{year} 年{subjectNames[subject]} · 第 {number} 题</h1>
     <p className="science-meta">
       <b>{paperMode ? '做卷 · 自评' : '讲解 · 提交判分'}</b>
@@ -220,11 +220,12 @@ function SciencePaperView({ subject, year, request, from }: {
     return () => { active = false }
   }, [request, key, year, query])
 
+  const hash = useLocation({ select: l => l.hash })
   useEffect(() => {
-    if (paper && /^#q=\d+$/.test(location.hash)) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' })
+    if (paper && /^q=\d+$/.test(hash)) {
+      document.getElementById(hash)?.scrollIntoView({ block: 'center' })
     }
-  }, [paper])
+  }, [paper, hash])
   if (failed) return <div className="science-paper"><Failed onRetry={reload}/></div>
   if (!years || !paper) return <p role="status">正在读取卷面…</p>
   const originals = paper.slots.filter(s => s.legacyLesson?.originalExam).length
@@ -241,7 +242,7 @@ function SciencePaperView({ subject, year, request, from }: {
         : '本卷使用原创练习。自评题对照答案再标记，判分题提交后计入进度。'}</small></p>
     <ol className="science-slots">
       {paper.slots.map(slot => <li key={slot.number} className="science-slot" id={'q=' + slot.number} data-status={slot.legacyLesson?.originalExam ? undefined : slot.status} data-has-legacy={slot.legacyLesson ? '1' : undefined}>
-        <Link to="/item/$id" params={{ id: itemId(subject, paper.year, slot.number) }} search={{ fromCockpit: from }}>
+        <Link {...questionLink(subject, paper.year, slot.number, from)}>
           <b>第 {slot.number} 题</b>
           <span>{slot.legacyLesson?.originalExam ? '真题 · 配套解析' : slot.legacyLesson ? '仅配套解析 · 旧版题面与解析' : (slot.mode === 'paper' ? '做卷 · 自评' : '讲解 · 判分') + (slot.sample ? ' · 自编题' : '')}</span>
           <small>{!slot.legacyLesson?.originalExam && <>{slot.legacyLesson && '样例 · '}{STATUS_TEXT[slot.status]} · 已答 {slot.done} / {slot.required} 问 · </>}

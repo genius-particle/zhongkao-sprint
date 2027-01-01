@@ -1,3 +1,5 @@
+import type { LessonDraft } from './lessons/LessonPlayer'
+import { useLocation } from '@tanstack/react-router'
 import { useRefresh } from './useRefresh'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Zoom } from './QuestionMedia'
@@ -7,6 +9,28 @@ type Prompt = { title: string, stem: string, options?: string[], figure?: Figure
 type Solution = { answer: string, explain: string }
 
 export const PaperReader = createContext<<T>(path: string, input?: object) => Promise<T>>(() => Promise.reject())
+
+// 手动切换只作用于当前历史项，分问导航后的来源仍由题目入口决定。
+export function useSampleView(initial: boolean, request: unknown) {
+  const entry = useLocation({ select: l => l.state.__TSR_key ?? l.href })
+  const [override, setOverride] = useState<{ entry: string, sample: boolean }>()
+  if (override && override.entry !== entry) setOverride(undefined)
+  const sample = override?.sample ?? initial
+  // 调用方按学档和题号挂载，读取函数还绑定该学档的版本。原解析返回后再核验课片版本。
+  const [saved, setSaved] = useState<{ request: unknown, draft: LessonDraft }>()
+  return {
+    showSample: sample,
+    returnToLesson: () => setOverride({ entry, sample: false }),
+    lessonProps: {
+      savedDraft: saved?.request === request ? saved?.draft : undefined,
+      onDraftConsumed: () => setSaved(undefined),
+      onShowSample(draft: LessonDraft) {
+        setSaved({ request, draft })
+        setOverride({ entry, sample: true })
+      },
+    },
+  }
+}
 
 export function Diagram({ label, figure }: { label: string, figure: Figure }) {
   const picture = <svg viewBox="0 0 240 140" role="img" aria-label={label + '示意图'}>

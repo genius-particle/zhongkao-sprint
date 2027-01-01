@@ -52,6 +52,47 @@ test('路由校验保持科目别名、返回来源和两种分问格式', async
   }
 })
 
+test('旧年卷面板保留有效题号，其他驾驶舱查询不接收 q', async () => {
+  const { cockpitSearch } = await import('../../src/cockpitOrigin.ts')
+  const panel = 'year-2024'
+  for (const q of [1, '1', '011', 999]) {
+    const parsed = cockpitSearch({ panel, q })
+    assert.deepEqual(parsed, { panel, q: Number(q) })
+    assert.deepEqual(cockpitSearch(parsed), parsed)
+  }
+  for (const q of [undefined, '', '1e2', '1.5', '0000', 'p2', 0, -1, 1.5, 1000, true, [1]]) {
+    assert.deepEqual(cockpitSearch({ panel, q }), { panel })
+  }
+  for (const other of [undefined, 'all', 'domain-电学', 'year-24', 'year-2024-extra']) {
+    assert.ok(!Object.hasOwn(cockpitSearch({ panel: other, q: 1 }), 'q'))
+  }
+})
+
+test('学档回链仅带回原错题的科目、考点、锚点和分问', async () => {
+  const { archiveLink } = await import('../../src/routeSearch.ts')
+  const search = { msub: 'physics', mtopic: 'pt_8a_ch1_006', focus: 'skill:pt_8a_ch1_006:计算平均速度', part: 'p2' }
+  for (const q of ['phys-motion-basic', 'unavailable-archive-question']) {
+    assert.deepEqual(archiveLink({ ...search, q, view: 'archive', origin: ['other'] }), { to: '/archive', search })
+  }
+})
+
+test('三科年卷、选题和返回定位共用规范地址', async () => {
+  const { questionLink, yearLink, studySearch, paperSearch } = await import('../../src/routeSearch.ts')
+  for (const [subject, to] of [['math', '/solve/$year'], ['physics', '/solve/physics/$year'], ['chemistry', '/solve/chem/$year']]) {
+    const link = yearLink(subject, 2024, undefined, 10)
+    assert.equal(link.to, to)
+    assert.equal(link.params.year, '2024')
+    assert.equal(link.hash, 'q=10')
+    const item = questionLink(subject, 2024, 10)
+    assert.equal(item.to, subject === 'math' ? '/solve/$year/$q' : '/item/$id')
+    assert.deepEqual(item.params, subject === 'math' ? { year: '2024', q: '10' } : { id: 'paper-' + subject + '-2024-10' })
+  }
+  assert.equal(studySearch({ part: 'p10' }).part, 'p10')
+  assert.equal(paperSearch({ part: '2', fromQuestion: 10 }).fromQuestion, 10)
+  assert.deepEqual(paperSearch({ fromQuestion: -2 }), {})
+  assert.equal(paperSearch({ fromCockpit: { s: 'math', point: 'mt_1', panel: 'year-2024' } }).fromCockpit.panel, undefined)
+})
+
 test('地图重定向和首页不执行其他页面模块', async () => {
   await import('../../src/routes/map.tsx')
   assert.deepEqual([...loaded].filter(name => name.endsWith('.tsx')), ['routes/map.tsx'])

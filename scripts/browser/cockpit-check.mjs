@@ -66,9 +66,16 @@ await withChromium(async browser => {
     }
     await inspect('subjects');
     await link(/^2026/).tap();
-    await dialog.getByText('第 23 题').waitFor();
+    await page.getByRole('heading', { name: '2026 年数学卷', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/solve/2026');
+    const lastQuestion = page.locator('.mp-slots').getByRole('link', { name: /^第 23 题 / });
+    await lastQuestion.waitFor();
+    assert.equal(await lastQuestion.getAttribute('href'), '/solve/2026/23');
+    assert.equal(await dialog.count(), 0);
     await inspect('paper');
     await page.goBack();
+    await page.getByRole('heading', { name: '科目', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/subjects');
     for (const [name, count] of [['数学', 6], ['化学', 6], ['物理', 7]]) {
       await link(new RegExp('^' + name)).tap();
       const cards = page.getByRole('region', { name: '领域考点' }).getByRole('button');
@@ -228,9 +235,11 @@ await withChromium(async browser => {
     await dialog.getByRole('heading', { name: '电流', exact: true }).waitFor();
     assert.equal(await sample.count(), 0);
     await point.tap();
-    await dialog.getByRole('button', { name: '2025 年 ›' }).tap();
+    await dialog.getByRole('link', { name: '2025 年 ›' }).tap();
     await page.reload();
-    await dialog.getByRole('heading', { name: /2025 年物理卷/ }).waitFor();
+    await page.getByRole('heading', { name: /2025 年物理卷/ }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/solve/physics/2025');
+    assert.equal(await dialog.count(), 0);
     await page.goBack();
     await btn('返回电流').tap();
     await btn('返回清单').tap();

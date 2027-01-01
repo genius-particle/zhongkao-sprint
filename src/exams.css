@@ -6,7 +6,7 @@
   font-weight: 650;
   padding: 11px 0;
 }
-.exam-hits .exam-hit, .exam-slot > button {
+.exam-hits .exam-hit {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -24,8 +24,8 @@
   font-size: 16px;
 }
 .exam-hits .exam-hit { margin: 8px 0 }
-.exam-hit b, .exam-slot b { color: var(--color-text) }
-.exam-hits .exam-hit:hover, .exam-slot > button:hover, .exam-slot > button[aria-expanded=true] {
+.exam-hit b { color: var(--color-text) }
+.exam-hits .exam-hit:hover {
   background: #e2f3e5;
   color: var(--color-brand);
   border-color: #487969;
@@ -33,20 +33,12 @@
 .exam-hits .ck-light { margin-top: 10px }
 .ck-papers a.ck-light { display: block; text-decoration: none; font-weight: 650; padding: 10px 14px; border-radius: 14px }
 .exam-page { max-width: 840px; margin: auto }
+.exam-page > a.back { display: inline-flex; align-items: center; min-height: 44px; margin-right: 14px }
+.exam-page .science-years { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px }
+.exam-page .science-years a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--color-primary); border-radius: 14px; background: white; color: var(--color-primary); text-decoration: none }
+.exam-page .science-years a[aria-pressed=true] { background: var(--color-primary); color: white }
 .exam-page h1 { font-size: 25px; line-height: 1.4; margin: 12px 0 }
-.exam-page .exam-doc { overflow-y: visible; padding: 0 }
-/* 驾驶舱年卷抽屉“进入逐题作答”触控目标：颜色与焦点沿用全局 .back，仅补足 44px 触控高度 */
-a.exam-back { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-a.exam-back:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
-.exam-doc .ck-filter { margin-bottom: 12px }
 .paper-note { padding: 10px 14px; background: #fff5da; border-radius: 14px; color: #694914; margin: 12px 0; line-height: 1.6 }
-.exam-slot { margin-bottom: 8px; border-radius: 14px; background: white }
-.exam-slot button[aria-expanded] { scroll-margin: 8px }
-.exam-slot button[aria-expanded]::after { content: '+'; font-size: 20px }
-.exam-slot button[aria-expanded=true]::after { content: '−' }
-.exam-slot span { flex: 1 1 120px; font-weight: 500 }
-.paper-body { padding: 14px; line-height: 1.7 }
-.paper-body > a { color: #136452; display: inline-block; padding: 10px 0; font-weight: 650 }
 .paper-practice { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; line-height: 1.75; overflow-wrap: anywhere }
 .exam-page > .paper-practice { padding: 24px; background: white; border-radius: 18px }
 .paper-practice label { display: grid; gap: 7px; font-weight: 650 }

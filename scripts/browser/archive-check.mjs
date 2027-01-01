@@ -487,6 +487,14 @@ await withChromium(async browser => {
       });
       const questionSearch = new URLSearchParams({ q: practiceItem.id, view: 'archive', part: 'p1',
         focus: 'mistakes', from: 'archive', msub: 'math', mtopic: firstTopic });
+      const unavailable = new URLSearchParams(questionSearch);
+      unavailable.set('q', 'unavailable-archive-question');
+      await page.goto(base + '/?' + unavailable);
+      await page.getByRole('heading', { name: '这道题暂不可用' }).waitFor();
+      await page.getByRole('link', { name: '返回学档' }).click();
+      await page.waitForURL(url => url.pathname === '/archive' && url.searchParams.get('focus') === 'mistakes' &&
+        url.searchParams.get('msub') === 'math' && url.searchParams.get('mtopic') === firstTopic && url.searchParams.get('part') === 'p1');
+      await archive.waitFor();
       await page.goto(base + '/?' + questionSearch);
       await page.getByLabel('本机学档').waitFor();
       await page.getByRole('link', { name: /返回学档$/ }).waitFor();
