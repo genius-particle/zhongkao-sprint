@@ -66,9 +66,16 @@ await withChromium(async browser => {
     }
     await inspect('subjects');
     await link(/^2026/).tap();
-    await dialog.getByText('第 23 题').waitFor();
+    await page.getByRole('heading', { name: '2026 年数学卷', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/solve/2026');
+    const lastQuestion = page.locator('.mp-slots').getByRole('link', { name: /^第 23 题 / });
+    await lastQuestion.waitFor();
+    assert.equal(await lastQuestion.getAttribute('href'), '/solve/2026/23');
+    assert.equal(await dialog.count(), 0);
     await inspect('paper');
     await page.goBack();
+    await page.getByRole('heading', { name: '科目', exact: true }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/subjects');
     for (const [name, count] of [['数学', 6], ['化学', 6], ['物理', 7]]) {
       await link(new RegExp('^' + name)).tap();
       const cards = page.getByRole('region', { name: '领域考点' }).getByRole('button');
