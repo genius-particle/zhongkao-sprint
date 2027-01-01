@@ -26,7 +26,8 @@ function adaptBoardInstructionNodes(nodes: SvgNode[]): SvgNode[] {
 // 触控作用域限制在作图板 SVG 内（CSS touch-action，见 legacy-lesson.css），不影响周围页面滚动缩放。
 // 滑杆改变与画板重试同样复位为新约束的初始笔位并禁交：带步约束（along/radius）随滑杆变化，
 // 旧笔位不再属于当前帧，必须重画；每笔预览携带当前非空 changes，保证新约束作用于解算。
-export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
+export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven, initialDraft }: {
+  initialDraft?: PreviewInput,
   partKey: string, onPreview: (partKey: string, input: PreviewInput) => Promise<PreviewData>,
   frozen: boolean, onDrawGiven: (given: string, ready: boolean) => void,
 }) {
@@ -34,7 +35,7 @@ export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
   const [preview, setPreview] = useState<PreviewData>()
   const [penPos, setPenPos] = useState<Record<string, { x: number, y: number }>>({})
   const [varsBind, setVarsBind] = useState<Record<string, number>>({})
-  const [err, setErr] = useState(false)
+  const [failedPreview, setFailedPreview] = useState<PreviewInput>()
   const active = useRef<{ id: string, pointer: number } | null>(null)
   const seqRef = useRef(0)
   const posRef = useRef(penPos)
@@ -62,7 +63,7 @@ export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
     emit()
   }
 
-  async function loadPreview(changes: Record<string, number> = {}, resetPen = false, key = partKey) {
+  async function loadPreview(changes: Record<string, number> = {}, resetPen = false, key = partKey, pens?: PreviewInput['pens']) {
     const seq = ++seqRef.current
     if (resetPen) {
       // 复位：立即归零可提交口径并乐观清空笔位与按压指针，复位在途期间的新拖动被丢弃，
@@ -76,36 +77,41 @@ export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
       emit()
     }
     try {
-      const p = await onPreview(key, { changes })
+      const p = await onPreview(key, { changes, pens })
       // 过期回包（无论成功失败）都不得清理当前复位状态：仅最新有效的复位能解锁
       if (seq !== seqRef.current || !aliveRef.current) return
       resetPendingRef.current = false
       setPreview(p)
-      setErr(false)
+      setFailedPreview(undefined)
       if (resetPen) {
         const init: Record<string, { x: number, y: number }> = {}
         for (const h of p.penHandles ?? []) init[h.point] = { x: h.x, y: h.y }
+        // 同题切回时重新预览草稿，服务端确认笔位后才允许提交。
+        dirtyRef.current = !!pens && Object.keys(init).length > 0
         applyPen(init)
       }
     } catch {
       if (seq !== seqRef.current || !aliveRef.current) return
       resetPendingRef.current = false
-      setErr(true)
+      setFailedPreview({ changes, pens })
       // 预览失败（滑杆/重试等非复位请求同样适用）：不得保留可交状态，提交口径立即归零
       onDrawGiven('', false)
     }
   }
 
-  const initialize = useEffectEvent((key: string) => loadPreview({}, true, key))
+  const initialize = useEffectEvent((key: string) => {
+    const changes = initialDraft?.changes ?? {}
+    setVarsBind(changes)
+    return loadPreview(changes, true, key, initialDraft?.pens)
+  })
   useEffect(() => {
-    setVarsBind({})
     dirtyRef.current = false
     failedRef.current = false
     resetPendingRef.current = false
     aliveRef.current = true
     void initialize(partKey)
     return () => { seqRef.current++; aliveRef.current = false }
-    // 仅在分问切换时重置笔位与滑杆，并取消在途预览
+    // 仅在分问切换时恢复笔位与滑杆，并取消在途预览
   }, [partKey])
 
   async function moveHandle(id: string, pos: { x: number, y: number }) {
@@ -141,7 +147,7 @@ export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
     // 最后一笔清零 inflight 后必须 emit，否则逆序收尾会永久禁提交。
     if (next && seq === seqRef.current && !failed) {
       setPreview(next)
-      setErr(false)
+      setFailedPreview(undefined)
       if (next.penHandles?.length) {
         const synced = { ...posRef.current }
         for (const h of next.penHandles) synced[h.point] = { x: h.x, y: h.y }
@@ -185,7 +191,7 @@ export function InteractiveBoard({ partKey, onPreview, frozen, onDrawGiven }: {
     void moveHandle(active.current.id, { x: local.x, y: -local.y })
   }
 
-  if (err) return <p role="alert" className="ll-missing">互动画板暂时无法读取。<button type="button" className="ll-btn" onClick={() => void loadPreview(varsBind, true)}>重试画板</button></p>
+  if (failedPreview) return <p role="alert" className="ll-missing">互动画板暂时无法读取。<button type="button" className="ll-btn" onClick={() => void loadPreview(failedPreview.changes, true, partKey, failedPreview.pens)}>重试画板</button></p>
   if (!preview?.hasBoard || !preview.bounds) return null
   const b = preview.bounds
   if (!(b.w > 0 && b.h > 0 && b.unit > 0)) return null

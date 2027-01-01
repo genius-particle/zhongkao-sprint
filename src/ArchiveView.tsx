@@ -1,4 +1,5 @@
-import { subjectNames as names } from './subject'
+import { questionLink } from './routeSearch'
+import { subjectNames as names, subjectId } from './subject'
 import { useRefresh } from './useRefresh'
 import { keyed } from './keyed'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -110,14 +111,13 @@ function PaperLink({ subject, year, number, part, anchor, className, children, f
   filters: ArchiveFilters,
   subject: string, year: number, number: number, part?: string | number, anchor: string, className?: string, children: React.ReactNode,
 }) {
-  if (subject === 'math') {
-    const n = typeof part === 'number' ? part : part !== undefined && /^\d+$/.test(part) ? Number(part) : NaN
-    return <Link className={className} to="/solve/$year/$q" params={{ year: String(year), q: String(number) }}
-      search={{ ...filters, ...(Number.isSafeInteger(n) && n >= 1 ? { part: n } : {}), archiveFrom: anchor }}>{children}</Link>
-  }
-  return <Link className={className} to="/item/$id"
-    params={{ id: ['paper', subject, year, number].join('-') }}
-    search={{ ...filters, ...(part !== undefined && part !== '' ? { part: String(part) } : {}), archiveFrom: anchor }}>{children}</Link>
+  const id = subjectId(subject)
+  if (!id) return null
+  const n = typeof part === 'number' ? part : part !== undefined && /^\d+$/.test(part) ? Number(part) : NaN
+  const focus = id === 'math' ? Number.isSafeInteger(n) && n >= 1 ? n : undefined
+    : part === undefined || part === '' ? undefined : String(part)
+  return <Link className={className} {...questionLink(id, year, number)}
+    search={{ ...filters, part: focus, archiveFrom: anchor }}>{children}</Link>
 }
 
 function paperReadOnlyReason(row: ArchiveMistake) {

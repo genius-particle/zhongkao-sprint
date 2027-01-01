@@ -228,9 +228,11 @@ await withChromium(async browser => {
     await dialog.getByRole('heading', { name: '电流', exact: true }).waitFor();
     assert.equal(await sample.count(), 0);
     await point.tap();
-    await dialog.getByRole('button', { name: '2025 年 ›' }).tap();
+    await dialog.getByRole('link', { name: '2025 年 ›' }).tap();
     await page.reload();
-    await dialog.getByRole('heading', { name: /2025 年物理卷/ }).waitFor();
+    await page.getByRole('heading', { name: /2025 年物理卷/ }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/solve/physics/2025');
+    assert.equal(await dialog.count(), 0);
     await page.goBack();
     await btn('返回电流').tap();
     await btn('返回清单').tap();

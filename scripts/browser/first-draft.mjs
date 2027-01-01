@@ -442,6 +442,27 @@ async function run(browser) {
   assert.equal(await pending.locator(':scope > li').count(), 1);
   await pending.getByRole('button', { name: /去订正 · 巡线车过弯 · 第2问/ }).waitFor();
   await inspect(page, 'mistakes');
+  const topic = 'pt_8a_ch1_006';
+  const anchor = await pending.locator(':scope > li').getAttribute('data-archive-anchor');
+  assert.ok(anchor?.startsWith('skill:' + topic + ':'));
+  await page.getByLabel('筛选错题考点或技能').selectOption(topic);
+  const filtered = url => url.searchParams.get('msub') === 'physics' && url.searchParams.get('mtopic') === topic;
+  const original = url => filtered(url) && url.searchParams.get('focus') === anchor &&
+    url.searchParams.get('q') === 'phys-motion-basic' && url.searchParams.get('part') === 'p2';
+  await page.waitForURL(filtered);
+  await pending.getByRole('button', { name: /去订正 · 巡线车过弯 · 第2问/ }).click();
+  await page.waitForURL(original);
+  await page.getByRole('link', { name: /补练相关考点/ }).click();
+  await page.waitForURL(url => filtered(url) && url.searchParams.get('view') === 'knowledge');
+  await page.reload();
+  await page.getByRole('button', { name: '返回原题' }).click();
+  await page.waitForURL(original);
+  await page.locator('[data-archive-target="true"][data-part="p2"][aria-pressed="true"]').waitFor();
+  await page.getByRole('link', { name: /返回学档/ }).click();
+  await page.waitForURL(url => url.pathname === '/archive' && filtered(url) && url.searchParams.get('focus') === anchor && url.searchParams.get('part') === 'p2');
+  await pending.locator('[data-return-focus="true"]').waitFor();
+  assert.equal(await page.getByLabel('筛选错题科目').inputValue(), 'physics');
+  assert.equal(await page.getByLabel('筛选错题考点或技能').inputValue(), topic);
   await button(page, '题库').click();
   await button(page, '物理').click();
   await page.getByRole('button', { name: /计算平均速度/ }).click();

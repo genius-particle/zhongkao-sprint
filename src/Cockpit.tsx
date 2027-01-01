@@ -2,7 +2,7 @@ import { subjectNames, type Subject } from './subject'
 import { Link, useLocation, useNavigate, useRouter, useSearch } from '@tanstack/react-router'
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Countdown, SkillEntry, type StudyData } from './StudyHome'
-import { ExamDoc, ExamHits, examTest, ReferenceList, YearButtons, type Paper } from './ExamDocs'
+import { ExamHits, examTest, PaperRedirect, ReferenceList, YearButtons, type Paper } from './ExamDocs'
 import { labels, PointState, type Mark, type SaveMark } from './PointState'
 import { cockpitSearch, pointRoute, type Origin, type Panel as Search, type Position, type SkillOrigin } from './cockpitOrigin'
 
@@ -28,7 +28,6 @@ export type CockpitData = {
 declare module '@tanstack/react-router' {
   interface HistoryState {
     cockpitDepth?: number
-    paperList?: boolean
     cockpitPosition?: Position
     paperOrigin?: { year: number, number: number, origin: Origin }
   }
@@ -130,7 +129,7 @@ function PointDetail({ point, info, show, back, data, save, search, position, op
       </section>)}
     <h3>历年卷面</h3>
     <div className="ck-filter">
-      <YearButtons info={info} openDoc={hash => openDoc(hash, view)} origin={origin}/>
+      <YearButtons info={info} origin={origin}/>
     </div>
   </div>
 }
@@ -210,8 +209,8 @@ function Course({ info, hash, back }: { info: CockpitData, hash: string, back: (
   </Drawer>
 }
 
-function StudyDrawer({ info, search, change, close, back, hash, invalid, ...detail }: Omit<DetailProps, 'point' | 'show'> & {
-  change: (s: Search, replace?: boolean) => void, close: () => void, hash: string, invalid: boolean
+function StudyDrawer({ info, search, change, close, back, hash, invalid, panelQuestion, ...detail }: Omit<DetailProps, 'point' | 'show'> & {
+  change: (s: Search, replace?: boolean) => void, close: () => void, hash: string, invalid: boolean, panelQuestion?: number
 }) {
   const { panel, point } = search
   const selected = point && Object.hasOwn(info.points, point) && info.points[point]
@@ -226,12 +225,15 @@ function StudyDrawer({ info, search, change, close, back, hash, invalid, ...deta
   const show = (id: string) => change({ ...search, point: id,
     stack: point ? [...(search.stack ?? []), point].slice(-20) : undefined })
   if (hash.startsWith('course=')) return <Course info={info} hash={hash} back={back}/>
-  if (paper) return <Drawer title={paper.year + ' 年' + subjectNames[info.subject] + '卷'} close={doc ? back : close}>
-    {selected && <button type="button" className="back" onClick={back}>‹ 返回{selected.name}</button>}
-    <ExamDoc key={hash + paper.year} info={info} paper={paper} focus={doc?.[2] ? Number(doc[2]) : undefined}
-      origin={selected ? { ...search, ...detail.position, s: info.subject, point: selected.id } : undefined}
-      openDoc={detail.openDoc}/>
-  </Drawer>
+  if (paper) {
+    // 旧年卷地址只作跳转，返回考点时不能再带回 year 面板。
+    const origin = selected ? { ...search, ...detail.position, s: info.subject, point: selected.id,
+      panel: panel?.startsWith('year-') ? undefined : panel } : undefined
+    const number = doc ? (doc[2] ? Number(doc[2]) : undefined) : panelQuestion
+    const hit = paper.slots.find(q => q.number === number)
+    return <PaperRedirect subject={info.subject} year={paper.year} number={number}
+      origin={origin && (number === undefined || hit?.topics.includes(origin.point)) ? origin : undefined}/>
+  }
   if (hash.startsWith('doc=list-')) {
     const key = new URLSearchParams(hash).get('doc')?.slice(5)
     return <Drawer title="题型清单" close={back}>
@@ -261,8 +263,9 @@ export function Cockpit({ info, first, data, save }: {
   const { subject, domains, blocks, books, progress, skills, papers, points, next } = info
   const { lessons } = data.knowledge
   const { hash, state } = useLocation()
-  const raw = cockpitSearch(useSearch({ from: '/subject/$id' }))
+  const { q: panelQuestion, ...raw } = cockpitSearch(useSearch({ from: '/subject/$id' }))
   const { panel: search, origin, invalid } = pointRoute(raw, hash, subject, points)
+  if (raw.panel?.startsWith('year-')) search.panel = raw.panel
   const navigate = useNavigate({ from: '/subject/$id' })
   const router = useRouter()
   const depth = state.cockpitDepth ?? 0
@@ -286,7 +289,7 @@ export function Cockpit({ info, first, data, save }: {
   const remember = useCallback((pos: Position) => {
     try { sessionStorage.setItem(key, JSON.stringify(pos)) } catch {}
   }, [key])
-  const fromCockpit = Boolean(raw.fromCockpit)
+  const fromCockpit = Boolean(raw.fromCockpit) && !hash.startsWith('doc=past-') && !search.panel?.startsWith('year-')
   const restoreOrigin = useEffectEvent(() => {
     void navigate({ search, hash, replace: true, resetScroll: false, state: { cockpitPosition: position } })
   })
@@ -387,7 +390,7 @@ export function Cockpit({ info, first, data, save }: {
     </section>}
     {papers.length > 0 && <div className="ck-papers">
       <h2>历年卷面</h2>
-      <YearButtons info={info} openDoc={hash => change({}, false, hash.slice(1))}/>
+      <YearButtons info={info}/>
     </div>}
     {!!tracks.length && <details className="ck-skills" ref={evidence}>
       <summary>学习证据与下一步 · 已掌握 {skills.mastered}/{skills.total} 项</summary>
@@ -402,9 +405,8 @@ export function Cockpit({ info, first, data, save }: {
       </ul>
     </details>}
     {(search.panel || search.point || invalid || /^(course|doc)=/.test(hash)) &&
-      <StudyDrawer info={info} search={search} change={change} close={close} back={back}
+      <StudyDrawer info={info} search={search} panelQuestion={panelQuestion} change={change} close={close} back={back}
         hash={hash} invalid={invalid} data={data} save={save} position={position} remember={remember}
-        openDoc={(nextHash, view) => search.panel?.startsWith('year-') ? change({}, true, nextHash.slice(1))
-          : change(search, hash.startsWith('doc=past-'), nextHash.slice(1), view ?? position)}/>}
+        openDoc={(nextHash, view) => change(search, false, nextHash.slice(1), view ?? position)}/>}
   </div>
 }

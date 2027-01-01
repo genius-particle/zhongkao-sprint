@@ -1,3 +1,4 @@
+import { yearLink } from './routeSearch'
 import { subjectNames, type Subject } from './subject'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
@@ -63,7 +64,7 @@ export function Bank({ data, focus, onFocus, onOpen, onReturn, onLab, busy }: Pr
     </nav>
     {mathPapers.length > 0 && <div className="bank-years">
       <b>数学年卷 · 逐题练习</b>
-      {mathPapers.map(({ year, count }) => <Link key={year} to="/solve/$year" params={{ year: String(year) }}>
+      {mathPapers.map(({ year, count }) => <Link key={year} {...yearLink('math', year)}>
         {year} 年 · {count} 题 ›</Link>)}
     </div>}
     <div className="bank-columns">

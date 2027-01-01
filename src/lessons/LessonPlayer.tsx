@@ -1,13 +1,13 @@
 import { subjectNames } from '../subject'
 import { keyed } from '../keyed'
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Formula } from '../Formula'
 import { AuthAssetImg, FigureBlock } from './LessonMedia'
 import { InteractiveBoard } from './InteractiveBoard'
 import { StepBoard } from './StepBoard'
 import { hasSuggestion } from './suggestion'
 import { wiringGiven, WiringBoard } from './WiringBoard'
-import type { WiringDraft, PartView, Group, PartState, LessonView, LessonPlayerActions } from './types'
+import type { PreviewInput, WiringDraft, PartView, Group, PartState, LessonView, LessonPlayerActions } from './types'
 
 const SUBJECT_NAME: Record<string, string> = subjectNames
 const MODE_NAME: Record<PartView['mode'], string> = {
@@ -98,15 +98,31 @@ function ManualResponse({ part, state, text, setText, busy, onSubmit, onHelp, sh
   </form>
 }
 
+type InputDraft = { draft: string, picked: string, editing: boolean }
+
+// 在同一单题页查看样例时仅保留未提交的输入和定位，不缓存题面、答案或解锁状态。
+export type LessonDraft = {
+  scope: string, resumed: string, groups: Record<string, string>,
+  inputs: Map<string, InputDraft>, drawings: Map<string, PreviewInput>,
+  manual: Record<string, string>, wires: Record<string, WiringDraft>,
+}
+
 type PlayerProps = {
+  savedDraft?: LessonDraft, onDraftConsumed?: () => void,
+  selected?: string
   view: LessonView, busy: boolean, notice: string, actions: LessonPlayerActions,
-  onShowSample?: () => void, allowSample?: boolean, score?: string | null, userId?: string,
+  onShowSample?: (draft: LessonDraft) => void, allowSample?: boolean, score?: string | null, userId?: string,
 }
 
 export function LessonPlayer(props: PlayerProps) {
   const { view, userId } = props
   const scope = JSON.stringify([userId, view.id, view.progressKey || view.sourceSha256, view.revision])
-  return <PlayerSession key={scope} {...props}/>
+  const { savedDraft, onDraftConsumed } = props
+  useEffect(() => {
+    if (savedDraft) onDraftConsumed?.()
+  }, [savedDraft, onDraftConsumed])
+  return <PlayerSession key={scope} {...props} scope={scope}
+    savedDraft={savedDraft?.scope === scope ? savedDraft : undefined}/>
 }
 
 // 题干区尚未就绪的题图数量：请求在途的加载占位，或 blob 已就绪但 img 尚未解码完成的图。
@@ -119,28 +135,30 @@ function pendingStemMedia(stem: HTMLElement | null): number {
   return pending
 }
 
-function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample = true, score, userId }: PlayerProps) {
-  const [partKey, setPartKey] = useState(() =>
-    view.position && view.parts.some(p => p.id === view.position!.partKey) ? view.position.partKey : view.parts[0]?.id ?? '')
-  const [viewStep, setViewStep] = useState(() => {
-    const key = view.position?.partKey ?? view.parts[0]?.id ?? ''
-    return view.positions?.[key]?.step ?? view.position?.step ?? 0
-  })
+function PlayerSession({ scope, savedDraft, selected, view, busy, notice, actions, onShowSample, allowSample = true, score, userId }: PlayerProps & { scope: string }) {
+  // 未指定分问的历史项记住这次入题时的断点，后续求助回包不能改写它。
+  const [resumed] = useState(() => savedDraft?.resumed ?? view.parts.find(p => p.id === view.position?.partKey)?.id ?? view.parts[0]?.id ?? '')
+  const [partKey, setPartKey] = useState(selected ?? resumed)
+  const [viewStep, setViewStep] = useState(() =>
+    view.positions?.[partKey]?.step ?? (view.position?.partKey === partKey ? view.position.step : 0))
+  const drawings = useRef(savedDraft?.drawings ?? new Map<string, PreviewInput>())
+  const drafts = useRef(savedDraft?.inputs ?? new Map<string, InputDraft>())
+  const input = savedDraft?.inputs.get(partKey)
   const [showExplain, setShowExplain] = useState(false)
   const [showReference, setShowReference] = useState(false)
-  const [draft, setDraft] = useState('')
-  const [manualDrafts, setManualDrafts] = useState<Record<string, string>>({})
-  const [wireDrafts, setWireDrafts] = useState<Record<string, WiringDraft>>({})
+  const [draft, setDraft] = useState(input?.draft ?? '')
+  const [manualDrafts, setManualDrafts] = useState<Record<string, string>>(savedDraft?.manual ?? {})
+  const [wireDrafts, setWireDrafts] = useState<Record<string, WiringDraft>>(savedDraft?.wires ?? {})
   const selection = useRef(0)
   const groupId = useId()
   const tabId = (group: Group) => groupId + '-' + encodeURIComponent(group.main)
-  const [picked, setPicked] = useState('')
+  const [picked, setPicked] = useState(input?.picked ?? '')
   const [drawGiven, setDrawGiven] = useState('')
   const [drawReady, setDrawReady] = useState(false)
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState(input?.editing ?? false)
   const localSteps = useRef<Record<string, number>>(
     Object.fromEntries(Object.entries(view.positions ?? {}).map(([k, v]) => [k, v.step])))
-  const groupMemory = useRef<Record<string, string>>({})
+  const groupMemory = useRef<Record<string, string>>(savedDraft?.groups ?? {})
   const examRef = useRef<HTMLDivElement>(null)
   const practiceRef = useRef<HTMLHeadingElement>(null)
   const stemRef = useRef<HTMLDivElement>(null)
@@ -222,6 +240,10 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     return stop
   }, [partKey])
 
+  // 同一题浏览器前进、后退只改当前分问。服务端回包更新断点时不抢走当前选择。
+  const restoreSelection = useEffectEvent((key?: string) => switchTo(key ?? resumed, false))
+  useLayoutEffect(() => { restoreSelection(selected) }, [selected])
+
   if (!cur) return <section className="ll-root" role="status">本题没有可展示的原解析分问。</section>
 
   const wireDraft: WiringDraft = (!solvedView && Object.hasOwn(wireDrafts, cur.id) && wireDrafts[cur.id]) ||
@@ -258,7 +280,14 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
   const shortCasesOptions = cur.mode === 'choice' && (cur.options?.length ?? 0) === 4 && !hasFigureOptions
     && (cur.options ?? []).every(o => isStandaloneShortCases(o.text))
 
-  function switchTo(nextKey: string) {
+  function openSample() {
+    const inputs = new Map(drafts.current)
+    inputs.set(partKey, { draft, picked, editing })
+    onShowSample?.({ scope, resumed, inputs, drawings: new Map(drawings.current),
+      manual: manualDrafts, wires: wireDrafts, groups: { ...groupMemory.current } })
+  }
+
+  function switchTo(nextKey: string, updateUrl = true) {
     if (nextKey === partKey) return
     // 题干图还没就绪时切问：记下目标主问标签此刻的视口位置，图加载挤动布局后若把
     // 刚选的主问或子项挤出视窗，再按这个位置校正。测量在点击任务内同步完成，不受
@@ -276,10 +305,12 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     setShowExplain(false)
     setShowReference(false)
     setViewStep(localSteps.current[nextKey] ?? view.positions[nextKey]?.step ?? 0)
-    setDraft(''); setPicked('')
+    drafts.current.set(partKey, { draft, picked, editing })
+    const saved = drafts.current.get(nextKey)
+    setDraft(saved?.draft ?? ''); setPicked(saved?.picked ?? '')
     setDrawGiven(''); setDrawReady(false)
-    setEditing(false)
-    actions.onSwitchPart(nextKey)
+    setEditing(saved?.editing ?? false)
+    if (updateUrl) actions.onSwitchPart(nextKey)
     // 期间用户已滚动（含点看题干）或本组件已卸载时，不再回写切换前的滚动位置。
     requestAnimationFrame(() => {
       if (unmounted.current || Math.abs(window.scrollY - y) > 0.5) return
@@ -313,6 +344,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
     const selected = selection.current
     const res = await actions.onSubmit(cur.id, givenNow)
     if (!res || res.notice || res.state[cur.id]?.lastGiven !== givenNow) return
+    if (cur.mode === 'draw' && res.state[cur.id]?.lastResult === 'ok') drawings.current.delete(cur.id)
     if (cur.wiring && res.state[cur.id].lastResult === 'ok') {
       setWireDrafts(current => {
         if (current[cur.id] !== wireDraft) return current
@@ -401,7 +433,7 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
 
     <div className="ll-source-actions">
       <button type="button" className="ll-btn" onClick={() => (examRef.current ?? stemRef.current)?.scrollIntoView({ block: 'start' })}>{exam ? '看原题' : '看题干'}</button>
-      {allowSample && <button type="button" className="ll-btn" onClick={() => onShowSample?.()}>查看自编样例（单独入口）</button>}
+      {allowSample && <button type="button" className="ll-btn" disabled={busy} onClick={openSample}>查看自编样例（单独入口）</button>}
     </div>
 
     <div className="ll-stem" ref={stemRef}>
@@ -515,7 +547,11 @@ function PlayerSession({ view, busy, notice, actions, onShowSample, allowSample 
               ? '只填数字和小数点，不写单位或算式。整数前和小数末尾可以补零。'
               : '只填表达式。√ 后紧接正整数，平方可写 ² 或 ^2。'}</small>}
         </label>}
-        {cur.mode === 'draw' && <InteractiveBoard key={cur.id} partKey={cur.id} onPreview={actions.onPreview}
+        {cur.mode === 'draw' && <InteractiveBoard key={cur.id} partKey={cur.id}
+          initialDraft={drawings.current.get(cur.id)} onPreview={(key, input) => {
+            drawings.current.set(key, input)
+            return actions.onPreview(key, input)
+          }}
           frozen={false} onDrawGiven={(json, ready) => { setDrawGiven(json); setDrawReady(ready) }}/>}
         {curState?.lastResult === 'wrong' && <p className="ll-wrong-note" role="status">
           {hasSteps ? '还没答对，可先重试，也可看本问关键讲解（求助不计独立掌握）。'

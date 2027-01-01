@@ -2,7 +2,7 @@ import { subjectNames, type Subject } from './subject'
 import { useRefresh } from './useRefresh'
 import { Link } from '@tanstack/react-router'
 import { PaperDestination } from './ExamDocs'
-import type { PaperTarget } from './routeSearch'
+import { yearLink, type PaperTarget } from './routeSearch'
 import { PaperReader } from './PaperPractice'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SaveMark } from './PointState'
@@ -33,8 +33,7 @@ export function Subjects({ data }: { data: StudyData }) {
     {math && math.papers.length > 0 && <>
       <h2>数学历年卷面 <small>按年份查看题号与分值</small></h2>
       <div className="topic-list">
-        {math.papers.map(({ year, count }) => <Link key={year} to="/subject/$id" params={{ id: 'math' }}
-          search={{ panel: 'year-' + year }}>
+        {math.papers.map(({ year, count }) => <Link key={year} {...yearLink('math', year)}>
           <b>{year} 年</b><span>{count} 道题 · 查看卷面 ›</span>
         </Link>)}
       </div>
