@@ -6,11 +6,7 @@ import { gunzipSync } from 'node:zlib'
 
 export const examDir = 'papers/originals/'
 export const examArchive = 'liaoning-2024-2026.json.gz'
-export const examFiles = Object.freeze([
-  ...['math', 'physics', 'chemistry'].flatMap(subject => [2024, 2025, 2026].map(year => subject + '-' + year + '.pdf')),
-  examArchive,
-])
-const indexDigest = '2b8d9d16c01c611580cd2f72068ff2801d2d1a9de72493390ebc0760839eb407'
+const indexDigest = '75029ad874048afd5eb99d82461e99cf8da52bafbe6724ba755397af40990f43'
 const contentDigest = 'eb2fc546a495e6b18911ff1a42d5ebd9a8b314b6cfbf73111676f8253a648ee4'
 const contentBytes = 69770383
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -27,14 +23,14 @@ export function examIndex(root) {
   const bytes = read(root, 'index.json')
   if (!isUtf8(bytes) || hash(bytes.toString().replaceAll('\r\n', '\n')) !== indexDigest) throw Error('真题附件索引摘要不匹配')
   const { files } = JSON.parse(bytes)
-  if (Object.keys(files).length !== examFiles.length || !examFiles.every(name => Object.hasOwn(files, name))) {
+  if (Object.keys(files).length !== 1 || !Object.hasOwn(files, examArchive)) {
     throw Error('真题附件索引不完整')
   }
   return files
 }
 
 export function readExamFile(root, name, index = examIndex(root)) {
-  if (!examFiles.includes(name)) throw Error('未登记的真题附件')
+  if (name !== examArchive) throw Error('未登记的真题附件')
   const bytes = read(root, name)
   if (hash(bytes) !== index[name]) throw Error(name + ' 附件摘要不匹配')
   return bytes
