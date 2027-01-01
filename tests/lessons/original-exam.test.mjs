@@ -5,6 +5,9 @@ import registered from '../../shared/lessons/exam-bindings.json' with { type: 'j
 import contents from '../../catalog/contents.json' with { type: 'json' };
 import { part, png, sha256 } from '../../scripts/browser/synthetic-lessons.mjs';
 import { validateExamPack } from '../../scripts/import-exams.mjs';
+import { examText } from '../../scripts/lib/exam-pack.mjs';
+import { repoRoot } from '../../scripts/paths.mjs';
+import { createLessonRuntime } from '../../shared/lessons/lesson-runtime.mjs';
 import { paperHashes } from '../../shared/lessons/original-exam.mjs';
 import { createStagedLessonStore, LESSON_STAGE_SCHEMA } from '../../shared/lessons/staged-lessons.mjs';
 import { createPractice } from '../../shared/runtime/practice.mjs';
@@ -154,6 +157,109 @@ test('原卷与补图分别计数，锁定态仅发必要图片元数据，按�
     assert.equal(res.headers.get('content-type'), 'image/png');
     assert.equal(sha256(Buffer.from(await res.arrayBuffer())), entry.originalExam.images[i].sha256);
   }
+});
+
+test('物理 2026 第 21 题逐问提示条件差异，保存作答和解析进度但不计独立做对', () => {
+  const lessons = createStagedLessonStore(JSON.parse(examText(repoRoot)));
+  const store = new Map();
+  const reopen = () => createLessonRuntime({ lessons, store });
+  const runtime = reopen();
+  const { id } = runtime.slotSummary('physics/2026/21');
+  const first = runtime.viewFor('student', id);
+  assert.equal(first.originalExam.images.length, 2);
+  assert.equal(first.stem.figures.length, 3);
+  assert.ok(first.source.exam);
+  assert.doesNotMatch(JSON.stringify(first), /1267|12\.67|referenceAnswer|"steps"/);
+  const notices = first.parts.map(p => p.disputedCondition);
+  assert.match(notices[0], /木板.*电路/);
+  assert.match(notices[1], /改正后的电路/);
+  assert.match(notices[2], /原图.*999\.9 Ω.*本练习.*9999\.9 Ω.*无法.*读数.*配套解析的参考读数判分/);
+  assert.match(notices[3], /S 和 S₁.*热敏电阻.*电阻箱不参与.*10 ℃.*指针.*不用.*趋势/);
+  assert.match(notices[4], /趋势.*不代入/);
+  assert.match(notices[5], /假定.*趋势/);
+
+  const wrong = runtime.submit('reader', id, { partKey: 'p3', given: '999.9' }).view;
+  assert.equal(wrong.state.p3.lastResult, 'wrong');
+  assert.equal(wrong.parts[2].referenceAnswer, undefined);
+  runtime.savePosition('reader', id, { partKey: 'p4', step: 0 });
+  const back = runtime.savePosition('reader', id, { partKey: 'p3', step: 0 });
+  assert.equal(back.view.parts[2].disputedCondition, notices[2]);
+  assert.equal(back.view.state.p3.lastGiven, '999.9');
+
+  const answers = [JSON.stringify({ P1: [-60, 40] }), '左', '1267', '大', '20', '大'];
+  for (const [index, given] of answers.entries()) {
+    const partKey = first.parts[index].id;
+    const { view } = runtime.submit('student', id, { partKey, given, independentOk: true });
+    assert.equal(view.state[partKey].solved, true);
+    assert.equal(view.state[partKey].independentOk, false);
+    assert.equal(view.state[partKey].history[0].assisted, false);
+    assert.ok(view.parts[index].steps.length);
+  }
+  const saved = store.get('lessonRuntime/student').records[id + '@' + first.progressKey];
+  assert.equal(saved.parts.p3.independentOk, false);
+  saved.parts.p3.independentOk = true; // 模拟修订前已独立答对的记录
+  runtime.savePosition('student', id, { partKey: 'p3', step: 1 });
+  const restored = reopen().viewFor('student', id);
+  assert.deepEqual(restored.parts.map(p => p.disputedCondition), notices);
+  assert.equal(restored.position.partKey, 'p3');
+  assert.equal(restored.position.step, 1);
+  assert.equal(restored.doneCount, 6);
+  assert.equal(restored.state.p3.independentOk, false);
+  assert.equal(restored.state.p3.history[0].given, '1267');
+  assert.match(restored.parts[2].referenceAnswer, /1267/);
+  const help = runtime.help('viewer', id, { partKey: 'p3', mode: 'all' }).view;
+  assert.ok(help.parts[2].steps.length);
+  assert.equal(help.state.p3.attempts, 0);
+  assert.equal(help.parts[3].steps, undefined);
+
+  const ordinary = runtime.slotSummary('physics/2026/1').id;
+  runtime.submit('student', ordinary, { partKey: 'p1', given: 'C' });
+  const other = reopen().viewFor('student', ordinary);
+  assert.equal(other.parts[0].disputedCondition, undefined);
+  assert.equal(other.state.p1.independentOk, true);
+  assert.equal(other.doneCount, 1);
+});
+
+test('物理 2026 第 21 题移除可选 history 后沿用原学档和待核条件，另行登记的修订件不继承', () => {
+  const manifest = JSON.parse(examText(repoRoot));
+  const entry = manifest.entries.find(e => e.slot === 'physics/2026/21');
+  const { id, history } = entry;
+  const item = JSON.parse(entry.raw);
+  const assets = Object.fromEntries([...entry.originalExam.images, ...item.stem.figures]
+    .map(({ src }) => [src, manifest.assets[src]]));
+  const subset = { schema: manifest.schema, entries: [entry], assets };
+  const store = new Map();
+  const load = bindings => createLessonRuntime({ lessons: createStagedLessonStore(subset, bindings), store });
+  const input = { partKey: 'p3', given: '1267' };
+  const initial = load().submit('old', id, input).view;
+  const key = id + '@' + initial.progressKey;
+  store.get('lessonRuntime/old').records[key].parts.p3.independentOk = true;
+
+  delete entry.history;
+  const runtime = load();
+  const restored = runtime.viewFor('old', id);
+  assert.equal(restored.progressKey, initial.progressKey);
+  assert.deepEqual(restored.parts.map(p => p.disputedCondition), initial.parts.map(p => p.disputedCondition));
+  assert.equal(restored.state.p3.independentOk, false);
+  assert.equal(restored.state.p3.history[0].given, input.given);
+  for (const user of ['old', 'new', 'new']) {
+    const { view } = runtime.submit(user, id, input);
+    assert.equal(view.state.p3.lastResult, 'ok');
+    assert.equal(view.state.p3.independentOk, false);
+    assert.equal(view.completionEventCount, 1);
+    assert.equal(view.parts[2].disputedCondition, initial.parts[2].disputedCondition);
+  }
+  assert.equal(store.get('lessonRuntime/new').records[key].parts.p3.independentOk, false);
+
+  entry.history = history;
+  item.title += '（合成修订）';
+  entry.raw = JSON.stringify(item);
+  entry.sha256 = sha256(entry.raw);
+  entry.attribution.sha256 = entry.sha256;
+  const revised = load(syntheticBindings(subset)).viewFor('old', id);
+  assert.notEqual(revised.progressKey, initial.progressKey);
+  assert.ok(revised.parts.every(p => p.disputedCondition === undefined));
+  assert.equal(revised.state.p3.attempts, 0);
 });
 
 test('课片原文、图片和图注参与版本隔离，移除题面后恢复普通契约', () => {

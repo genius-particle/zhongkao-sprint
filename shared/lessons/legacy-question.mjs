@@ -38,6 +38,16 @@ export function publicSource(source = {}, attributionAuthor) {
   return out;
 }
 
+// 原卷绑定已校验题位、题件和裁图。提示随分问返回，不改原件和学档键。
+const thermistorConditions = {
+  p1: '原图第（1）问混入了木板和测力传感器实验。本练习按配套作图板做电路纠错，假定只有一处接线错误。',
+  p2: '原图第（1）问混入木板实验，接线说明不完整。本问按配套练习中改正后的电路，判断闭合开关前滑片的位置。',
+  p3: '原图电阻箱量程为 0～999.9 Ω，本练习设为 0～9999.9 Ω。图（c）倍率重复，旋钮数字不清，无法从图中唯一读数。本问按配套解析的参考读数判分，可直接查看解析。',
+  p4: '按题干，只闭合 S 和 S₁ 时接入的是热敏电阻，电阻箱不参与测量。本问根据 10 ℃ 时移动滑片前后指针的表现判断，不用图（c）的争议读数或表中温度变化趋势。',
+  p5: '配套解析采用的 10 ℃ 读数与题干所述变化趋势不符。本问按图（d）、表中已给数据和题干所述趋势判断，不代入前面的电阻箱读数。',
+  p6: '配套解析采用的 10 ℃ 读数与题干所述变化趋势不符。本问假定温度降低时仍遵循表中已给数据的变化趋势，按图（d）分析。',
+};
+
 function unitModeOf(unit) {
   if (!isAnswerableUnit(unit)) return 'explain-only';
   if (isManualReview(answerSpecOf(unit))) return 'manual-review';
@@ -64,6 +74,7 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
   });
   figures.push(...r.supplementalFigures.map(fig => ({ ...fig })));
   const units = unitsOf(r.item);
+  const disputed = r.matchesPublicBinding && r.slot === 'physics/2026/21';
   const unitDisplay = new Map(groupUnits(units).flatMap(g => g.items.map(it => [it.partKey, it])));
   const parts = units.map(u => {
     const model = effectiveModel(r.item, u);
@@ -89,6 +100,7 @@ export function clientQuestion(r, assetRefsByKey, { unlocked = [], stepLimits = 
     if (allowed > 0) view.steps = steps.slice(0, allowed).map((s, index) => ({ index, id: s.id, say: s.say }));
     if (reveal.has(u.key) && view.hasReferenceAnswer) view.referenceAnswer = ans.text;
     if (r.condByPart.has(u.key)) view.extraConditions = [...r.condByPart.get(u.key)];
+    if (disputed) view.disputedCondition = thermistorConditions[u.key];
     return view;
   });
   return {

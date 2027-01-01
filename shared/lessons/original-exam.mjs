@@ -94,7 +94,11 @@ export function originalExamIndex({ originals, assets, assetsByRef, sha256Hex, f
       const digest = sha256Hex([slot, rawSha256, ...exam.images.map(image => image.sha256)].join('|'));
       const expected = digest.match(/.{8}/g).join('-');
       if (!bindings || !Object.hasOwn(bindings, slot) || bindings[slot] !== expected) fail();
-      return { originalExam: { images }, score: row.score, progressKey: sha256Hex(progressKey + '|originalExam|' + JSON.stringify(binding)) };
+      return {
+        originalExam: { images }, score: row.score,
+        matchesPublicBinding: approvedBindings[slot] === expected,
+        progressKey: sha256Hex(progressKey + '|originalExam|' + JSON.stringify(binding)),
+      };
     },
     finish(lessons, slotIndex) {
       if (pending.size) fail();
