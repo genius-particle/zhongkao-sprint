@@ -170,6 +170,14 @@ pnpm budget:check
 
 改动路由、交互、布局、学档或离线行为后，按[双宿主验收步骤](.agents/skills/dual-host-check/SKILL.md)在本地逐项完成浏览器回归。横屏与 Worker 回放可用 `pnpm browser:landscape`，它和 `pnpm first-draft:check` 运行同一脚本，均可追加宿主端口。
 
+### 公开包触屏冒烟
+
+在独占的干净测试树安装冻结依赖和配套浏览器（`pnpm exec playwright-core install chromium`），保持 `SPRINT_EMPTY_EXAMS` 未设置，依次运行 `pnpm build` 和 `pnpm browser:public`。GitHub Actions 在构建及预算检查后执行同一冒烟，不部署。完整回归与合成专项仍在本地执行。
+
+命令复用默认构建，在回环地址依次启动 Node 和 Worker，使用临时 SQLite、Worker 状态与独立触屏浏览器身份。已有学档、课片或凭据时拒绝启动。每端核对 2024 至 2026 年九卷的 183 个真题链接（数学 69、物理 72、化学 42），三科各点开一题，检查原卷裁图解码、第二分问深链、刷新和返回卷面定位。仅这三题进入详情。
+
+自动回归的 JSON 行区分监听、健康检查、子进程和清理。失败保留固定类别、耗时（`elapsedMs`）与可用的进程退出码，不打印异常正文、页面内容或请求参数。重试通过仍保留首败。
+
 ### 内置辽宁三科真题
 
 GitHub 仓库在 `papers/originals/` 公开分发 辽宁 2024 至 2026 年数学、物理、化学真题包 `liaoning-2024-2026.json.gz`。包内含 183 份原解析、103 张配图及 228 张原题裁图。保留原作者及来源平台署名，详见[真题附件独立许可说明](CONTENT-LICENSE.md#真题附件独立许可说明)。检出后按上文构建即可使用，无需另装材料。Node 启动时解压，Worker 构建时将清单嵌入服务端模块。浏览器只按题请求已开放内容。附件在仓库中公开，界面解锁规则服务于练习流程。

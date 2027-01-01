@@ -34,3 +34,5 @@ jobs:
       - run: npx --yes pnpm@10.34.5 build
       - run: git diff --exit-code -- src/routeTree.gen.ts
       - run: npx --yes pnpm@10.34.5 budget:check
+      - run: npx --yes pnpm@10.34.5 exec playwright-core install --with-deps chromium
+      - run: npx --yes pnpm@10.34.5 browser:public

@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { repoPath } from '../../scripts/paths.mjs'
 import { launch, options, runSuite, scenarios } from '../../scripts/browser/full.mjs'
+import { papers, runPublic } from '../../scripts/browser/public-smoke.mjs'
 import { checkHttp } from '../../scripts/browser/http-check.mjs'
 import { routes } from '../../scripts/browser/routes-check.mjs'
 import { checkBundle, rehearse, runFixtures } from '../../scripts/browser/fixtures.mjs'
@@ -13,7 +14,7 @@ import { checkLesson } from '../../scripts/browser/fixture-check.mjs'
 import { createStagedLessonStore } from '../../shared/lessons/staged-lessons.mjs'
 import { browserStage, sha256 } from '../../scripts/browser/synthetic-lessons.mjs'
 import {
-  checkHealth, checkRoot, ownFile, requireEmpty, retryBusy, stopHost, withCleanup,
+  checkHealth, checkRoot, diagnosticHost, ownFile, requireEmpty, retryBusy, stopHost, withCleanup, withHost,
 } from '../../scripts/browser/managed-hosts.mjs'
 import { checkPosition, bounded } from '../../scripts/browser/position-check.mjs'
 import { publish } from '../../catalog/catalog.mjs'
@@ -23,6 +24,159 @@ import { assemblePractice } from '../../shared/runtime/practice.mjs'
 import { graphFor } from '../../shared/runtime/bank-graphs.mjs'
 
 const pair = ['--node-port', '4317', '--worker-port', '4328']
+
+test('公开包两端使用隔离宿主，三科九卷共 183 个不同链接，每科抽查一题', async () => {
+  assert.equal(new Set(papers.map(p => p.path)).size, 9)
+  assert.equal(new Set(papers.flatMap(p => p.links)).size, 183)
+  assert.deepEqual(papers.filter(p => p.sample).map(p => p.links[p.sample.number - 1]), [
+    '/solve/2024/1', '/item/paper-physics-2026-20', '/item/paper-chemistry-2024-11',
+  ])
+  const events = []
+  const rows = []
+  const ok = await runPublic(row => rows.push(row), {
+    isolate: async run => { events.push('隔离'); await run(); events.push('清理') },
+    hostRunner: async (host, run, _, empty) => {
+      assert.equal(empty, false)
+      events.push(host)
+      await run(host === 'Node' ? 4317 : 4328)
+    },
+    launch: run => run({}),
+    check: async (_, origin) => events.push(origin),
+  })
+  assert(ok)
+  assert.deepEqual(events, ['隔离', 'Node', 'http://127.0.0.1:4317', 'Worker', 'http://127.0.0.1:4328', '清理'])
+  assert.deepEqual(rows.map(r => r.links), [183, 183])
+})
+
+test('监听超时、健康检查解析失败与关闭失败分别保留，日志无响应与地址', async t => {
+  const rows = []
+  t.mock.method(globalThis, 'fetch', async () => new Response('不可披露'))
+  const ok = await runSuite(options([]), row => rows.push(row), assert.fail,
+    (host, run, phase, empty, deps) => withHost(host, run, phase, empty, {
+      ...deps, timeout: 5, allocate: () => 4317,
+      start: () => {
+        const child = Object.assign(new EventEmitter(), {
+          stdin: new EventEmitter(), stdout: new EventEmitter(), exitCode: null, signalCode: null,
+        })
+        child.stdin.end = () => child.emit('close', 3)
+        if (host === 'Worker') queueMicrotask(() => child.stdout.emit('data', 'http://127.0.0.1:4317/?不可披露'))
+        return child
+      },
+    }))
+  assert(!ok)
+  assert.deepEqual(rows.filter(r => r.status === '失败').map(r => [r.host, r.stage, r.kind]), [
+    ['Node', '等待监听', '超时'], ['Node', '关闭宿主', '异常退出'],
+    ['Worker', '健康检查/解析', '解析'], ['Worker', '关闭宿主', '异常退出'],
+  ])
+  assert.deepEqual(rows.filter(r => r.stage === '关闭宿主').map(r => r.exitCode), [3, 3])
+  assert(rows.every(r => Number.isInteger(r.elapsedMs) && r.elapsedMs >= 0))
+  assert.doesNotMatch(JSON.stringify(rows), /不可披露|127\.0\.0\.1/)
+})
+
+function simulatedHost(onStart) {
+  return (host, run, phase, empty, deps) => withHost(host, run, phase, empty, {
+    ...deps, allocate: () => 4317,
+    start() {
+      const child = Object.assign(new EventEmitter(), {
+        stdin: new EventEmitter(), stdout: new EventEmitter(), exitCode: null, signalCode: null,
+      })
+      const exit = code => {
+        child.exitCode = code
+        child.emit('exit', code)
+        child.emit('close', code)
+      }
+      child.stdin.end = () => exit(0)
+      queueMicrotask(() => onStart(exit, () => child.stdout.emit('data', 'http://127.0.0.1:4317/?不可披露')))
+      return child
+    },
+  })
+}
+
+test('仅公开包 Worker 冷启动允许健康检查等待 120 秒，各场景只请求一次', async t => {
+  const timeout = t.mock.method(AbortSignal, 'timeout', () => new AbortController().signal)
+  const probe = t.mock.method(globalThis, 'fetch', async () => Response.json({ status: 'ok' }))
+  const runner = simulatedHost((_, listen) => listen())
+  for (const [host, scenario, empty, budget] of [
+    ['Worker', 'public', false, 120000], ['Node', 'public', false, 15000],
+    ['Worker', 'full', true, 15000], ['Worker', 'fixtures', false, 15000],
+  ]) {
+    const before = probe.mock.callCount()
+    assert(await diagnosticHost(host, scenario, async () => {}, () => {}, empty, runner))
+    assert.equal(probe.mock.callCount(), before + 1)
+    assert.equal(probe.mock.calls[before].arguments[0], 'http://127.0.0.1:4317/health')
+    assert.deepEqual(timeout.mock.calls[before].arguments, [budget])
+    assert.equal(probe.mock.calls[before].arguments[1].signal, timeout.mock.calls[before].result)
+  }
+})
+
+test('监听后异常退出保留退出码与并发故障，正常关闭不报错', async t => {
+  for (const during of ['健康检查', '运行', '正常关闭']) {
+    const rows = []
+    let exit
+    const probe = t.mock.method(globalThis, 'fetch', async () => {
+      if (during === '健康检查') {
+        exit(7)
+        throw Object.assign(Error('不可披露'), { code: 'ECONNRESET' })
+      }
+      return Response.json({ status: 'ok' })
+    })
+    const ok = await diagnosticHost('Node', 'public', async () => {
+      if (during === '运行') exit(7)
+    }, row => rows.push(row), false, simulatedHost((stop, listen) => { exit = stop; listen() }))
+    probe.mock.restore()
+    assert.equal(ok, during === '正常关闭')
+    const failures = rows.filter(r => r.status === '失败')
+    assert.deepEqual(failures.filter(r => r.kind === '异常退出').map(r => r.exitCode), ok ? [] : [7])
+    assert.equal(failures.length, during === '健康检查' ? 2 : ok ? 0 : 1)
+    if (during === '健康检查') assert(failures.some(r => r.stage === '健康检查' && r.kind === '连接'))
+    assert.doesNotMatch(JSON.stringify(rows), /不可披露|127\.0\.0\.1/)
+  }
+})
+
+test('合成专项在监听前退出保留一次整数退出码，恢复成功不覆盖失败', async () => {
+  const rows = []
+  const ok = await runFixtures(row => rows.push(row), {
+    isolate: run => run(), mount: (_, run) => run(), compile: () => {}, check: async () => {},
+    hostRunner: (host, run, phase, empty, deps) => empty ? run(4317) :
+      simulatedHost(exit => exit(7))(host, run, phase, empty, deps),
+  })
+  assert(!ok)
+  assert.deepEqual(rows.filter(r => r.status === '失败').map(r => [r.host, r.stage, r.kind, r.exitCode]),
+    [['Node', 'mount/等待监听', '异常退出', 7]])
+})
+
+test('收尾发现已退出的宿主时核对关闭码', async () => {
+  await assert.rejects(stopHost({ exitCode: 7 }, Promise.resolve(7)), { exitCode: 7 })
+  assert.equal(await stopHost({ exitCode: 0 }, Promise.resolve(0)), 0)
+})
+
+test('首稿异常退出与清理失败分别记录，子进程错误和未知消息不透传', async () => {
+  const rows = []
+  const ok = await runSuite(options(pair), row => rows.push(row), async (name, port, invite, notify, deps) => {
+    if (name !== 'first') return true
+    return launch(name, port, invite, notify, {
+      ...deps,
+      evidence: () => ({ path: '不可披露', remove: () => { throw Error('不可披露') } }),
+      start: () => {
+        const child = new EventEmitter()
+        queueMicrotask(() => {
+          child.emit('message', { stage: '全库' })
+          child.emit('message', { failure: '不可披露' })
+          if (port === pair[1]) child.emit('error', Object.assign(Error('不可披露'), { code: 'ENOENT' }))
+          else child.emit('message', { failure: '断言' })
+          child.emit('close', 7)
+        })
+        return child
+      },
+    })
+  })
+  assert(!ok)
+  assert.deepEqual(rows.filter(r => r.status === '失败').map(r => [r.stage, r.source, r.kind, r.exitCode]), [
+    ['全库', '子进程', 'ENOENT', 7], ['全库', '清理截图', '执行', undefined],
+    ['全库', '子进程', '断言', 7], ['全库', '清理截图', '执行', undefined],
+  ])
+  assert.doesNotMatch(JSON.stringify(rows), /不可披露/)
+})
 
 test('双端参数拒绝重复、越界、错序和隐式重试', () => {
   for (const args of [pair.slice(0, 2), [...pair, '--retry', '--retry'], [...pair, '1'],
