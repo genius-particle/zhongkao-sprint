@@ -5,6 +5,7 @@ import { api, identity, selectedKey } from './Identity'
 import { Formula } from './Formula'
 import { Diagram } from './PaperPractice'
 import { LessonPlayer, type LessonDraft } from './lessons/LessonPlayer'
+import { PlayerStage } from './player/PlayerStage'
 import type { BoardFrame, PreviewData, LessonView, LessonPlayerActions } from './lessons/types'
 import './exams.css'
 import './paper-shell.css'
@@ -142,16 +143,24 @@ export default function LegacyLessonView({ savedDraft, onDraftConsumed, paperMod
   }
 
   if (sampleOpen) {
+    const sampleSlot = /^(math|physics|chemistry)\/(\d{4})\/(\d+)$/.exec(view.slot ?? '')
+    const sampleRef = {
+      source: 'sample' as const,
+      subject: sampleSlot?.[1] ?? view.subject,
+      year: Number(sampleSlot?.[2] ?? 0), number: Number(sampleSlot?.[3] ?? 0), entry: 'preview' as const,
+    }
     return <div className="ll-root ll-sample-panel" data-testid="lesson-sample-panel">
-      <p className="ll-meta" role="status"><b>自编练习样例（单独入口，非原题旧解析）</b>　
-        <button type="button" className="ll-btn" onClick={() => setSampleOpen(false)}>返回原解析</button>
-      </p>
-      {samplePaper ? <>
-        {samplePaper.title && <p><b>{samplePaper.title}</b></p>}
-        {samplePaper.stem && <div><Formula text={samplePaper.stem}/></div>}
-        {samplePaper.figure && <Diagram label={samplePaper.title || '样例题图'} figure={samplePaper.figure}/>}
-        {samplePaper.options && <ol type="A">{keyed(samplePaper.options).map(({ item: s, key }) => <li key={key}><Formula text={s}/></li>)}</ol>}
-      </> : <p role="status">正在读取样例…</p>}
+      <PlayerStage of={sampleRef} mode="preview">
+        <p className="ll-meta" role="status"><b>自编练习样例（单独入口，非原题旧解析）</b>　
+          <button type="button" className="ll-btn" onClick={() => setSampleOpen(false)}>返回原解析</button>
+        </p>
+        {samplePaper ? <>
+          {samplePaper.title && <p><b>{samplePaper.title}</b></p>}
+          {samplePaper.stem && <div><Formula text={samplePaper.stem}/></div>}
+          {samplePaper.figure && <Diagram label={samplePaper.title || '样例题图'} figure={samplePaper.figure}/>}
+          {samplePaper.options && <ol type="A">{keyed(samplePaper.options).map(({ item: s, key }) => <li key={key}><Formula text={s}/></li>)}</ol>}
+        </> : <p role="status">正在读取样例…</p>}
+      </PlayerStage>
     </div>
   }
   const sampleAllowed = allowSample ?? (onShowSample ? true : view.paperSample !== false)

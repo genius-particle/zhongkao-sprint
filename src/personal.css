@@ -1,0 +1,44 @@
+/* 个人拍照题独立页：宽版两栏校对，窄屏单栏；沿用全站语义色与触控尺寸。 */
+.personal-page { width: min(1080px, 100%); margin: 0 auto }
+
+.personal-head { align-items: center }
+.personal-buttons { display: grid; gap: 10px; justify-items: stretch }
+
+.personal-article { margin-top: 12px }
+.personal-article h1 { overflow-wrap: anywhere }
+
+.personal-compose { display: grid; gap: 24px }
+@media (min-width: 720px) {
+  .personal-compose { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start }
+  .personal-page { width: min(1080px, 91%) }
+}
+
+.personal-figure img { max-width: 100%; max-height: 480px; border: 1px solid var(--color-border); border-radius: 12px; background: #fff }
+.personal-figure small { display: block; margin-top: 6px; color: var(--color-muted) }
+
+.personal-panels { margin: 16px 0 0; padding: 0; list-style: none }
+.personal-panels li { padding: 10px 14px; border: 1px dashed var(--color-border); border-radius: 12px; color: var(--color-muted) }
+
+.personal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center }
+.personal-danger { background: transparent; color: var(--color-danger); border: 2px solid currentcolor }
+.personal-danger:hover { background: #f7ebe7 }
+
+.personal-message { margin: 14px 0; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--color-border); background: #fff; overflow-wrap: anywhere }
+.personal-message[role="alert"] { border-color: #e3b8ac }
+
+.personal-hint { color: var(--color-muted); font-size: 14px; margin: 10px 0 0 }
+
+.personal-list { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px }
+.personal-list li { display: flex; gap: 14px; justify-content: space-between; align-items: center; padding: 16px 18px; background: #fff; border: 1px solid var(--color-border); border-radius: 16px }
+.personal-list h3 { margin: 0 0 4px; font-size: 17px; overflow-wrap: anywhere }
+.personal-list .personal-actions { margin-top: 0 }
+@media (max-width: 560px) {
+  .personal-list li { flex-direction: column; align-items: stretch }
+}
+
+.personal-empty { margin-top: 20px; padding: 20px; background: #fff; border: 1px dashed var(--color-border); border-radius: 16px; color: var(--color-muted) }
+
+.personal-foot { margin-top: 22px; display: grid; gap: 10px; justify-items: start }
+.personal-foot a { color: #166251; font-weight: 600 }
+
+textarea { width: 100%; border: 1px solid #c8d5ce; border-radius: 12px; padding: 12px 16px; font: inherit; font-size: 18px; margin: 10px 0; min-height: 120px; resize: vertical }

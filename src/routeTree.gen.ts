@@ -14,6 +14,7 @@ import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PersonalRouteImport } from './routes/personal'
 import { Route as SolveRouteImport } from './routes/solve'
 import { Route as SubjectsRouteImport } from './routes/subjects'
 import { Route as TodayRouteImport } from './routes/today'
@@ -54,6 +55,11 @@ const MapRoute = MapRouteImport.update({
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalRoute = PersonalRouteImport.update({
+  id: '/personal',
+  path: '/personal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolveRoute = SolveRouteImport.update({
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
   '/news': typeof NewsRoute
+  '/personal': typeof PersonalRoute
   '/solve': typeof SolveRoute
   '/subjects': typeof SubjectsRoute
   '/today': typeof TodayRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
   '/news': typeof NewsRoute
+  '/personal': typeof PersonalRoute
   '/solve': typeof SolveRoute
   '/subjects': typeof SubjectsRoute
   '/today': typeof TodayRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
   '/news': typeof NewsRoute
+  '/personal': typeof PersonalRoute
   '/solve': typeof SolveRoute
   '/subjects': typeof SubjectsRoute
   '/today': typeof TodayRoute
@@ -212,6 +221,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/map'
     | '/news'
+    | '/personal'
     | '/solve'
     | '/subjects'
     | '/today'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/map'
     | '/news'
+    | '/personal'
     | '/solve'
     | '/subjects'
     | '/today'
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/map'
     | '/news'
+    | '/personal'
     | '/solve'
     | '/subjects'
     | '/today'
@@ -279,6 +291,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MapRoute: typeof MapRoute
   NewsRoute: typeof NewsRoute
+  PersonalRoute: typeof PersonalRoute
   SolveRoute: typeof SolveRoute
   SubjectsRoute: typeof SubjectsRoute
   TodayRoute: typeof TodayRoute
@@ -326,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal': {
+      id: '/personal'
+      path: '/personal'
+      fullPath: '/personal'
+      preLoaderRoute: typeof PersonalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solve': {
@@ -491,6 +511,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MapRoute: MapRoute,
   NewsRoute: NewsRoute,
+  PersonalRoute: PersonalRoute,
   SolveRoute: SolveRoute,
   SubjectsRoute: SubjectsRoute,
   TodayRoute: TodayRoute,

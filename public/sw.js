@@ -1,12 +1,14 @@
 /* 学习终端 Service Worker：只缓存明确安全的同源公共静态资源与无参数公共壳，其余请求不缓存。 */
 const CACHE_PREFIX = 'zhongkao-sprint-pwa-';
-const CACHE_VERSION = 'b39e515dfd1764db';
+const CACHE_VERSION = 'db15b42456bdd013';
 const SHELL_CACHE = CACHE_PREFIX + 'shell-' + CACHE_VERSION;
 const ASSET_CACHE = CACHE_PREFIX + 'assets-' + CACHE_VERSION;
 const PAGE_CACHE = CACHE_PREFIX + 'pages-' + CACHE_VERSION;
 const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE, PAGE_CACHE];
 const OFFLINE_URL = '/offline';
-const PUBLIC_SHELL_PATHS = new Set(['/today']);
+const PUBLIC_SHELL_PATHS = new Set(['/today', '/personal']);
+// 个人题页壳（#32）：页面不含任何学档或个人数据，断网时也能从公共壳重开。
+const PERSONAL_SHELL_PATH = '/personal';
 const PRECACHE_URLS = [
   OFFLINE_URL,
   '/manifest.webmanifest',
@@ -29,6 +31,22 @@ self.addEventListener('install', event => {
     for (const [url, response] of prepared) {
       await cache.put(new Request(self.location.origin + url, { method: 'GET' }), response);
     }
+    // 个人题页壳只含公共界面文案，连同它声明的哈希脚本与样式一并预取，首次在线
+    // 加载后无需手动刷新即可离线重开；任一项不干净或失败则整组放弃且不阻塞安装。
+    try {
+      const shell = await fetch(PERSONAL_SHELL_PATH);
+      if (isExpectedResponse(shell, mimeRule(PERSONAL_SHELL_PATH))) {
+        const assets = await Promise.all(shellAssetPaths(await shell.clone().text()).map(async path => {
+          const response = await fetch(path);
+          if (!isExpectedResponse(response, mimeRule(path))) throw new Error('预缓存资源无效: ' + path);
+          return [path, response];
+        }));
+        await cache.put(new Request(self.location.origin + PERSONAL_SHELL_PATH, { method: 'GET' }), shell);
+        for (const [path, response] of assets) {
+          await cache.put(new Request(self.location.origin + path, { method: 'GET' }), response);
+        }
+      }
+    } catch {}
     await self.skipWaiting();
   })());
 });
@@ -51,6 +69,7 @@ function isCleanResponse(response) {
 
 function mimeRule(pathname) {
   if (pathname === OFFLINE_URL) return /text\/html\b/i;
+  if (pathname === PERSONAL_SHELL_PATH) return /text\/html\b/i;
   if (pathname === '/manifest.webmanifest') return /application\/(?:manifest\+json|json)\b/i;
   if (pathname.startsWith('/icons/')) return /\.png$/.test(pathname) ? /image\/png\b/i : null;
   if (pathname.startsWith('/assets/')) {
@@ -64,6 +83,23 @@ function mimeRule(pathname) {
 
 function isExpectedResponse(response, rule) {
   return Boolean(rule) && isCleanResponse(response) && rule.test(response.headers.get('content-type') || '');
+}
+
+// 仅从公共壳 HTML 收集同源、无查询的哈希公共资源路径；接口、带参地址和其他路径一律不收。
+function shellAssetPaths(html) {
+  const paths = new Set();
+  for (const match of html.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
+    let url;
+    try {
+      url = new URL(match[1].trim(), self.location.origin);
+    } catch {
+      continue;
+    }
+    if (url.origin !== self.location.origin || url.search !== '' || url.hash !== '') continue;
+    if (!/^\/assets\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:js|css|png|woff2)$/.test(url.pathname)) continue;
+    paths.add(url.pathname);
+  }
+  return [...paths];
 }
 
 function bypassRequest(request, url) {
@@ -100,7 +136,8 @@ async function networkFirstShell(request, url) {
   try {
     response = await fetch(request);
   } catch (error) {
-    const cached = await readCached(PAGE_CACHE, key);
+    // 预取进 SHELL_CACHE 的个人题页壳让首次离线重开也能直达；其余路径不落在预取清单里。
+    const cached = await readCached(PAGE_CACHE, key) || await readCached(SHELL_CACHE, key);
     if (cached) return cached;
     return offlineResponse(error);
   }

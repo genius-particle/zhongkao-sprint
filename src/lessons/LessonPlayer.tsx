@@ -7,6 +7,8 @@ import { InteractiveBoard } from './InteractiveBoard'
 import { StepBoard } from './StepBoard'
 import { hasSuggestion } from './suggestion'
 import { wiringGiven, WiringBoard } from './WiringBoard'
+import { PlayerStage } from '../player/PlayerStage'
+import { lessonHelpActions } from '../../shared/runtime/player-ref.mjs'
 import type { PreviewInput, WiringDraft, PartView, Group, PartState, LessonView, LessonPlayerActions } from './types'
 
 const SUBJECT_NAME: Record<string, string> = subjectNames
@@ -42,9 +44,9 @@ function statusBadge(st?: PartState, part?: PartView) {
   return ''
 }
 
-function ManualResponse({ part, state, text, setText, busy, onSubmit, onHelp, showing, onReview }: {
+function ManualResponse({ part, state, help, text, setText, busy, onSubmit, onHelp, showing, onReview }: {
   text: string, setText: (value: string) => void,
-  part: PartView, state: PartState, busy: boolean, onSubmit: LessonPlayerActions['onSubmit'],
+  part: PartView, state: PartState, help: ReturnType<typeof lessonHelpActions>, busy: boolean, onSubmit: LessonPlayerActions['onSubmit'],
   onHelp: (mode: 'step' | 'all' | 'answer') => Promise<void>, showing: boolean, onReview: () => void,
 }) {
   const hint = useId()
@@ -86,12 +88,12 @@ function ManualResponse({ part, state, text, setText, busy, onSubmit, onHelp, sh
     <div className="ll-row">
       {part.stepsUnlocked && !showing && <button type="button" className="ll-btn" disabled={busy}
         onClick={onReview}>回看讲解</button>}
-      {state.unlockedSteps < part.totalSteps && <>
+      {help.manualSteps && <>
         <button type="button" className="ll-btn" disabled={busy}
           onClick={() => void onHelp('step')}>{part.stepsUnlocked ? '看下一步解析' : '逐步看解析'}</button>
         <button type="button" className="ll-btn" disabled={busy} onClick={() => void onHelp('all')}>展开完整过程</button>
       </>}
-      {part.hasReferenceAnswer && part.referenceAnswer === undefined && <button type="button" className="ll-btn" disabled={busy}
+      {help.manualReference && <button type="button" className="ll-btn" disabled={busy}
         onClick={() => void onHelp('answer')}>查看参考例</button>}
     </div>
     {part.referenceAnswer !== undefined && <p className="ll-ref-answer"><b>参考例</b>　<Formula text={part.referenceAnswer}/></p>}
@@ -265,6 +267,11 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
   const hasSteps = cur.totalSteps > 0
   const canRequestReference = cur.hasReferenceAnswer && cur.referenceAnswer === undefined
   const explaining = showExplain && Boolean(curState?.unlockedSteps)
+  const help = lessonHelpActions({
+    mode: cur.mode, answerable: cur.answerable, exam: Boolean(exam), solvedView, explaining,
+    lastResult: curState?.lastResult ?? null, hasSteps, canRequestReference,
+    stepsUnlocked: curState?.unlockedSteps ?? 0, totalSteps: cur.totalSteps,
+  })
   const reference = cur.mode !== 'manual-review' && cur.referenceAnswer !== undefined
     ? <p className="ll-ref-answer"><b>参考答案</b>　<Formula text={cur.referenceAnswer}/></p> : null
   const safeStep = Math.max(0, Math.min(Math.max(0, stepList.length - 1), viewStep))
@@ -398,6 +405,10 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
       {points && <span> · {points} 分</span>}
       <span className="ll-cur"> · 当前：{cur.unitLabel}{view.isSingle ? '' : `（${cur.stepLabel}）`}</span>
     </div>
+    <PlayerStage of={{ source: 'lesson', id: view.id }}
+      mode={solvedView ? 'review' : !cur.answerable ? 'preview' : 'answer'}
+      submit={solvedView || !cur.answerable ? undefined : cur.mode === 'manual-review' ? 'self' : 'grade'}
+      help={help.any}>
     {exam ? <>
       <div className="ll-exam" ref={examRef}>
         <div className="ll-exam-bar">
@@ -503,7 +514,7 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
         key={cur.id}
         text={manualDrafts[cur.id] ?? curState?.lastGiven ?? ''}
         setText={value => setManualDrafts(old => ({ ...old, [cur.id]: value }))}
-        part={cur} state={view.state[cur.id]} busy={busy} onSubmit={submitManual}
+        part={cur} state={view.state[cur.id]} help={help} busy={busy} onSubmit={submitManual}
         onHelp={doHelp} showing={showExplain} onReview={() => setShowExplain(true)}/>
         : solvedView ? <div className="ll-done-box">
         <p className="ll-ok-note" role="status">{curState?.helped ? '订正后答对（求助后通过不计独立掌握）' : '回答正确'}{!cur.wiring && <> · 作答 {curState?.lastGiven}</>}</p>
@@ -567,12 +578,12 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
         <div className="ll-row">
           <button type="submit" className="ll-primary" disabled={busy || !givenNow.trim() || (cur.mode === 'draw' && !drawReady)}>
             {busy ? '判分中…' : curState?.lastResult === 'wrong' ? '重试提交' : '提交答案'}</button>
-          {curState?.lastResult === 'wrong' && hasSteps && <button type="button" className="ll-btn" disabled={busy}
+          {help.keySteps && <button type="button" className="ll-btn" disabled={busy}
             onClick={() => void doHelp('step')}>查看当前问关键步骤</button>}
         </div>
         {(exam || curState?.lastResult === 'wrong') && (hasSteps || canRequestReference) && <div className="ll-row ll-sub-actions">
-          {hasSteps && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>}
-          {canRequestReference && !explaining && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('answer')}>查看参考答案</button>}
+          {help.answerSteps && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>}
+          {help.answerReference && <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('answer')}>查看参考答案</button>}
         </div>}
       </form> : <div className="ll-explain-only">
         {exam && cur.mode === 'explain-only' ? <div className="ll-manual">
@@ -586,12 +597,12 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
           <p className="ll-meta">草稿仅在本题页面保留，不自动判分，不计入掌握。写完可查看原解析，自行对照。</p>
         </div> : <p className="ll-meta">{hasSteps ? '本单元为推导/讲解参考，无需提交作答，可按步查看原解析。' : '本单元无需提交作答。'}</p>}
         <div className="ll-row">
-          {hasSteps && <>
+          {help.explainSteps && <>
             <button type="button" className="ll-primary" disabled={busy}
               onClick={() => void doHelp('step')}>{curState?.unlockedSteps ? '看下一步解析' : '逐步看解析'}</button>
             <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('all')}>展开完整过程</button>
           </>}
-          {(exam || !hasSteps) && canRequestReference && !explaining && <button type="button" className="ll-btn" disabled={busy}
+          {help.explainReference && <button type="button" className="ll-btn" disabled={busy}
             onClick={() => void doHelp('answer')}>查看参考答案</button>}
         </div>
       </div>}
@@ -638,14 +649,15 @@ function PlayerSession({ scope, savedDraft, selected, view, busy, notice, action
         {safeStep < curState.unlockedSteps - 1
           ? <button type="button" className="ll-btn" disabled={busy}
             onClick={() => void selectStep(Math.min(curState.unlockedSteps - 1, safeStep + 1))}>下一步讲解</button>
-          : curState.unlockedSteps < cur.totalSteps
+          : help.explainingSteps
             ? <button type="button" className="ll-btn" disabled={busy} onClick={() => void doHelp('step')}>看下一步解析</button>
             : <span className="ll-meta">已到本单元末步</span>}
       </div>
-      {cur.mode !== 'manual-review' && (exam || cur.answerable) && canRequestReference && curState.lastResult !== 'ok' &&
+      {help.explainingReference &&
         <div className="ll-row"><button type="button" className="ll-btn" disabled={busy}
           onClick={() => void doHelp('answer')}>展开参考答案</button></div>}
     </section>}
     </div>
+    </PlayerStage>
   </section>
 }

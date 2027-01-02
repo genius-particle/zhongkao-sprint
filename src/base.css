@@ -108,8 +108,22 @@ label:hover, label:has(:checked) { background: #f1f8ed; border-color: var(--colo
 
 .help { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap }
 .error:empty { margin: 0 }
+/* 共用题目舞台（#32）：来源/形态条 + 跨来源阅读调节，内容插槽保持原版式。 */
+.player-stage, .player-stage-content { min-width: 0 }
+.player-stage { margin-block: 12px 16px }
+.mp-paper > .player-stage, .science-paper > .player-stage { margin: 0; min-width: 0 }
+.mp-paper > .player-stage { display: grid; gap: 12px }
+.mp-paper > .player-stage > .player-stage-content { display: grid; gap: 12px }
+.science-paper > .player-stage { display: flex; flex-direction: column; gap: 12px }
+.science-paper > .player-stage > .player-stage-content { display: flex; flex-direction: column; gap: 12px }
+.player-stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; background: #edf3ee; border: 1px solid var(--color-border); border-radius: 12px; font-size: 14px; color: var(--color-muted) }
+.player-stage-head b { color: var(--color-primary) }
+.player-stage-tools { margin-inline-start: auto; display: inline-flex; gap: 6px }
+.player-stage-tools button { min-height: 44px; min-width: 44px; padding: 6px 14px; font-size: 14px }
+/* 并入舞台条的返回链接：同一行共用来源说明与字号控制，保持原触控尺寸与字号，空间不足时换行 */
+.player-stage-head a.back { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-size: 16px; margin: 0 }
 a.back { display: inline-block; text-decoration: none; font-weight: 600 }
-a.back:has(~ article) { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; margin-bottom: 4px }
+a.back:has(~ article, ~ .player-stage article) { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; margin-bottom: 4px }
 .exam-page > a.back { display: inline-flex; align-items: center; vertical-align: top; min-width: 44px; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; margin-bottom: 8px }
 .exam-page > a.back:has(+ a.back) { margin-inline-end: 8px; max-width: calc(100% - 8px) }
 .feedback button { margin-top: 10px }
@@ -122,4 +136,8 @@ a.back:has(~ article) { display: inline-flex; align-items: center; vertical-alig
   article label { padding-block: 9px; margin-block: 8px }
   .feedback { padding-block: 12px; margin-bottom: 12px }
   footer { padding-block: 10px }
+  /* 返回并入舞台条后收紧条自身的纵向留白：条与底部间距合计 48px（44px 控件 + 边框），
+     与并入前单独返回行占位一致，原创题横屏首屏起点不变 */
+  .player-stage:has(> .player-stage-head > a.back) { margin-block-start: 0 }
+  .player-stage:has(> .player-stage-head > a.back) > .player-stage-head { padding-block: 0; margin-bottom: 2px }
 }

@@ -12,6 +12,9 @@ import { archiveLink, studySearch, type Search, type PaperTarget } from './route
 import { StudyHome, type StudyData } from './StudyHome'
 import { FirstTransfer } from './TodayProgress'
 import { createAnswerSubmission } from './answerSubmission'
+import { clearPersonalProfile } from './personal/store'
+import { parseQuestionRef, type QuestionRef } from '../shared/runtime/player-ref.mjs'
+import { PlayerStage } from './player/PlayerStage'
 
 const Subjects = lazyView(() => import('./Subjects').then(m => m.Subjects))
 const SubjectOverview = lazyView(() => import('./Subjects').then(m => m.SubjectOverview))
@@ -309,6 +312,9 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       if (path === 'reset') {
         clearMarks(user)
         seenSteps.current = new Map()
+        // 重置衔接：本档个人题一并清除，其他学档不受影响；失败必须明确提示，不静默。
+        void clearPersonalProfile(user).then(undefined,
+          () => setError('学档已重置，但本档个人题清理未完成，请稍后到个人题页再清空一次。'))
       }
       if (response?.result === 'unreadable') {
         setError('请按题目要求检查答案格式。')
@@ -432,14 +438,26 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     }
     const stem = <h1><Formula text={question.text}/></h1>
     const backLink = <Link className="back" {...destination(returnTo)}>‹ {back}</Link>
+    // 共用舞台：来源与当前形态、真实可用的动作，阅读调节跨来源一致。
+    const stageRef: QuestionRef = parseQuestionRef(id) ?? { source: 'item', id }
+    const stageMode = panel && !panel.required ? 'preview' as const : correct ? 'review' as const : 'answer' as const
+    const stageSubmit = stageMode === 'answer' ? 'grade' as const : undefined
+    const stageHelp = stageMode === 'answer' && !(!result && question.firstAttempt)
+      && (!result || answer.help !== 'step')
+    const topicLink = (result === 'wrong' || (correct && !pending && view === 'bank' && task?.questions.some(q => !q.stage && q.id !== id))) && drill?.label !== '先修检查'
+      ? <Link className="back topic-link" to="/" search={recovery}>{useTopic ? '补练相关考点' : '同技能练习'} ›</Link> : null
+    // 返回与补练链接一并并入舞台条同一行，保持先返回、后补练的原顺序；补练链接
+    // 原有的 float 右置在条内由并列排布承接，导航含义不变。学档条场景保持原布局。
+    // 以片段作单个插槽传入，答错到订正的反馈切换只增删链接，不重挂返回控件。
+    const stageLinks = archiveAccount ? null : <>{backLink}{topicLink}</>
     // 同题切问保留导航按钮和自然焦点，只按分问重建下方作答区。
     return <div key={JSON.stringify([user, revision, id])}>
       {archiveAccount ? <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 }}>
         {backLink}
         {archiveAccount}
-      </div> : backLink}
-      {(result === 'wrong' || (correct && !pending && view === 'bank' && task?.questions.some(q => !q.stage && q.id !== id))) && drill?.label !== '先修检查' &&
-        <Link className="back topic-link" to="/" search={recovery}>{useTopic ? '补练相关考点' : '同技能练习'} ›</Link>}
+      </div> : null}
+      {archiveAccount && topicLink}
+      <PlayerStage of={stageRef} mode={stageMode} submit={stageSubmit} help={stageHelp} lead={stageLinks}>
       <article className={materials ? 'multiple illustrated' : hasGraph ? 'graph-question' : parts ? 'multiple' : undefined}>
         <strong>{subject && subjectNames[subject]}　/　{name}　/　{drill ? drill.label : stage ? stages[stage] : index ? '即时复测' : '练习'}
           <span className="item-title">{question.title.replace(/（原创.*?）$/, '')}</span>
@@ -517,6 +535,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
         {alert}
       </article>
       <footer><Formula text={question.provenance}/></footer>
+      </PlayerStage>
     </div>
   }
   return <StudyHome key={user} data={data} view={paper ? 'paper' : subject ? 'subjects' : view ?? 'today'} busy={busy} error={error}
@@ -528,7 +547,8 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       ? { focus: anchor ?? 'mistakes', ...(msub ? { msub } : {}), ...(mtopic ? { mtopic } : {}) } : {}) })}
     onSettings={settings => submit('settings', settings)}
     onReset={() => {
-      if (confirm('清除当前学档的作答、求助、考点标记、看课记录、学习时长和上次位置？每日计划预算和科目目标会保留。')) void submit('reset', {})
+      // 个人题图文存在本机、随重置一并清除：确认必须写明不可恢复且不影响其他学档。
+      if (confirm('清除当前学档的作答、求助、考点标记、看课记录、学习时长和上次位置？本机当前学档的个人题及图片将一并删除，无法恢复，其他学档不受影响。每日计划预算和科目目标会保留。')) void submit('reset', {})
     }}
     identity={account}
   >

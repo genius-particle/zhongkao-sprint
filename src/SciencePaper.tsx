@@ -5,6 +5,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Origin } from './cockpitOrigin'
 import { Diagram, examProgressText, type LegacyBadge, useSampleView } from './PaperPractice'
+import { PlayerStage } from './player/PlayerStage'
 import { lazyView } from './lazyView'
 import './science-paper.css'
 
@@ -123,6 +124,8 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart: requ
     </p>}
     <OriginBack from={from}/>
     <Link className="back" {...yearLink(subject, year, from, number)}>‹ 返回{year} 年卷面</Link>
+    <PlayerStage of={{ source: 'sample', subject, year, number, entry: 'solve' }} mode="answer"
+      submit={paperMode ? 'self' : 'grade'}>
     <h1>{year} 年{subjectNames[subject]} · 第 {number} 题</h1>
     <p className="science-meta">
       <b>{paperMode ? '做卷 · 自评' : '讲解 · 提交判分'}</b>
@@ -191,6 +194,7 @@ function ScienceQuestion({ subject, year, number, request, from, focusPart: requ
       ? <details className="science-explain"><summary>查看讲解</summary><p>{detail.explain}</p></details>
       : <p role="status" className="science-explain-locked">完成全部必答问后可查看讲解。</p>}
     {detail.status === 'done' && <p role="status" className="science-done">整题已完成，可返回卷面继续其他题目。</p>}
+    </PlayerStage>
   </div>
 }
 
