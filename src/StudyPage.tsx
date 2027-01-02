@@ -5,6 +5,7 @@ import { Fragment, type KeyboardEvent, useCallback, useEffect, useEffectEvent, u
 import { Account, api, identity, selectedKey, StudyConnectionError, watchAccount, type Student } from './Identity'
 import { accessRestored } from './studyFetch'
 import { clearMarks, syncMarks } from './offline'
+import { addPendingStart, beginPositionWrite, boundedQueue, endPositionWrite, pendingStartsFor, waitForStarts } from './positionSave'
 import { useStudyTime } from './useStudyTime'
 import { lazyView, LoadFailure } from './lazyView'
 import { archiveLink, studySearch, type Search, type PaperTarget } from './routeSearch'
@@ -24,8 +25,8 @@ const stages = { next: '隔日巩固', transfer: '延迟变式' }
 const offlineMessage = '查看个人进度需要联网。请联网后重新加载，本机未同步的学习标记会保留。'
 const connectionMessage = '请检查网络或本地服务，重新加载。'
 
-// 返回考点会重新挂载 StudyPage。只跨路由保留同一学档尚未完成的浏览写入，避免推荐仍把刚打开的题算作未见。
-const pendingStarts = new Map<string, Set<Promise<void>>>()
+// 写入迟迟不返回时的提示：不暗示已保存，学生可重新打开练习重试或按服务端进度恢复。
+const saveUnconfirmedMessage = '学习位置保存尚未确认，重新打开练习即可重试。'
 
 // 原生按钮负责键盘激活，长按 Enter 时不重复导航。
 function preventPartRepeat(event: KeyboardEvent<HTMLButtonElement>) {
@@ -72,11 +73,19 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       const selected = await identity(slot)
       const id = selected.id
       await writes.current
-      const starts = view === 'knowledge' && !q ? pendingStarts.get(id) : undefined
+      // 返回考点只有限等待同一学档的浏览写入；超上限仍未见回包时放行页面并提示尚未确认，
+      // 不再让同一个在途写入卡住读取，迟到回包由写入方的会话与序号守卫丢弃。
+      const starts = view === 'knowledge' && !q ? pendingStartsFor(id) : undefined
       if (starts) setSavingStart(true)
-      const results = starts ? await Promise.allSettled(starts) : []
-      if (starts) setSavingStart(false)
+      const waited = starts ? await waitForStarts(id, starts) : { timedOut: false, results: [] }
+      setSavingStart(false)
       if (stamp !== session.current) return
+      if (waited.timedOut) {
+        // 等待超限即放行页面：不假装已保存，也不带旧进度进页面，
+        // 交给可操作的恢复入口重新加载读服务端真实进度，或换学档离开。
+        setError(saveUnconfirmedMessage)
+        return
+      }
       const snapshot = await api(id, 'study')
       if (stamp !== session.current) return
       if (!selected.nickname) localStorage.setItem(selectedKey, slot)
@@ -87,7 +96,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       }
       setStudent(selected)
       setData(snapshot)
-      if (results.some(result => result.status === 'rejected')) setError('未能保存学习位置，请重新打开练习。')
+      if (waited.results.some(result => result.status === 'rejected')) setError('未能保存学习位置，请重新打开练习。')
     } catch (cause) {
       if (cause instanceof Response && cause.status === 403) setError('没有权限访问这份学档。')
       else if (!student && cause instanceof StudyConnectionError) {
@@ -192,7 +201,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
         if (stamp === session.current) setData(d => d && time.totalSeconds >= d.time.totalSeconds ? { ...d, time } : d)
       })
       .catch(() => {})
-    writes.current = Promise.all([writes.current, saved]).then(() => {})
+    writes.current = boundedQueue(Promise.all([writes.current, saved]).then(() => {}))
   }, [student, revision])
   useStudyTime(question?.id, saveTime)
 
@@ -217,31 +226,34 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     }
     seen.set(partId ?? '', step)
     const stamp = session.current
+    // 新位置写入开始前先中止同档仍在途的旧请求；迟到回包由序号与会话守卫丢弃，避免覆盖新位置。
+    const controller = beginPositionWrite(student.id)
     const saving = writes.current.then(async () => {
       const resume = await api(student.id, 'me/items/' + currentId + '/events', {
         kind: step ? 'step' : 'start', part_id: partId, step_no: step || undefined,
-      }, revision)
+      }, revision, undefined, controller.signal)
       if (stamp === session.current && run === writeRun.current) setData(d => d && {
         ...d, resume,
         tasks: d.tasks.map(t => ({ ...t, questions: t.questions.map(item => item.id === currentId ? { ...item, resume } : item) })),
         drills: d.drills.map(item => item.id === currentId ? { ...item, resume } : item),
       })
+    }).finally(() => endPositionWrite(student.id, controller))
+    // 队列尾只有限等待本次写入；迟迟不返回时中止仍在途的客户端请求并提示尚未确认，
+    // 已送达服务端的请求不由客户端取消保证。过期会话或已被新位置取代的写入不弹提示，
+    // 旧页面卸载后的计时器也不干扰新分问与返回考点后的等待。
+    writes.current = boundedQueue(saving.catch(() => {
+      if (stamp !== session.current || run !== writeRun.current || controller.signal.aborted) return
+      setError('未能保存学习位置。')
+    }), () => {
+      if (stamp !== session.current || run !== writeRun.current) return
+      controller.abort()
+      setError(saveUnconfirmedMessage)
     })
-    writes.current = saving.catch(() => {
-      if (stamp === session.current) setError('未能保存学习位置。')
-    })
-    if (!step) {
-      const starts = pendingStarts.get(student.id) ?? new Set<Promise<void>>()
-      starts.add(saving)
-      pendingStarts.set(student.id, starts)
-      void writes.current.then(() => {
-        starts.delete(saving)
-        if (!starts.size) pendingStarts.delete(student.id)
-      })
-    }
+    if (!step) addPendingStart(student.id, saving, writes.current, () => controller.abort())
   }, [student, revision, currentId, partId, step])
 
-  const connectionTitle = error === offlineMessage ? '当前离线' : error === connectionMessage ? '暂时无法连接' : ''
+  const connectionTitle = error === offlineMessage ? '当前离线' : error === connectionMessage ? '暂时无法连接'
+    : error === saveUnconfirmedMessage ? '学习位置尚未确认' : ''
 
   useEffect(() => {
     if (!currentId || view !== 'archive' || !part) return
@@ -255,7 +267,7 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
     <h1>{connectionTitle || '学档未能打开'}</h1>
     <p role="alert">{error}</p>
     <button type="button" disabled={busy} onClick={() => window.location.reload()}>重新加载</button>
-    {!connectionTitle && <Link to="/login">选择本机学档</Link>}
+    {error !== offlineMessage && error !== connectionMessage && <Link to="/login">选择本机学档</Link>}
   </section> : <p role="status">{savingStart ? '正在保存学习位置…' : '正在读取学习进度…'}</p>
   const account = <Account student={student} busy={busy} select={select} fail={setError}/>
   const archiveAccount = view === 'archive' && <div className="study-identity">{account}</div>
@@ -362,7 +374,12 @@ export function StudyPage({ search: routeSearch = {}, subject, report, paper }: 
       ? archiveLink(next)
       : { to: '/' as const, search: next }
   const go = (next: Search) => navigate(destination(next))
-  const alert = <p className="error" role="alert">{error}</p>
+  const alert = error === saveUnconfirmedMessage
+    ? <div className="error">
+      <p role="alert">{error}</p>
+      <button type="button" disabled={busy} style={{ marginTop: 10 }} onClick={() => window.location.reload()}>重新加载</button>
+    </div>
+    : <p className="error" role="alert">{error}</p>
   if (question) {
     const { AnswerInput, Formula, Figure, Materials, Zoom, BankGraph, LineGraph, Prerequisite } = tools
     const { id, stage, parts, diagram, materials } = question
